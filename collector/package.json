@@ -1,0 +1,29 @@
+{
+  "name": "@bitchat-pulse/collector",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Passive collector, relay prober and health classifier for bitchat-pulse.",
+  "license": "MIT",
+  "type": "module",
+  "main": "dist/cli/index.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "collect": "npm run build --silent && node dist/cli/index.js collect",
+    "probe": "npm run build --silent && node dist/cli/index.js probe",
+    "status": "npm run build --silent && node dist/cli/index.js status"
+  },
+  "dependencies": {
+    "better-sqlite3": "^13.0.3",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/node": "^22.10.0",
+    "@types/ws": "^8.5.13",
+    "typescript": "^5.7.0",
+    "vitest": "^5.0.5"
+  }
+}

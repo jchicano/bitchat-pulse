@@ -4,4 +4,10 @@ dist/
 .env
 *.db
 *.db-journal
+*.db-shm
+*.db-wal
 public-data/*.json
+
+# Local collector state and local (uncommitted) threshold overrides
+collector/data/
+config/thresholds.json
