@@ -2,16 +2,50 @@
 
 Regla: cada hecho lleva fuente (archivo y línea, o URL y fecha). Lo no verificado se marca SIN VERIFICAR.
 
-## Verificados
-- 2026-10-31: la página bitmap.lat se describe a sí misma como "Real-time monitoring and visualization of ephemeral Nostr events with geospatial analysis" (solo se leyó la meta-descripción; no se ha inspeccionado su código ni su tráfico).
+Fuentes principales de la fase 0:
+- Repo oficial de Bitchat: `permissionlesstech/bitchat`, commit `04995f68e470a18d1fc99f86fa326c2a87bab4f2` (2026-10-25). Rutas citadas relativas a la raíz de ese repo.
+- NIP-01: https://raw.githubusercontent.com/nostr-protocol/nips/master/01.md (leído 2026-10-31).
+- NIP-66: https://raw.githubusercontent.com/nostr-protocol/nips/master/66.md (leído 2026-10-31).
+- Sondeos pasivos propios (solo REQ de suscripción, sin publicar; sin registrar contenido, pubkeys, nicks ni ids): script `tools/passive_probe.py`, ejecutado 2026-10-31 contra `wss://bitchat.nostr1.com` y `wss://nos.lol`, 60 s cada uno.
 
-## Hipótesis a verificar en la fase 0 (todas SIN VERIFICAR)
+## Verificados (fase 0, 2026-10-31)
+
+- 2026-10-31: la página bitmap.lat se describe a sí misma como "Real-time monitoring and visualization of ephemeral Nostr events with geospatial analysis" (solo se leyó la meta-descripción; no se ha inspeccionado su código ni su tráfico).
+- **H-1 (kind)**: los canales por ubicación usan eventos efímeros **kind 20000 (chat)** y **kind 20001 (presencia/heartbeat)**. Fuentes: `bitchat/Nostr/NostrProtocol.swift:30` (`case ephemeralEvent = 20000`), `bitchatTests/GeohashPresenceTests.swift:505-509` (20000 y 20001), `bitchat/Nostr/NostrRelayManager.swift:1874-1882` (filtro `kinds = [20000, 20001]`), `bitchat/Services/GeohashPresenceService.swift:5` (heartbeats kind 20001). Confirmado además por sondeo pasivo (ambos kinds recibidos en vivo).
+- **H-2 (etiqueta `g`)**: los eventos llevan la etiqueta `g` con el geohash. Fuentes: `bitchat/Nostr/NostrProtocol.swift:309` (tags `[["g", geohash]]` para kind 20000; también `n` nickname opcional y `t`=`teleport`), `bitchat/Nostr/NostrRelayManager.swift:1879` (filtro `tagFilters = ["g": [geohash]]`). Confirmado por sondeo pasivo (etiqueta `g` presente en todos los 20000/20001 observados).
+- **H-2b (etiquetas adicionales observadas)**: además de `g`, se observaron `n` (nick), `nonce` (PoW NIP-13), `t`, `client`, `r` (celdas del puente malla→Nostr), `ms`, `d`, `h`, `glub`, `you`, `nymattest` (estas últimas SIN VERIFICAR de qué cliente provienen). Fuentes: sondeo pasivo 2026-10-31; `nonce`/`n`/`t` en `NostrProtocol.swift:309-316`; `r` en `NostrRelayManager.swift:1904-1913` (bridgeRendezvous).
+- **H-3 (precisión de geohash)**: el cliente define 6 niveles de canal con precisiones fijas: building=8, block=7, neighborhood=6, city=5, province=4, region=2. Fuente: `bitchat/Protocols/LocationChannel.swift:13-22`. Los heartbeats de presencia (20001) solo se emiten en canales de **baja precisión** (no neighborhood/block/building) por privacidad. Fuente: `bitchat/Services/GeohashPresenceService.swift:39-41`. En el sondeo pasivo de 60 s se observaron longitudes de `g`: kind 20001 → 2, 4, 5 (y 6 eventos de longitud 13 en nos.lol, SIN VERIFICAR su origen); kind 20000 → 2 (muestra pequeña, no representativa).
+- **H-4 (relays por defecto y selección)**: hay DOS mecanismos:
+  1. Relays integrados (hardcoded), usados para mensajes privados: `wss://relay.damus.io`, `wss://nos.lol`, `wss://relay.primal.net`, `wss://offchain.pub`. Fuente: `bitchat/Nostr/NostrRelayManager.swift:156-162`.
+  2. Directorio geográfico de relays: CSV `relays/online_relays_gps.csv` (441 relays + cabecera, con lat/lon) embebido y refrescable desde `raw.githubusercontent.com/permissionlesstech/bitchat/.../relays/online_relays_gps.csv` (máx. 24 h entre refrescos). Fuentes: `bitchat/Nostr/GeoRelayDirectory.swift:15,73`, `bitchat/Services/TransportConfig.swift:278`. Para canales por ubicación, publicación y suscripción usan los **5 relays más cercanos** al centro del geohash (distancia haversine, desempate por host). Fuentes: `GeoRelayDirectory.swift:224-241`, `TransportConfig.swift:220` (`nostrGeoRelayCount = 5`), `bitchat/ViewModels/GeohashSubscriptionManager.swift:252-253`.
+- **H-5 (no almacenamiento de efímeros)**: NIP-01 establece que para kinds `20000 <= n < 30000` los eventos son efímeros "y no se espera que los relays los almacenen". Fuente: NIP-01 línea 98. (Consecuencia: no hay histórico de 20000/20001; solo se pueden observar en vivo.)
+- **H-6 (malla Bluetooth)**: la app es de doble transporte: malla Bluetooth local + Nostr para alcance global. Fuente: `README.md:5,25,89-94` del repo oficial. **Matiz importante**: existe un puente malla→Nostr ("bridge rendezvous") que publica kinds 20000/20001 etiquetados `r` con celdas; parte del tráfico de malla sí es observable por internet. Fuente: `NostrRelayManager.swift:1904-1913`, uso en `bitchat/ViewModels/ChatViewModelBootstrapper.swift:441`. La malla pura (solo BLE, sin relay) sigue sin ser observable desde internet.
+- **H-7 (NIP-66)**: NIP-66 está en estado **draft/optional** y define kind 30166 (descubrimiento de relays, addressable) y 10166 (anuncios de monitores). Fuente: NIP-66 líneas 7, 13, 63. En el sondeo pasivo a `wss://nos.lol` (60 s, 2026-10-31) se recibieron **504 eventos 30166 y 2 eventos 10166** → existe cobertura real de monitores NIP-66, utilizable para contrastar. (SIN VERIFICAR: cobertura total de monitores y de qué relays dan cuenta.)
+- **PoW (NIP-13)**: el cliente mina PoW con target de **8 bits** para kinds 20000 salientes y usa ≥8 bits para saltarse límites de rate por emisor en eventos entrantes (nunca rechaza por falta de PoW). Fuentes: `bitchat/Nostr/NostrPoW.swift:16-24`, `bitchat/ViewModels/MessageRateLimiter.swift:69-71`.
+- **NIP-11 de relays integrados** (sondeo HTTP 2026-10-31): `nos.lol`, `relay.primal.net` y `offchain.pub` responden NIP-11 (software strfry u otros; `supported_nips` incluye 1, 2, 11, 40…). `relay.damus.io` no respondió desde esta red (HTTP 000, 2 intentos) — SIN VERIFICAR si es bloqueo local de red o estado del relay. `bitchat.nostr1.com` (del directorio geo) responde NIP-11 con `auth_required: false`, `min_pow_difficulty: 0`. `nostr.2b9t.xyz` no respondió NIP-11.
+
+## Hipótesis de la fase 0 — resultado
+
 | ID | Hipótesis | Estado | Fuente |
 |----|-----------|--------|--------|
-| H-1 | Los canales por ubicación usan eventos Nostr efímeros kind 20000 | SIN VERIFICAR | |
-| H-2 | Llevan etiqueta `g` con el geohash | SIN VERIFICAR | |
-| H-3 | La precisión de geohash por canal es X (desconocida) | SIN VERIFICAR | |
-| H-4 | Relays por defecto del cliente oficial y criterio de selección | SIN VERIFICAR | |
-| H-5 | Los relays no almacenan eventos efímeros (no hay histórico) | SIN VERIFICAR | |
-| H-6 | La malla Bluetooth no es observable desde internet | SIN VERIFICAR | |
-| H-7 | NIP-66 aporta monitorización útil de relays y con cobertura suficiente | SIN VERIFICAR | |
+| H-1 | Canales por ubicación usan kind 20000 | VERIFICADO (y kind 20001 adicional) | NostrProtocol.swift:30; GeohashPresenceTests.swift:505-509 |
+| H-2 | Llevan etiqueta `g` con el geohash | VERIFICADO | NostrProtocol.swift:309; NostrRelayManager.swift:1879 |
+| H-3 | Precisión de geohash por canal | VERIFICADO: precisiones 2,4,5,6,7,8 por nivel | LocationChannel.swift:13-22 |
+| H-4 | Relays por defecto y criterio de selección | VERIFICADO: 4 built-in (privados) + directorio geo de 441 relays, 5 más cercanos por canal | NostrRelayManager.swift:156-162; GeoRelayDirectory.swift:224-241 |
+| H-5 | Los relays no almacenan efímeros | VERIFICADO (NIP-01: "not expected to be stored") | NIP-01 línea 98 |
+| H-6 | La malla Bluetooth no es observable desde internet | VERIFICADO CON MATIZ: malla pura sí, pero el puente malla→Nostr (tag `r`) es observable | README.md:5; NostrRelayManager.swift:1904-1913 |
+| H-7 | NIP-66 aporta monitorización útil | VERIFICADO PARCIALMENTE: draft; 504 eventos 30166 observados en nos.lol en 60 s; cobertura total SIN VERIFICAR | NIP-66 líneas 7-13; sondeo pasivo 2026-10-31 |
+
+## Impacto en las propuestas (para revisar con el supervisor)
+
+- **P-003 (geohash máx. precisión 5)**: coherente con la práctica observada para heartbeats (precisiones 2,4,5), pero el cliente oficial publica canales hasta precisión 8. Mantener el cap en 5 como política de privacidad de *este* proyecto es viable; conviene dejarlo configurable y documentar que se ignoran celdas más finas.
+- **Lista de relays a sondear**: el colector debería sondear los relays del directorio geográfico (`relays/online_relays_gps.csv`, 441 entradas), no solo los 4 built-in, porque el tráfico de canales por ubicación viaja por los relays cercanos al geohash. Hace falta decidir cómo obtener y versionar ese CSV (ver DECISIONS.md, propuesta P-014).
+- **Q-011 (INCOMPATIBLE)**: candidatos verificados a causar incompatibilidad: `auth_required: true`, `min_pow_difficulty` > 8, `payment_required: true`, rechazo explícito de kinds 20000/20001. Los campos existen en NIP-11 (`limitation`) y en NIP-66 (tag `R`).
+
+## SIN VERIFICAR (requiere más trabajo o datos)
+
+- Origen de las etiquetas `glub`, `you`, `nymattest`, `ms`, `d`, `h` observadas en kind 20000 (¿otro cliente, ej. Android?).
+- Eventos 20001 con `g` de longitud 13 observados en nos.lol (6 en 60 s) — no coincide con ningún nivel del cliente iOS.
+- Cobertura total de NIP-66 (qué monitores existen y a cuántos relays dan cuenta).
+- Disponibilidad de `relay.damus.io` y `nostr.2b9t.xyz` desde esta red.
+-.bitmap.lat: cómo obtiene los datos y con qué cobertura (solo meta-descripción leída).

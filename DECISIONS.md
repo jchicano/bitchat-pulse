@@ -29,3 +29,9 @@ Ver `docs/OPEN_QUESTIONS.md`. Ninguna se resuelve sin el supervisor o sin verifi
 
 ## Registro de decisiones nuevas
 (El agente añade aquí: fecha, opciones, motivo, estado.)
+
+### 2026-10-31 — Fase 0 (verificación). Propuestas derivadas de los hechos de FACTS.md
+- **P-014** [PROPUESTA] Lista de relays a sondear: el colector debe sondear los relays del directorio geográfico oficial (`relays/online_relays_gps.csv`, 441 entradas), no solo los 4 built-in. Opciones: (a) usar el CSV tal cual como fuente de relays a comprobar; (b) usar solo los 4 built-in; (c) ambos (CSV + built-in). Motivo: verificado que el tráfico de canales por ubicación viaja por los relays cercanos al geohash (FACTS.md, H-4), no por los built-in. Pendiente decidir cómo obtener el CSV (¿submódulo, copia versionada en este repo, fetch en runtime?).
+- **P-015** [PROPUESTA] `GEOHASH_MAX_PRECISION=5` se mantiene como política de privacidad de este proyecto, aunque el cliente oficial publica canales hasta precisión 8 (FACTS.md, H-3). Motivo: con precisión ≥6 se observa tráfico de barrio; el objetivo es el semáforo de salud, no el detalle fino. Documentar el descarte de celdas finas.
+- **P-016** [PROPUESTA] Estados del semáforo: mantener los 4 (OK, degradado, down, incompatible) más SILENCIOSO (P-001), con criterios de incompatibilidad basados en NIP-11 (`auth_required`, `min_pow_difficulty` > 8, `payment_required`, kinds rechazados) y NIP-66 (tag `R`). Fuente: FACTS.md H-7, Q-011. Pendiente de que el supervisor confirme P-001.
+

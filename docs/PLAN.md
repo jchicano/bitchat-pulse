@@ -2,7 +2,7 @@
 
 | Fase | Prompt | Resultado | Aprobación del supervisor |
 |------|--------|-----------|---------------------------|
-| 0 | prompts/00-verificacion.md | FACTS.md verificado | Revisar fuentes citadas |
+| 0 | prompts/00-verificacion.md | FACTS.md verificado (2026-10-31): H-1..H-7 resueltas, ver FACTS.md | ⏳ Pendiente: revisar fuentes citadas |
 | 1 | prompts/01-colector-sondeo.md | Colector + sondeo + clasificador + CLI | Ejecutar tests y `status` con relays reales |
 | 2 | prompts/02-deteccion.md | Detección de picos con gating por salud | Revisar backtest y falsos positivos |
 | 3 | prompts/03-exportacion.md | JSON públicos + test de privacidad | Comprobar que no hay campos prohibidos |
