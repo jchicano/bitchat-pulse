@@ -33,5 +33,5 @@ Etiquetas: [Seguro] [Probable] [Suposición] = confianza de quien lo detectó (C
 ## Decisiones del supervisor pendientes
 - **Q-015** Cuenta/organización de GitHub, nombre definitivo del repo, dominio, gestión de secretos.
 - **Q-016** Qué agente de código se usará (afecta a cómo pasar contexto entre fases).
-- **Q-018** ¿Se confirma el quinto estado SILENCIOSO (P-001)?
-- **Q-019** ¿Se confirma el stack propuesto (P-002) y el monorepo (P-011)?
+- **Q-018** ¿Se confirma el quinto estado SILENCIOSO (P-001)? → 2026-10-31: el supervisor preguntó los casos de uso; respuesta dada en sesión. **Pendiente de su confirmación.**
+- **Q-019** ¿Se confirma el stack propuesto (P-002) y el monorepo (P-011)? → RESUELTO 2026-10-31: confirmado por el supervisor → D-010.

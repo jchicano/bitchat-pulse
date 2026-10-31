@@ -12,10 +12,11 @@ Estado a fecha 2026-10-31. Origen: conversación entre el supervisor (Jay) y Cla
 - **D-007** (2026-10-31, origen P-015) `GEOHASH_MAX_PRECISION=5` confirmado como política de privacidad de este proyecto.
 - **D-008** (2026-10-31, origen P-016) Criterios del estado INCOMPATIBLE confirmados: NIP-11 `auth_required`, `min_pow_difficulty` > 8, `payment_required`, kinds rechazados; y NIP-66 tag `R`.
 - **D-009** (2026-10-31, origen P-014) Lista de relays a sondear: **directorio geográfico oficial** (`relays/online_relays_gps.csv`, 441 entradas, fuente con más entradas). Obtención: **copia versionada en este repo** (en `config/`) con cabecera de procedencia (URL + commit upstream + fecha); refresco con un comando documentado y automatización de refresco en la fase 6 (CI). Se añade `relay.damus.io`, único relay built-in ausente del CSV (verificado 2026-10-31). Sin fetch en runtime ni submodules.
+- **D-010** (2026-10-31, origen P-002 + P-011, cierra Q-019) Stack del colector **TypeScript + Node** con `ws`, `better-sqlite3` y `vitest`, y **monorepo** con `collector/` y `web/` en el mismo repo. Confirmado explícitamente por el supervisor.
 
 ## PROPUESTAS (hechas por Claude, SIN confirmación explícita del supervisor)
 - **P-001** Quinto estado **SILENCIOSO** (relay que funciona pero sin tráfico de Bitchat). El supervisor pidió cuatro estados; este es añadido. Motivo: evitar falsos "down" por baja actividad.
-- **P-002** Stack del colector: TypeScript + Node, `ws`, `better-sqlite3`, `vitest`.
+- **P-002** ~~Stack del colector~~ → **CONFIRMADA 2026-10-31** como **D-010** (TypeScript + Node, `ws`, `better-sqlite3`, `vitest`).
 - **P-003** Privacidad por diseño: solo agregados, k-anonimato K=5, geohash máx. precisión 5. Valores NO medidos.
 - **P-004** Arquitectura de despliegue: colector en VPS o Fly.io (proceso 24/7); frontend estático en Cloudflare Pages; el frontend solo lee JSON públicos, nunca la base de datos.
 - **P-005** Sin dominio propio al inicio (usar `*.pages.dev`); comprar uno si hay tracción.
@@ -24,7 +25,7 @@ Estado a fecha 2026-10-31. Origen: conversación entre el supervisor (Jay) y Cla
 - **P-008** Frontend: Vite + TypeScript + MapLibre GL.
 - **P-009** Detección de picos con EWMA/z-score por celda, con *gating* por salud del relay (picos "no concluyentes" si un relay estaba degradado, caído o silencioso).
 - **P-010** Licencia MIT.
-- **P-011** Monorepo (`collector/` + `web/` en el mismo repo).
+- **P-011** Monorepo (`collector/` + `web/` en el mismo repo). → **CONFIRMADA 2026-10-31** como **D-010**.
 - **P-012** Hallazgo para el post técnico: "¿cuánta información revelan los canales geohash públicos?" y "% de relays fiables". Solo si los datos lo sostienen.
 - **P-013** Desplegar el colector pronto (tras la fase 1) para acumular histórico, aunque no exista frontend.
 
