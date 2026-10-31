@@ -1,0 +1,12 @@
+{
+  "_aviso": "Valores iniciales NO medidos. Ajustar con datos reales.",
+  "probe_interval_seconds": 180,
+  "handshake_timeout_ms": 5000,
+  "eose_timeout_ms": 8000,
+  "degraded_latency_ms": 1500,
+  "degraded_flow_ratio_of_baseline": 0.3,
+  "silent_after_minutes": 30,
+  "bucket_minutes": 5,
+  "geohash_max_precision": 5,
+  "k_min_events": 5
+}

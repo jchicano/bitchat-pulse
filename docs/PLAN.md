@@ -1,0 +1,20 @@
+# PLAN
+
+| Fase | Prompt | Resultado | Aprobación del supervisor |
+|------|--------|-----------|---------------------------|
+| 0 | prompts/00-verificacion.md | FACTS.md verificado | Revisar fuentes citadas |
+| 1 | prompts/01-colector-sondeo.md | Colector + sondeo + clasificador + CLI | Ejecutar tests y `status` con relays reales |
+| 2 | prompts/02-deteccion.md | Detección de picos con gating por salud | Revisar backtest y falsos positivos |
+| 3 | prompts/03-exportacion.md | JSON públicos + test de privacidad | Comprobar que no hay campos prohibidos |
+| 4 | prompts/04-despliegue-colector.md | Docker, healthz, backups, DEPLOY.md | Ejecutar despliegue (secretos del supervisor) |
+| 5 | prompts/05-frontend.md | Web estática con semáforo, mapa y línea temporal | Probar en móvil y escritorio |
+| 6 | prompts/06-ci-cd.md | CI y Cloudflare Pages | Configurar secretos, validar preview |
+| 7 | prompts/07-pulido.md | README, análisis de privacidad, borrador de post | Que otra persona lo ejecute solo con el README |
+
+## Reglas de paso entre fases
+- No se pasa de fase sin que el supervisor ejecute los criterios de aceptación.
+- Al empezar una fase, el agente relee AGENTS.md, DECISIONS.md, FACTS.md y los artefactos de la fase anterior.
+- Si algo contradice FACTS.md, se detiene y avisa.
+
+## Nota de orden (propuesta P-013)
+La fase 4 puede adelantarse justo tras la fase 1 para empezar a acumular histórico mientras se construye el resto.
