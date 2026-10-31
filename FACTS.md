@@ -24,6 +24,17 @@ Fuentes principales de la fase 0:
 - **PoW (NIP-13)**: el cliente mina PoW con target de **8 bits** para kinds 20000 salientes y usa ≥8 bits para saltarse límites de rate por emisor en eventos entrantes (nunca rechaza por falta de PoW). Fuentes: `bitchat/Nostr/NostrPoW.swift:16-24`, `bitchat/ViewModels/MessageRateLimiter.swift:69-71`.
 - **NIP-11 de relays integrados** (sondeo HTTP 2026-10-31): `nos.lol`, `relay.primal.net` y `offchain.pub` responden NIP-11 (software strfry u otros; `supported_nips` incluye 1, 2, 11, 40…). `relay.damus.io` no respondió desde esta red (HTTP 000, 2 intentos) — SIN VERIFICAR si es bloqueo local de red o estado del relay. `bitchat.nostr1.com` (del directorio geo) responde NIP-11 con `auth_required: false`, `min_pow_difficulty: 0`. `nostr.2b9t.xyz` no respondió NIP-11.
 
+## Verificados (fase 1, 2026-10-31)
+
+Mediciones propias con el colector de `collector/` (TypeScript). "Desde la red del agente" = un solo punto de observación; no equivale a estado global (Q-022).
+
+- **F1-1 (calidad del CSV upstream)**: `config/online_relays_gps.csv` (commit `04995f68…`, sha256 `81152310…f8401a`) tiene **441 filas**, de las cuales **117 llevan puerto explícito** (115 × `:443`, 1 × `:444`, 1 × `:8443`). Tras normalizar a `wss://` quedan **326 endpoints únicos**: 115 filas son duplicados del tipo `host` + `host:443` (el parser de URL elimina el puerto por defecto). Con `relay.damus.io` (D-009) la lista de sondeo es de **327 relays**. Fuente: análisis del propio CSV, `collector/test/relays.test.ts`.
+- **F1-2 (sondeo de flota completa)**: 2026-10-31 08:28–08:30 UTC, 327 relays, 138 s en total, concurrencia 4. Resultado: **OK 223, DOWN 87, DEGRADADO 11, INCOMPATIBLE 6, SILENCIOSO 0**. SILENCIOSO = 0 es esperado: aún no había cobertura de escucha (P-020), así que los relays sanos sin medición figuran como `OK/no_flow_coverage`. Datos en `collector/data/pulse.db` (no versionada).
+- **F1-3 (`relay.damus.io`)**: en ese sondeo, `connection_timeout` (WebSocket) desde la red del agente; en fase 0 fue HTTP 521. Sigue **SIN VERIFICAR** si es un estado global o un bloqueo local (Q-022).
+- **F1-4 (escucha real de 90 s)**: 2026-10-31 08:31–08:32 UTC, 6 relays (`bitchat.nostr1.com`, `nos.lol`, `relay.primal.net`, `offchain.pub`, `yabu.me`, `temp.iris.to`), solo `REQ`/`CLOSE`. Contados **341 eventos, todos kind 20001** (0 de kind 20000 en esa ventana concreta). Descartados: **514 sin tag `g`**, 18 con `g` no válido (caracteres fuera de `[0-9a-z]`), 3 con `created_at` más de 5 min en el futuro. Causa de los eventos sin `g`: **SIN VERIFICAR** (Q-024).
+- **F1-5 (cap de privacidad aplicado)**: en los agregados de esa escucha, las longitudes de geohash almacenadas son **1, 2, 4 y 5** (ninguna > 5, D-007). La longitud **1** no corresponde a ningún nivel del cliente iOS (H-3: 2/4/5/6/7/8) → origen **SIN VERIFICAR** (Q-026).
+- **F1-6 (comportamiento de relays ante `REQ` de kinds Bitchat)**: se observaron en vivo los cuatro tipos de respuesta que usa el clasificador: EOSE correcto, `CLOSED` con `auth-required` (INCOMPATIBLE), handshake lento > 1,5 s y EOSE que no llega en 8 s (DEGRADADO). Ejemplos del sondeo F1-2: `relay.solife.me` → INCOMPATIBLE/`auth_required`; `espelho.girino.org` → DEGRADADO/`eose_timeout`; `nostr.middling.mydns.jp` → DEGRADADO/`handshake_latency` (2132 ms).
+
 ## Hipótesis de la fase 0 — resultado
 
 | ID | Hipótesis | Estado | Fuente |

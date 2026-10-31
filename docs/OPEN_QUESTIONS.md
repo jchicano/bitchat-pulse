@@ -15,6 +15,12 @@ Etiquetas: [Seguro] [Probable] [Suposición] = confianza de quien lo detectó (C
 - **Q-021** [Seguro] Etiquetas observadas sin origen identificado en kind 20000 (`glub`, `you`, `nymattest`, `ms`, `d`, `h`) y eventos 20001 con `g` de longitud 13. ¿Cliente Android? Requiere revisar `permissionlesstech/bitchat-android` (SIN VERIFICAR).
 - **Q-022** [Probable] `relay.damus.io` no respondió NIP-11 desde la red del agente (2 intentos). Puede ser bloqueo local, no necesariamente un relay caído. El colector debe distinguir "no responde desde MI red" de "down global" (contrastando con NIP-66/nostr.watch).
 
+## Nuevas tras la fase 1 (2026-10-31)
+- **Q-023** [Seguro] D-008 cita el tag `R` de NIP-66 como criterio de INCOMPATIBLE, pero fase 1 solo implementa NIP-11 + `CLOSED`/`NOTICE` (P-018). Falta decidir si fase 2 añade la suscripción a kind 30166 y a qué monitores.
+- **Q-024** [Seguro] En 90 s de escucha real, 514 eventos 20000/20001 llegaron **sin tag `g`** (frente a 341 con `g`). ¿Otros clientes, otros usos de esos kinds, o canales no geográficos? Afecta a cuánto tráfico útil hay. Descartados, no almacenados.
+- **Q-025** [Seguro] 87 de 327 relays figuran DOWN desde la red del agente en un único sondeo. Sin segundo punto de observación no se puede distinguir "relay caído" de "mi red no llega". ¿Se acepta ese sesgo en la narrativa o se añade contraste (NIP-66, otro VPS)?
+- **Q-026** [Probable] Se almacenaron geohashes de longitud 1 en kind 20001, nivel inexistente en el cliente iOS (H-3). ¿Cliente Android, otro software, o datos mal formados? Relacionado con Q-021.
+
 ## Riesgos de datos y producto
 - **Q-006** [Probable] Sesgo: solo se observa a quien usa internet y relays; la malla Bluetooth no es observable. La narrativa debe decirlo.
 - **Q-007** [Seguro] Sin histórico no hay demo. Decidir cuándo desplegar el colector (propuesta: tras la fase 1).
