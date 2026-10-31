@@ -1,0 +1,22 @@
+{
+  "name": "bitchat-pulse",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Unofficial collector and relay-health dashboard for Bitchat geohash channels (passive, aggregates only).",
+  "license": "MIT",
+  "type": "module",
+  "workspaces": [
+    "collector"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p collector/tsconfig.json",
+    "collect": "npm run build --silent && node collector/dist/cli/index.js collect",
+    "probe": "npm run build --silent && node collector/dist/cli/index.js probe",
+    "status": "npm run build --silent && node collector/dist/cli/index.js status",
+    "test": "npm test -w collector",
+    "typecheck": "tsc -p collector/tsconfig.json --noEmit"
+  }
+}
