@@ -1,5 +1,5 @@
 {
-  "_aviso": "Valores iniciales NO medidos. Ajustar con datos reales.",
+  "_aviso": "Valores iniciales NO medidos (Q-014). Ajustar con datos reales. El codigo no lleva umbrales.",
   "probe_interval_seconds": 180,
   "handshake_timeout_ms": 5000,
   "eose_timeout_ms": 8000,
@@ -8,5 +8,27 @@
   "silent_after_minutes": 30,
   "bucket_minutes": 5,
   "geohash_max_precision": 5,
-  "k_min_events": 5
+  "k_min_events": 5,
+
+  "nip11_timeout_ms": 6000,
+  "max_pow_difficulty": 8,
+  "max_concurrent_probes": 4,
+  "probe_jitter_ratio": 0.25,
+  "recent_probe_window": 6,
+  "recent_disconnect_threshold": 2,
+  "baseline_window_buckets": 12,
+  "baseline_min_buckets": 6,
+  "flow_baseline_min_events": 3,
+  "silent_coverage_min_ratio": 0.75,
+
+  "dedupe_cache_size": 20000,
+  "reconnect_initial_backoff_ms": 1000,
+  "reconnect_max_backoff_ms": 60000,
+  "subscribe_since_seconds": 300,
+  "max_concurrent_subscriptions": 100,
+  "collector_flush_interval_ms": 5000,
+  "max_future_skew_seconds": 300,
+
+  "user_agent": "bitchat-pulse/0.1 (unofficial relay health monitor; passive read-only)",
+  "db_path": "collector/data/pulse.db"
 }
