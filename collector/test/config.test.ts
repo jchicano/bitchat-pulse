@@ -1,0 +1,38 @@
+import { describe, expect, it } from "vitest";
+import { loadConfig, parseThresholds } from "../src/config.js";
+import { TEST_CONFIG_PATH, testThresholds } from "./helpers.js";
+
+describe("thresholds config", () => {
+  it("loads the example config with every required key", () => {
+    const config = loadConfig(TEST_CONFIG_PATH);
+    expect(config.thresholds.geohash_max_precision).toBe(5);
+    expect(config.thresholds.bucket_minutes).toBe(5);
+    expect(config.userAgent).toContain("bitchat-pulse");
+    expect(config.configPath).toBe(TEST_CONFIG_PATH);
+  });
+
+  it("keeps no thresholds in code: a missing key is an error, not a default", () => {
+    expect(() => parseThresholds({})).toThrow(/invalid thresholds/);
+    expect(() => parseThresholds({ geohash_max_precision: 5 })).toThrow(/probe_interval_seconds/);
+  });
+
+  it("rejects a non-numeric threshold", () => {
+    const raw = { ...testThresholds(), eose_timeout_ms: "8000" };
+    expect(() => parseThresholds(raw)).toThrow(/eose_timeout_ms/);
+  });
+
+  it("enforces the geohash privacy cap range (D-007)", () => {
+    expect(() => parseThresholds({ ...testThresholds(), geohash_max_precision: 13 })).toThrow(
+      /geohash_max_precision/,
+    );
+    expect(() => parseThresholds({ ...testThresholds(), geohash_max_precision: 0 })).toThrow(
+      /geohash_max_precision/,
+    );
+  });
+
+  it("validates the coverage ratio", () => {
+    expect(() => parseThresholds({ ...testThresholds(), silent_coverage_min_ratio: 2 })).toThrow(
+      /silent_coverage_min_ratio/,
+    );
+  });
+});
