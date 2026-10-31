@@ -3,12 +3,17 @@
 Etiquetas: [Seguro] [Probable] [Suposición] = confianza de quien lo detectó (Claude).
 
 ## A verificar en la fase 0
-- **Q-001** Kind y etiquetas reales de los eventos de canales por ubicación. [Suposición] kind 20000 + etiqueta `g`.
-- **Q-002** Relays por defecto del cliente oficial y cómo se eligen (por geohash, lista fija, etc.).
-- **Q-003** Precisión de geohash usada por los canales.
-- **Q-004** Cobertura real de NIP-66 y de monitores existentes (p. ej. nostr.watch). [Suposición] útil para contrastar.
-- **Q-005** Cómo obtiene los datos bitmap.lat y con qué cobertura. Solo se leyó su meta-descripción.
-- **Q-011** Qué significa INCOMPATIBLE según versión y cliente (auth, pago, PoW, kinds rechazados).
+- **Q-001** Kind y etiquetas reales de los eventos de canales por ubicación. → RESUELTO 2026-10-31: kinds 20000 (chat) y 20001 (presencia), etiqueta `g` (más `n`, `nonce`, `r`, `t`…). Ver FACTS.md H-1/H-2.
+- **Q-002** Relays por defecto del cliente oficial y cómo se eligen. → RESUELTO 2026-10-31: 4 built-in para privados + directorio geo (441 relays) con los 5 más cercanos por geohash. Ver FACTS.md H-4. Ver P-014 para decidir qué sondea este proyecto.
+- **Q-003** Precisión de geohash usada por los canales. → RESUELTO 2026-10-31: niveles 2/4/5/6/7/8 según nivel de canal; presencia solo en baja precisión. Ver FACTS.md H-3. Ver P-015 sobre el cap de precisión 5.
+- **Q-004** Cobertura real de NIP-66 y de monitores existentes (p. ej. nostr.watch). [Parcial] 2026-10-31: NIP-66 es draft; se observaron 504 eventos 30166 y 2 anuncios 10166 en nos.lol en 60 s. Cobertura total SIN VERIFICAR (ver FACTS.md).
+- **Q-005** Cómo obtiene los datos bitmap.lat y con qué cobertura. Solo se leyó su meta-descripción. [SIN VERIFICAR]
+- **Q-011** Qué significa INCOMPATIBLE según versión y cliente (auth, pago, PoW, kinds rechazados). [Parcial] 2026-10-31: ver P-016; campos verificados en NIP-11 `limitation` y NIP-66 tag `R`. El comportamiento real de rechazo de cada relay frente a kind 20000 requiere sondeo activo en fase 1.
+
+## Nuevas tras la fase 0 (2026-10-31)
+- **Q-020** [Seguro] El puente malla→Nostr (etiqueta `r`, kinds 20000/20001) hace observable parte del tráfico de malla por internet. Afecta a la narrativa de privacidad (matiza Q-006): no toda la malla es local.
+- **Q-021** [Seguro] Etiquetas observadas sin origen identificado en kind 20000 (`glub`, `you`, `nymattest`, `ms`, `d`, `h`) y eventos 20001 con `g` de longitud 13. ¿Cliente Android? Requiere revisar `permissionlesstech/bitchat-android` (SIN VERIFICAR).
+- **Q-022** [Probable] `relay.damus.io` no respondió NIP-11 desde la red del agente (2 intentos). Puede ser bloqueo local, no necesariamente un relay caído. El colector debe distinguir "no responde desde MI red" de "down global" (contrastando con NIP-66/nostr.watch).
 
 ## Riesgos de datos y producto
 - **Q-006** [Probable] Sesgo: solo se observa a quien usa internet y relays; la malla Bluetooth no es observable. La narrativa debe decirlo.
