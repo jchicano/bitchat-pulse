@@ -106,3 +106,9 @@ No verificado en fase 3:
 - **F6-1 (workflows)**: `.github/workflows/ci.yml` (lint/typecheck/tests/build collector+web Node 20/22), `.github/workflows/deploy-pages.yml` (Cloudflare Pages with previews). `dependabot.yml` added.
 - **F6-2 (security/headers)**: `web/public/_headers` with CSP allowing MapLibre/OSM tiles, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`; `_redirects` for SPA. `VITE_DATA_BASE` configurable via env.
 - **F6-3 (docs)**: `docs/RELEASE.md` with procedure and list of secrets/variables without values.
+
+
+## Fase 7 — Polished docs (2026-11-01)
+
+- **F7-1 (core docs)**: `README.md` updated (what/arch/quickstart/privacy/limits), `LICENSE` (MIT), `CONTRIBUTING.md`, `SECURITY.md`.
+- **F7-2 (analysis)**: `docs/PRIVACY_ANALYSIS.md`, `docs/RELAY_RELIABILITY.md`, `docs/POST_DRAFT.md`.
