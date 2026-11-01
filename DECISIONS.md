@@ -96,4 +96,10 @@ Ninguna contradice una CONFIRMADA. Confirmadas por el supervisor el 2026-11-01.
 
 - **P-041** [CONFIRMADA 2026-11-01] **Stack Vite + TypeScript + MapLibre GL**: sin frameworks pesados. Motivo: estático, ligero, fácil de servir desde Cloudflare Pages/VPS estático, MapLibre es open-source para mostrar celdas geohash. Los tiles se documentarán con su política de uso. No se añaden analíticas ni cookies.
 
+### 2026-11-01 — Fase 6 (CI/CD). Confirmadas por el supervisor el 2026-11-01
+
+Ninguna contradice una CONFIRMADA. Confirmadas por el supervisor el 2026-11-01.
+
+- **P-042** [CONFIRMADA 2026-11-01] **GitHub Actions + Cloudflare Pages**: CI ejecuta lint/typecheck/tests/build para collector y web en PR/push a main. Despliegue a Cloudflare Pages con previews por rama y producción desde main. Secretos gestionados por el supervisor (sin valores en repo). Motivo: Pages es estático, gratuito, previews útiles, integración nativa.
+
 

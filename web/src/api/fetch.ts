@@ -1,6 +1,6 @@
 import type { Meta, Status, Activity, Anomalies } from '../types';
 
-const DATA_BASE = '/data';
+const DATA_BASE = import.meta.env.VITE_DATA_BASE || '/data';
 
 async function fetchJson<T>(filename: string): Promise<T> {
   const response = await fetch(`${DATA_BASE}/${filename}`, {
