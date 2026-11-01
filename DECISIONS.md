@@ -102,4 +102,10 @@ Ninguna contradice una CONFIRMADA. Confirmadas por el supervisor el 2026-11-01.
 
 - **P-042** [CONFIRMADA 2026-11-01] **GitHub Actions + Cloudflare Pages**: CI ejecuta lint/typecheck/tests/build para collector y web en PR/push a main. Despliegue a Cloudflare Pages con previews por rama y producción desde main. Secretos gestionados por el supervisor (sin valores en repo). Motivo: Pages es estático, gratuito, previews útiles, integración nativa.
 
+### 2026-11-01 — Fase 7 (polish). Confirmadas por el supervisor el 2026-11-01
+
+Ninguna contradice una CONFIRMADA. Confirmadas por el supervisor el 2026-11-01.
+
+- **P-043** [CONFIRMADA 2026-11-01] **Licencia MIT**: se añade `LICENSE` MIT (P-010). Motivo: permisiva, compatible con proyectos comunitarios, facilita forks/uso. Proyecto no oficial, sin relación con Bitchat ni su autor.
+
 
