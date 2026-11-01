@@ -45,6 +45,22 @@ Mediciones propias con `collector/` sobre la fase 1. Igual que en F1, "desde la 
 - **F2-4 (calentamiento por franja)**: con `bucket_minutes=5`, una franja `(día_semana, hora UTC)` recibe **12 observaciones por semana** (12 buckets de 5 min = 1 h). `detection_min_observations=4` se alcanza con ~20 min de datos de esa hora, no con 4 semanas. Verificado por construcción y por el test de `slotKey`.
 - **F2-5 (privacidad de la tabla nueva)**: `anomalies` guarda `geohash` (≤5), `kind`, `window_start`, contadores, `score`, `state`, `reason`, `detected_at`. El test de privacidad recorre todas las tablas y falla si aparece una columna prohibida (contenido, pubkey, nick, id de evento); `reason` solo contiene estados y URLs de relay. Verificado con `npm test`.
 
+## Fase 3 — exportación pública (2026-11-01)
+
+- **F3-1 (exportador)**: `collector/src/export/{payload,atomic}.ts` + `collector/src/cli/export.ts`. `pulse export [--out DIR] [--every N]` construye los cuatro JSON desde SQLite y los escribe con temporal + `fsync` + `rename` (un archivo atómico cada uno). Verificado por `export-payload.test.ts` (8 tests de contrato) y `export-atomic.test.ts` (4 tests: directorios, JSON válido, sin temporales, sobrescritura).
+- **F3-2 (instantánea real de `/examples`)**: `node collector/dist/cli/index.js export --out examples` a las **2026-11-01T07:29:16Z** sobre la BD real: **327 relays** (327 con historial), **81 celdas**, **0 picos**. Tamaños: `status.json` 200 149 B, `activity.json` 35 827 B, `meta.json` 354 B, `anomalies.json` 189 B. Una pasada a `public-data/` 30 s después dio 82 celdas: el número depende de los buckets acumulados, por eso la instantánea está fechada.
+- **F3-3 (K y precisión)**: una celda solo se publica si `events_24h >= 5` **y** `events_7d >= 5`; los picos, si `events >= 5`. El geohash se trunca a `min(geohash_max_precision, 5)` (D-007) y las celdas que colapsan se suman. Verificado por los tests de payload (K, truncado 4→`dr5r`, tope 5 con config 7) y por el test de privacidad sobre `/examples`.
+- **F3-4 (esquemas)**: `schemas/{meta,status,activity,anomalies}.schema.json` (draft-07, `additionalProperties: false`) validados con `ajv` 8 (devDependency) en `export-schemas.test.ts`, tanto para payloads generados como para los cuatro ejemplos versionados.
+- **F3-5 (privacidad de la exportación)**: `export-privacy.test.ts` recorre claves y valores de los JSON (generados y de `/examples`): falla con claves prohibidas (`id`, `event_id`, `pubkey`, `sig`, `content`, `nick`, `author`, `tags`…), valores con forma de id/clave (64 hex, `nsec1…`, `npub1…`), celdas bajo K o geohashes de más de 5 caracteres. Pasa con la instantánea real.
+- **F3-6 (suite completa)**: `npm test` → **20 archivos, 183 tests**, y `npm run typecheck` sin errores (2026-11-01T08:32Z).
+
+No verificado en fase 3:
+
+- Que un frontend consuma el contrato (fase 5) ni que un servidor estático lo sirva con caché/compresión (fase 4/6).
+- Consistencia entre los cuatro archivos durante el `rename` (es atómica **por archivo**, no una transacción; documentado en `docs/DATA_CONTRACT.md`).
+- Crecimiento real de `status.json` con historial de 24 h completo (la instantánea solo tiene un sondeo por relay) y con una flota que cambie de estado a menudo.
+- Si K debe contar usuarios distintos en vez de eventos agregados por relay (Q-030). La definición publicada es "eventos".
+
 ## Hipótesis de la fase 0 — resultado
 
 | ID | Hipótesis | Estado | Fuente |

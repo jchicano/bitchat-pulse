@@ -5,7 +5,7 @@
 | 0 | prompts/00-verificacion.md | FACTS.md verificado y **aprobado por el supervisor (2026-10-31)** | ✅ FASE 0 CERRADA |
 | 1 | prompts/01-colector-sondeo.md | Colector + sondeo + clasificador + CLI | ✅ Verificado por el supervisor (2026-11-01): `npm ci`, `npm test` (114 tests) y `npm run typecheck` correctos; `status` con relays reales |
 | 2 | prompts/02-deteccion.md | Detección de picos con gating por salud (`docs/DETECTION.md`) | ✅ Supervisor indica continuar (2026-11-01); backtest y falsos positivos documentados en `docs/DETECTION.md` |
-| 3 | prompts/03-exportacion.md | JSON públicos + test de privacidad | Comprobar que no hay campos prohibidos |
+| 3 | prompts/03-exportacion.md | Exportador + esquemas + ejemplos reales (`docs/DATA_CONTRACT.md`) | Implementada y con 183 tests; pendiente: `npm test`, `npm run export` y revisar `/examples` |
 | 4 | prompts/04-despliegue-colector.md | Docker, healthz, backups, DEPLOY.md | Ejecutar despliegue (secretos del supervisor) |
 | 5 | prompts/05-frontend.md | Web estática con semáforo, mapa y línea temporal | Probar en móvil y escritorio |
 | 6 | prompts/06-ci-cd.md | CI y Cloudflare Pages | Configurar secretos, validar preview |
