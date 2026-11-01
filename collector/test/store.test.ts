@@ -98,10 +98,49 @@ describe("Store — probes and status history", () => {
   });
 });
 
+describe("Store — anomalies", () => {
+  const record = {
+    geohash: "dr5re",
+    kind: 20001,
+    windowStart: 600,
+    events: 60,
+    baselineEvents: 10,
+    score: 15.811,
+    state: "pico",
+    reason: "ok",
+    detectedAt: 1000,
+  };
+
+  it("upserts by (geohash, kind, window) and filters by range and state", () => {
+    const store = new Store(openDb(":memory:"));
+    store.upsertAnomaly(record);
+    store.upsertAnomaly({ ...record, events: 70, state: "no_concluyente", reason: "health:DOWN:wss://a" });
+    store.upsertAnomaly({ ...record, geohash: "dr5rf", windowStart: 1200 });
+
+    const all = store.listAnomalies({ from: 0, to: 5000 });
+    expect(all).toHaveLength(2);
+    expect(all.find((a) => a.geohash === "dr5re")).toMatchObject({
+      events: 70,
+      state: "no_concluyente",
+      reason: "health:DOWN:wss://a",
+    });
+    expect(store.listAnomalies({ from: 0, to: 5000, state: "pico" })).toHaveLength(1);
+    expect(store.listAnomalies({ from: 0, to: 900 })).toHaveLength(1);
+  });
+
+  it("deletes by range for detect --reset", () => {
+    const store = new Store(openDb(":memory:"));
+    store.upsertAnomaly(record);
+    store.upsertAnomaly({ ...record, windowStart: 1200 });
+    expect(store.deleteAnomalies(0, 900)).toBe(1);
+    expect(store.listAnomalies({ from: 0, to: 5000 })).toHaveLength(1);
+  });
+});
+
 describe("migrations", () => {
   it("are idempotent", () => {
     const db = openDb(":memory:");
     expect(() => migrate(db)).not.toThrow();
-    expect(db.pragma("user_version", { simple: true })).toBe(1);
+    expect(db.pragma("user_version", { simple: true })).toBe(2);
   });
 });

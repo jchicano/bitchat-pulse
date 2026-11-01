@@ -38,6 +38,41 @@ export interface StatusRecord {
   details: Record<string, unknown>;
 }
 
+/** One row per (relay, geohash, window, kind): the input of the detector. */
+export interface BucketRow {
+  relay: string;
+  geohash: string;
+  kind: number;
+  windowStart: number;
+  count: number;
+}
+
+export interface StatusRow {
+  relay: string;
+  evaluatedAt: number;
+  status: string;
+}
+
+export interface AnomalyRecord {
+  geohash: string;
+  kind: number;
+  windowStart: number;
+  events: number;
+  baselineEvents: number;
+  score: number;
+  /** "pico" | "no_concluyente" */
+  state: string;
+  reason: string;
+  detectedAt: number;
+}
+
+export interface AnomalyFilter {
+  from: number;
+  to: number;
+  state?: string;
+  limit?: number;
+}
+
 interface ProbeRow {
   probe_id: number;
   relay: string;
@@ -259,5 +294,110 @@ export class Store {
          ORDER BY h.relay`,
       )
       .all() as { relay: string; evaluatedAt: number; status: string; reasonCode: string; details: string | null }[];
+  }
+
+  /** All bucket rows in [fromSec, toSec), ordered for chronological processing. */
+  bucketRows(fromSec: number, toSec: number): BucketRow[] {
+    return this.db
+      .prepare(
+        `SELECT relay AS relay, geohash AS geohash, kind AS kind,
+                window_start AS windowStart, event_count AS count
+         FROM activity_buckets
+         WHERE window_start >= ? AND window_start < ?
+         ORDER BY window_start, geohash, kind, relay`,
+      )
+      .all(fromSec, toSec) as BucketRow[];
+  }
+
+  /**
+   * Probe outcomes for a subset of relays inside a time range (peak gating).
+   * Only candidate windows call this, so the IN list stays small.
+   */
+  statusesForRelays(relays: readonly string[], fromSec: number, toSec: number): StatusRow[] {
+    if (relays.length === 0) return [];
+    const placeholders = relays.map(() => "?").join(", ");
+    return this.db
+      .prepare(
+        `SELECT relay AS relay, evaluated_at AS evaluatedAt, status AS status
+         FROM relay_status_history
+         WHERE relay IN (${placeholders}) AND evaluated_at >= ? AND evaluated_at <= ?
+         ORDER BY relay, evaluated_at`,
+      )
+      .all(...relays, fromSec, toSec) as StatusRow[];
+  }
+
+  /** Idempotent write: re-running detection over the same range updates in place. */
+  upsertAnomaly(record: AnomalyRecord): void {
+    this.db
+      .prepare(
+        `INSERT INTO anomalies (geohash, kind, window_start, events, baseline_events, score, state, reason, detected_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+         ON CONFLICT (geohash, kind, window_start) DO UPDATE SET
+           events = excluded.events,
+           baseline_events = excluded.baseline_events,
+           score = excluded.score,
+           state = excluded.state,
+           reason = excluded.reason,
+           detected_at = excluded.detected_at`,
+      )
+      .run(
+        record.geohash,
+        record.kind,
+        record.windowStart,
+        record.events,
+        record.baselineEvents,
+        record.score,
+        record.state,
+        record.reason,
+        record.detectedAt,
+      );
+  }
+
+  /** Deletes candidates in a window range, so `detect --reset` can rebuild them. */
+  deleteAnomalies(fromSec: number, toSec: number): number {
+    const result = this.db
+      .prepare(`DELETE FROM anomalies WHERE window_start >= ? AND window_start < ?`)
+      .run(fromSec, toSec);
+    return result.changes;
+  }
+
+  listAnomalies(filter: AnomalyFilter): AnomalyRecord[] {    const limit = filter.limit ?? 500;
+    if (filter.state) {
+      return this.db
+        .prepare(
+          `SELECT geohash, kind, window_start AS windowStart, events, baseline_events AS baselineEvents,
+                  score, state, reason, detected_at AS detectedAt
+           FROM anomalies
+           WHERE window_start >= ? AND window_start < ? AND state = ?
+           ORDER BY window_start DESC, score DESC
+           LIMIT ?`,
+        )
+        .all(filter.from, filter.to, filter.state, limit) as AnomalyRecord[];
+    }
+    return this.db
+      .prepare(
+        `SELECT geohash, kind, window_start AS windowStart, events, baseline_events AS baselineEvents,
+                score, state, reason, detected_at AS detectedAt
+         FROM anomalies
+         WHERE window_start >= ? AND window_start < ?
+         ORDER BY window_start DESC, score DESC
+         LIMIT ?`,
+      )
+      .all(filter.from, filter.to, limit) as AnomalyRecord[];
+  }
+
+  /** Coverage summary, so a backtest can state honestly how much data it had. */
+  dataStats(): { buckets: number; cells: number; relays: number; firstWindow: number | null; lastWindow: number | null } {
+    const row = this.db
+      .prepare(
+        `SELECT COUNT(*) AS buckets,
+                COUNT(DISTINCT geohash || '|' || kind) AS cells,
+                COUNT(DISTINCT relay) AS relays,
+                MIN(window_start) AS firstWindow,
+                MAX(window_start) AS lastWindow
+         FROM activity_buckets`,
+      )
+      .get() as { buckets: number; cells: number; relays: number; firstWindow: number | null; lastWindow: number | null };
+    return row;
   }
 }

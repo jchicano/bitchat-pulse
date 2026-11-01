@@ -67,6 +67,22 @@ const MIGRATIONS: readonly string[] = [
   );
   CREATE INDEX idx_status_relay_time ON relay_status_history (relay, evaluated_at);
   `,
+  `
+  CREATE TABLE anomalies (
+    anomaly_id      INTEGER PRIMARY KEY AUTOINCREMENT,
+    geohash         TEXT    NOT NULL,
+    kind            INTEGER NOT NULL,
+    window_start    INTEGER NOT NULL,
+    events          INTEGER NOT NULL,
+    baseline_events REAL    NOT NULL,
+    score           REAL    NOT NULL,
+    state           TEXT    NOT NULL,
+    reason          TEXT    NOT NULL,
+    detected_at     INTEGER NOT NULL
+  );
+  CREATE UNIQUE INDEX idx_anomalies_unique ON anomalies (geohash, kind, window_start);
+  CREATE INDEX idx_anomalies_window ON anomalies (window_start);
+  `,
 ];
 
 export function migrate(db: Db): void {
