@@ -23,6 +23,7 @@
     "@types/better-sqlite3": "^7.6.13",
     "@types/node": "^22.10.0",
     "@types/ws": "^8.5.13",
+    "ajv": "^8.20.0",
     "typescript": "^5.7.0",
     "vitest": "^5.0.5"
   }

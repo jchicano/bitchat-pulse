@@ -1,0 +1,80 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://bitchat-pulse.invalid/schemas/activity.schema.json",
+  "title": "bitchat-pulse activity.json",
+  "description": "Aggregated Bitchat activity per truncated geohash cell, hourly for 24h and daily for 7d. Cells below K are suppressed.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "generated_at",
+    "window_24h",
+    "window_7d",
+    "k_min_events",
+    "geohash_max_precision",
+    "cells"
+  ],
+  "definitions": {
+    "iso": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{3})?Z$"
+    },
+    "window": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["from", "to"],
+      "properties": {
+        "from": { "$ref": "#/definitions/iso" },
+        "to": { "$ref": "#/definitions/iso" }
+      }
+    }
+  },
+  "properties": {
+    "schema_version": { "const": "1" },
+    "generated_at": { "$ref": "#/definitions/iso" },
+    "window_24h": { "$ref": "#/definitions/window" },
+    "window_7d": { "$ref": "#/definitions/window" },
+    "k_min_events": { "type": "integer", "minimum": 1 },
+    "geohash_max_precision": { "type": "integer", "minimum": 1, "maximum": 5 },
+    "cells": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["geohash", "kind", "events_24h", "hours_24h", "events_7d", "days_7d"],
+        "properties": {
+          "geohash": { "type": "string", "pattern": "^[0-9a-z]{1,5}$" },
+          "kind": { "type": "integer", "minimum": 0 },
+          "events_24h": { "type": "integer", "minimum": 1 },
+          "hours_24h": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["hour_start", "events"],
+              "properties": {
+                "hour_start": { "$ref": "#/definitions/iso" },
+                "events": { "type": "integer", "minimum": 1 }
+              }
+            }
+          },
+          "events_7d": { "type": "integer", "minimum": 1 },
+          "days_7d": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["day_start", "events"],
+              "properties": {
+                "day_start": { "$ref": "#/definitions/iso" },
+                "events": { "type": "integer", "minimum": 1 }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
