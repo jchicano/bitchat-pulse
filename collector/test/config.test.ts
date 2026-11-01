@@ -35,4 +35,18 @@ describe("thresholds config", () => {
       /silent_coverage_min_ratio/,
     );
   });
+
+  it("validates the detection slot mode", () => {
+    expect(() => parseThresholds({ ...testThresholds(), detection_slot_mode: "week" })).toThrow(
+      /detection_slot_mode/,
+    );
+  });
+
+  it("validates the detection EWMA parameters", () => {
+    expect(() => parseThresholds({ ...testThresholds(), detection_alpha: 0 })).toThrow(/detection_alpha/);
+    expect(() => parseThresholds({ ...testThresholds(), detection_alpha: 2 })).toThrow(/detection_alpha/);
+    expect(() => parseThresholds({ ...testThresholds(), detection_sigma_floor: 0 })).toThrow(
+      /detection_sigma_floor/,
+    );
+  });
 });

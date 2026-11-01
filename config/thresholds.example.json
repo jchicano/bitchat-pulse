@@ -29,6 +29,15 @@
   "collector_flush_interval_ms": 5000,
   "max_future_skew_seconds": 300,
 
+  "detection_alpha": 0.3,
+  "detection_z_threshold": 3,
+  "detection_min_absolute_events": 5,
+  "detection_min_observations": 4,
+  "detection_sigma_floor": 0.5,
+  "detection_health_tolerance_seconds": 300,
+  "detection_lookback_days": 14,
+  "detection_slot_mode": "dow_hour",
+
   "user_agent": "bitchat-pulse/0.1 (unofficial relay health monitor; passive read-only)",
   "db_path": "collector/data/pulse.db"
 }
