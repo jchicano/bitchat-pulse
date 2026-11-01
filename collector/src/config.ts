@@ -38,6 +38,15 @@ export interface Thresholds {
   max_concurrent_subscriptions: number;
   collector_flush_interval_ms: number;
   max_future_skew_seconds: number;
+  detection_alpha: number;
+  detection_z_threshold: number;
+  detection_min_absolute_events: number;
+  detection_min_observations: number;
+  detection_sigma_floor: number;
+  detection_health_tolerance_seconds: number;
+  detection_lookback_days: number;
+  /** Baseline slot granularity: day-of-week + hour (prompt default) or hour only. */
+  detection_slot_mode: "dow_hour" | "hour";
 }
 
 const NUMERIC_KEYS = [
@@ -67,6 +76,13 @@ const NUMERIC_KEYS = [
   "max_concurrent_subscriptions",
   "collector_flush_interval_ms",
   "max_future_skew_seconds",
+  "detection_alpha",
+  "detection_z_threshold",
+  "detection_min_absolute_events",
+  "detection_min_observations",
+  "detection_sigma_floor",
+  "detection_health_tolerance_seconds",
+  "detection_lookback_days",
 ] as const;
 
 export interface AppConfig {
@@ -98,7 +114,11 @@ export function parseThresholds(raw: Record<string, unknown>, origin = "config")
   if (problems.length > 0) {
     throw new Error(`invalid thresholds in ${origin}:\n  ${problems.join("\n  ")}`);
   }
-  const t = out as unknown as Thresholds;
+  const slotMode = raw.detection_slot_mode;
+  if (slotMode !== "dow_hour" && slotMode !== "hour") {
+    throw new Error(`detection_slot_mode must be "dow_hour" or "hour", got ${JSON.stringify(slotMode)}`);
+  }
+  const t = { ...out, detection_slot_mode: slotMode } as unknown as Thresholds;
   if (t.geohash_max_precision < 1 || t.geohash_max_precision > 12) {
     throw new Error(`geohash_max_precision must be in [1,12] (privacy cap, D-007)`);
   }
@@ -106,6 +126,10 @@ export function parseThresholds(raw: Record<string, unknown>, origin = "config")
   if (t.silent_coverage_min_ratio < 0 || t.silent_coverage_min_ratio > 1) {
     throw new Error("silent_coverage_min_ratio must be in [0,1]");
   }
+  if (t.detection_alpha <= 0 || t.detection_alpha > 1) {
+    throw new Error("detection_alpha must be in (0,1]");
+  }
+  if (t.detection_sigma_floor <= 0) throw new Error("detection_sigma_floor must be > 0");
   return t;
 }
 
