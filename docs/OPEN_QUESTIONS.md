@@ -41,3 +41,10 @@ Etiquetas: [Seguro] [Probable] [Suposición] = confianza de quien lo detectó (C
 - **Q-016** Qué agente de código se usará (afecta a cómo pasar contexto entre fases).
 - **Q-018** ¿Se confirma el quinto estado SILENCIOSO (P-001)? → RESUELTO 2026-10-31: confirmado tras explicar los casos de uso → D-011.
 - **Q-019** ¿Se confirma el stack propuesto (P-002) y el monorepo (P-011)? → RESUELTO 2026-10-31: confirmado por el supervisor → D-010.
+
+## Nuevas tras la fase 2 (2026-11-01)
+- **Q-027** [Probable] El gating solo ve relays que **aportaron** eventos. Un relay que estaba DOWN durante el pico no aparece como contribuyente, así que la celda se ve más silenciosa (no más activa) y no se puede culpar al relay. ¿Se usa NIP-66 (kind 30166, P-018) para conocer qué relays deberían cubrir cada geohash y gatear también por ausencia?
+- **Q-028** [Seguro] Con franjas `(día_semana, hora)` y buckets de 5 min, cada franja recibe 12 observaciones por semana, pero la EWMA con α=0,3 solo recuerda ~6 (media hora). ¿Se baja α a 0,1 (memoria ~19 observaciones, cruza semanas) o se mantiene 0,3? Afecta a sensibilidad y a falsos positivos; no está medido con tráfico real.
+- **Q-029** [Seguro] Un pico que dura toda la hora se absorbe en su propia franja: la línea base sube con él y no se detecta. ¿Se añade una segunda línea base de referencia (p. ej. media del mismo día en semanas anteriores) o se documenta como límite del modelo?
+- **Q-030** [Seguro] El dedupe de eventos es solo en memoria y por relay: un relay que reconecta y reenvía, o el mismo evento visto por N relays, cuenta N veces. ¿Se añade dedupe persistente por hash con sal (sin guardar ids en claro) o se cuenta "eventos por relay" como definición explícita?
+- **Q-031** [Suposición] Las franjas usan UTC porque el geohash no indica zona horaria. Para celdas con ritmo local fuerte (p. ej. una ciudad concreta), la franja UTC no coincide con su día. ¿Se acepta el sesgo o se estima la zona horaria a partir de la propia serie (requiere muchos datos)?

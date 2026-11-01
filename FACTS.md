@@ -35,6 +35,16 @@ Mediciones propias con el colector de `collector/` (TypeScript). "Desde la red d
 - **F1-5 (cap de privacidad aplicado)**: en los agregados de esa escucha, las longitudes de geohash almacenadas son **1, 2, 4 y 5** (ninguna > 5, D-007). La longitud **1** no corresponde a ningún nivel del cliente iOS (H-3: 2/4/5/6/7/8) → origen **SIN VERIFICAR** (Q-026).
 - **F1-6 (comportamiento de relays ante `REQ` de kinds Bitchat)**: se observaron en vivo los cuatro tipos de respuesta que usa el clasificador: EOSE correcto, `CLOSED` con `auth-required` (INCOMPATIBLE), handshake lento > 1,5 s y EOSE que no llega en 8 s (DEGRADADO). Ejemplos del sondeo F1-2: `relay.solife.me` → INCOMPATIBLE/`auth_required`; `espelho.girino.org` → DEGRADADO/`eose_timeout`; `nostr.middling.mydns.jp` → DEGRADADO/`handshake_latency` (2132 ms).
 
+## Verificados (fase 2, 2026-11-01)
+
+Mediciones propias con `collector/` sobre la fase 1. Igual que en F1, "desde la red del agente" no equivale a estado global.
+
+- **F2-1 (backtest sintético etiquetado)**: `npm run backtest -- --synthetic` con `config/thresholds.example.json` (α 0,3, z 3, piso absoluto 5, min_obs 4, franja `dow_hour`). 42 días × 288 ventanas = 12 096 ventanas, 5 celdas sintéticas, semilla fija `20261101`. Resultado: **tp=1, fp=0, missed=0, gated=1, inconcluso_esperado=1, precision=1, recall=0,5**. Escenarios en `docs/DETECTION.md`. Reproducible y determinista (test `detection-backtest.test.ts`).
+- **F2-2 (suelo de Poisson)**: con la varianza EWMA sola, la misma serie sintética produjo **490 falsos positivos** sobre ruido normal; con `sigma ≥ sqrt(media)` el resultado es 0. Medición hecha durante el desarrollo; no es reproducible desde el CLI sin revertir el código (el suelo no es configurable, P-025).
+- **F2-3 (backtest real)**: instantánea 2026-11-01T07:20Z con la base acumulada: **635 filas de bucket, 140 celdas, 6 relays, 10 ventanas de 5 min** (el colector no ha estado corriendo de forma continua). 580 evaluaciones: **578 `no_baseline`** (ninguna celda alcanzó 4 observaciones en su franja), **2 `below_min_events`**, 0 candidatos, 0 picos. El tráfico real no tiene picos etiquetados: el informe no calcula precision/recall (P-030).
+- **F2-4 (calentamiento por franja)**: con `bucket_minutes=5`, una franja `(día_semana, hora UTC)` recibe **12 observaciones por semana** (12 buckets de 5 min = 1 h). `detection_min_observations=4` se alcanza con ~20 min de datos de esa hora, no con 4 semanas. Verificado por construcción y por el test de `slotKey`.
+- **F2-5 (privacidad de la tabla nueva)**: `anomalies` guarda `geohash` (≤5), `kind`, `window_start`, contadores, `score`, `state`, `reason`, `detected_at`. El test de privacidad recorre todas las tablas y falla si aparece una columna prohibida (contenido, pubkey, nick, id de evento); `reason` solo contiene estados y URLs de relay. Verificado con `npm test`.
+
 ## Hipótesis de la fase 0 — resultado
 
 | ID | Hipótesis | Estado | Fuente |
