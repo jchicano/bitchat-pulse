@@ -4,10 +4,10 @@ export function renderBanner(container: HTMLElement, generatedAt: string, staleT
   const minutesAgo = Math.floor((Date.now() - new Date(generatedAt).getTime()) / 60000);
   const agoText = timeAgo(generatedAt);
   
-  container.textContent = `Última actualización: ${agoText} (${generatedAt})`;
+  container.textContent = `Last updated: ${agoText} (${generatedAt})`;
   
   if (minutesAgo > staleThresholdMin) {
     container.classList.add('stale');
-    container.setAttribute('aria-label', `Datos antiguos: ${agoText}`);
+    container.setAttribute('aria-label', `Stale data: ${agoText}`);
   }
 }

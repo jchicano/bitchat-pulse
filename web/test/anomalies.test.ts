@@ -6,7 +6,7 @@ describe('renderAnomalies', () => {
   it('shows empty message when no anomalies', () => {
     const el = document.createElement('div');
     renderAnomalies(el, []);
-    expect(el.textContent).toContain('Sin picos');
+    expect(el.textContent).toContain('No peaks');
   });
 
   it('renders anomaly with geohash and score', () => {

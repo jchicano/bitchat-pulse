@@ -6,7 +6,7 @@ describe('renderSemaphore', () => {
   it('shows empty message when no relays', () => {
     const el = document.createElement('div');
     renderSemaphore(el, []);
-    expect(el.textContent).toContain('Sin datos');
+    expect(el.textContent).toContain('No relay data');
   });
 
   it('renders relay with status and info', () => {

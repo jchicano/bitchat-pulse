@@ -3,7 +3,7 @@ import { formatTime } from '../utils/time';
 
 export function renderAnomalies(container: HTMLElement, anomalies: Anomaly[]): void {
   if (anomalies.length === 0) {
-    container.innerHTML = '<div class="empty">Sin picos concluyentes en la ventana</div>';
+    container.innerHTML = '<div class="empty">No peaks in this window</div>';
     return;
   }
   
@@ -30,9 +30,9 @@ export function renderAnomalies(container: HTMLElement, anomalies: Anomaly[]): v
     const details = document.createElement('div');
     details.className = 'anomaly-details';
     details.innerHTML = `
-      Ventana: ${formatTime(anomaly.window_start)}<br>
-      Eventos: ${anomaly.events} (línea base: ${anomaly.baseline_events.toFixed(1)})<br>
-      Razón: ${anomaly.reason}
+      Window: ${formatTime(anomaly.window_start)}<br>
+      Events: ${anomaly.events} (baseline: ${anomaly.baseline_events.toFixed(1)})<br>
+      Reason: ${anomaly.reason}
     `;
     
     item.appendChild(header);

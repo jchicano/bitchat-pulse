@@ -6,7 +6,7 @@ describe('renderBanner', () => {
     const el = document.createElement('div');
     const now = new Date().toISOString();
     renderBanner(el, now);
-    expect(el.textContent).toContain('Última actualización');
+    expect(el.textContent).toContain('Last updated');
     expect(el.textContent).toContain('hace menos de 1 min');
   });
 
