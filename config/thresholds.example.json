@@ -38,6 +38,14 @@
   "detection_lookback_days": 14,
   "detection_slot_mode": "dow_hour",
 
+  "export_dir": "public-data",
+  "export_interval_seconds": 300,
+  "export_status_history_hours": 24,
+  "export_activity_hours": 24,
+  "export_activity_days": 7,
+  "export_anomalies_hours": 24,
+  "export_history_max_segments": 100,
+
   "user_agent": "bitchat-pulse/0.1 (unofficial relay health monitor; passive read-only)",
   "db_path": "collector/data/pulse.db"
 }

@@ -4,6 +4,7 @@ import { runAnomalies } from "./anomalies.js";
 import { runBacktest } from "./backtest.js";
 import { runCollect } from "./collect.js";
 import { runDetect } from "./detect.js";
+import { runExport } from "./export.js";
 import { runProbe } from "./probe.js";
 import { runStatus } from "./status.js";
 
@@ -16,6 +17,7 @@ Usage:
   pulse detect    [--since 14d] [--until ISO] [--dry-run] [--reset] [--limit N] [--json]
   pulse anomalies [--last 24h | --since 7d] [--state pico|no_concluyente] [--limit N] [--json]
   pulse backtest  [--since 14d] [--until ISO] [--synthetic] [--limit N] [--json]
+  pulse export    [--out DIR] [--every SECONDS]
 
 Config:  config/thresholds.json (falls back to config/thresholds.example.json)
 Env:     PULSE_CONFIG, PULSE_DB, PULSE_LOG_LEVEL=debug|info|warn|error
@@ -48,6 +50,9 @@ async function main(): Promise<void> {
       return;
     case "backtest":
       runBacktest(flags);
+      return;
+    case "export":
+      runExport(flags);
       return;
     default:
       process.stdout.write(USAGE);
