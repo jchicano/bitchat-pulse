@@ -95,7 +95,7 @@ export function renderMap(container: HTMLElement, cells: Cell[], window: '24h' |
         .setHTML(`
           <strong>Geohash:</strong> ${props.geohash}<br>
           <strong>Kind:</strong> ${props.kind}<br>
-          <strong>Eventos (${window}):</strong> ${props.events}
+          <strong>Events (${window}):</strong> ${props.events}
         `)
         .addTo(map);
     });

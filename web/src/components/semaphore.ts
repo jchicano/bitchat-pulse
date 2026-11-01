@@ -16,7 +16,7 @@ function getStatusClass(status: Relay['status']): string {
 
 export function renderSemaphore(container: HTMLElement, relays: Relay[]): void {
   if (relays.length === 0) {
-    container.innerHTML = '<div class="empty">Sin datos de relays</div>';
+    container.innerHTML = '<div class="empty">No relay data</div>';
     return;
   }
   
