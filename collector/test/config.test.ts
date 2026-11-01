@@ -49,4 +49,18 @@ describe("thresholds config", () => {
       /detection_sigma_floor/,
     );
   });
+
+  it("validates the public export settings", () => {
+    expect(() => parseThresholds({ ...testThresholds(), export_dir: 5 })).toThrow(/export_dir/);
+    expect(() => parseThresholds({ ...testThresholds(), export_dir: "  " })).toThrow(/export_dir/);
+    expect(() => parseThresholds({ ...testThresholds(), export_interval_seconds: 0 })).toThrow(
+      /export_interval_seconds/,
+    );
+    expect(() => parseThresholds({ ...testThresholds(), export_activity_days: -1 })).toThrow(
+      /export_activity_days/,
+    );
+    expect(() => parseThresholds({ ...testThresholds(), export_history_max_segments: 0 })).toThrow(
+      /export_history_max_segments/,
+    );
+  });
 });

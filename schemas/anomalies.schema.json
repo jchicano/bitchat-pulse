@@ -1,0 +1,54 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://bitchat-pulse.invalid/schemas/anomalies.schema.json",
+  "title": "bitchat-pulse anomalies.json",
+  "description": "Recent conclusive peaks. Inconclusive candidates stay internal to the collector.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "generated_at", "window", "anomalies"],
+  "definitions": {
+    "iso": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{3})?Z$"
+    },
+    "window": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["from", "to"],
+      "properties": {
+        "from": { "$ref": "#/definitions/iso" },
+        "to": { "$ref": "#/definitions/iso" }
+      }
+    }
+  },
+  "properties": {
+    "schema_version": { "const": "1" },
+    "generated_at": { "$ref": "#/definitions/iso" },
+    "window": { "$ref": "#/definitions/window" },
+    "anomalies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "geohash",
+          "kind",
+          "window_start",
+          "events",
+          "baseline_events",
+          "score",
+          "reason"
+        ],
+        "properties": {
+          "geohash": { "type": "string", "pattern": "^[0-9a-z]{1,5}$" },
+          "kind": { "type": "integer", "minimum": 0 },
+          "window_start": { "$ref": "#/definitions/iso" },
+          "events": { "type": "integer", "minimum": 1 },
+          "baseline_events": { "type": "number", "minimum": 0 },
+          "score": { "type": "number" },
+          "reason": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  }
+}

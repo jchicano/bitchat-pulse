@@ -1,0 +1,1778 @@
+{
+  "schema_version": "1",
+  "generated_at": "2026-11-01T07:29:16.000Z",
+  "window_24h": {
+    "from": "2026-10-31T07:29:16.000Z",
+    "to": "2026-11-01T07:29:16.000Z"
+  },
+  "window_7d": {
+    "from": "2026-10-25T07:29:16.000Z",
+    "to": "2026-11-01T07:29:16.000Z"
+  },
+  "k_min_events": 5,
+  "geohash_max_precision": 5,
+  "cells": [
+    {
+      "geohash": "7h",
+      "kind": 20001,
+      "events_24h": 6,
+      "hours_24h": [
+        {
+          "hour_start": "2026-10-31T08:00:00.000Z",
+          "events": 6
+        }
+      ],
+      "events_7d": 6,
+      "days_7d": [
+        {
+          "day_start": "2026-10-31T00:00:00.000Z",
+          "events": 6
+        }
+      ]
+    },
+    {
+      "geohash": "9w",
+      "kind": 20000,
+      "events_24h": 6,
+      "hours_24h": [
+        {
+          "hour_start": "2026-11-01T07:00:00.000Z",
+          "events": 6
+        }
+      ],
+      "events_7d": 6,
+      "days_7d": [
+        {
+          "day_start": "2026-11-01T00:00:00.000Z",
+          "events": 6
+        }
+      ]
+    },
+    {
+      "geohash": "9z",
+      "kind": 20001,
+      "events_24h": 9,
+      "hours_24h": [
+        {
+          "hour_start": "2026-11-01T06:00:00.000Z",
+          "events": 3
+        },
+        {
+          "hour_start": "2026-11-01T07:00:00.000Z",
+          "events": 6
+        }
+      ],
+      "events_7d": 9,
+      "days_7d": [
+        {
+          "day_start": "2026-11-01T00:00:00.000Z",
+          "events": 9
+        }
+      ]
+    },
+    {
+      "geohash": "9zqw",
+      "kind": 20001,
+      "events_24h": 6,
+      "hours_24h": [
+        {
+          "hour_start": "2026-11-01T06:00:00.000Z",
+          "events": 1
+        },
+        {
+          "hour_start": "2026-11-01T07:00:00.000Z",
+          "events": 5
+        }
+      ],
+      "events_7d": 6,
+      "days_7d": [
+        {
+          "day_start": "2026-11-01T00:00:00.000Z",
+          "events": 6
+        }
+      ]
+    },
+    {
+      "geohash": "9zqwx",
+      "kind": 20001,
+      "events_24h": 6,
+      "hours_24h": [
+        {
+          "hour_start": "2026-11-01T06:00:00.000Z",
+          "events": 1
+        },
+        {
+          "hour_start": "2026-11-01T07:00:00.000Z",
+          "events": 5
+        }
+      ],
+      "events_7d": 6,
+      "days_7d": [
+        {
+          "day_start": "2026-11-01T00:00:00.000Z",
+          "events": 6
+        }
+      ]
+    },
+    {
+      "geohash": "db",
+      "kind": 20001,
+      "events_24h": 24,
+      "hours_24h": [
+        {
+          "hour_start": "2026-10-31T08:00:00.000Z",
+          "events": 24
+        }
+      ],
+      "events_7d": 24,
+      "days_7d": [
+        {
+          "day_start": "2026-10-31T00:00:00.000Z",
+          "events": 24
+        }
+      ]
+    },
+    {
+      "geohash": "dq",
+      "kind": 20001,
+      "events_24h": 22,
+      "hours_24h": [
+        {
+          "hour_start": "2026-10-31T08:00:00.000Z",
+          "events": 4
+        },
+        {
+          "hour_start": "2026-11-01T06:00:00.000Z",
+          "events": 2
+        },
+        {
+          "hour_start": "2026-11-01T07:00:00.000Z",
+          "events": 16
+        }
+      ],
+      "events_7d": 22,
+      "days_7d": [
+        {
+          "day_start": "2026-10-31T00:00:00.000Z",
+          "events": 4
+        },
+        {
+          "day_start": "2026-11-01T00:00:00.000Z",
+          "events": 18
+        }
+      ]
+    },
+    {
+      "geohash": "dr5q",
+      "kind": 20001,
+      "events_24h": 7,
+      "hours_24h": [
+        {
+          "hour_start": "2026-10-31T08:00:00.000Z",
+          "events": 1
+        },
+        {
+          "hour_start": "2026-11-01T07:00:00.000Z",
+          "events": 6
+        }
+      ],
+      "events_7d": 7,
+      "days_7d": [
+        {
+          "day_start": "2026-10-31T00:00:00.000Z",
+          "events": 1
+        },
+        {
+          "day_start": "2026-11-01T00:00:00.000Z",
+          "events": 6
+        }
+      ]
+    },
+    {
+      "geohash": "dr5qu",
+      "kind": 20001,
+      "events_24h": 7,
+      "hours_24h": [
+        {
+          "hour_start": "2026-10-31T08:00:00.000Z",
+          "events": 1
+        },
+        {
+          "hour_start": "2026-11-01T07:00:00.000Z",
+          "events": 6
+        }
+      ],
+      "events_7d": 7,
+      "days_7d": [
+        {
+          "day_start": "2026-10-31T00:00:00.000Z",
+          "events": 1
+        },
+        {
+          "day_start": "2026-11-01T00:00:00.000Z",
+          "events": 6
+        }
+      ]
+    },
+    {
+      "geohash": "dr5r",
+      "kind": 20001,
+      "events_24h": 17,
+      "hours_24h": [
+        {
+          "hour_start": "2026-11-01T06:00:00.000Z",
+          "events": 2
+        },
+        {
+          "hour_start": "2026-11-01T07:00:00.000Z",
+          "events": 15
+        }
+      ],
+      "events_7d": 17,
+      "days_7d": [
+        {
+          "day_start": "2026-11-01T00:00:00.000Z",
+          "events": 17
+        }
+      ]
+    },
+    {
+      "geohash": "ew",
+      "kind": 20000,
+      "events_24h": 43,
+      "hours_24h": [
+        {
+          "hour_start": "2026-11-01T07:00:00.000Z",
+          "events": 43
+        }
+      ],
+      "events_7d": 43,
+      "days_7d": [
+        {
+          "day_start": "2026-11-01T00:00:00.000Z",
+          "events": 43
+        }
+      ]
+    },
+    {
+      "geohash": "ez",
+      "kind": 20001,
+      "events_24h": 24,
+      "hours_24h": [
+        {
+          "hour_start": "2026-10-31T08:00:00.000Z",
+          "events": 24
+        }
+      ],
+      "events_7d": 24,
+      "days_7d": [
+        {
+          "day_start": "2026-10-31T00:00:00.000Z",
+          "events": 24
+        }
+      ]
+    },
+    {
+      "geohash": "gb",
+      "kind": 20001,
+      "events_24h": 24,
+      "hours_24h": [
+        {
+          "hour_start": "2026-10-31T08:00:00.000Z",
+          "events": 24
+        }
+      ],
+      "events_7d": 24,
+      "days_7d": [
+        {
+          "day_start": "2026-10-31T00:00:00.000Z",
+          "events": 24
+        }
+      ]
+    },
+    {
+      "geohash": "mk",
+      "kind": 20000,
+      "events_24h": 6,
+      "hours_24h": [
+        {
+          "hour_start": "2026-11-01T06:00:00.000Z",
+          "events": 6
+        }
+      ],
+      "events_7d": 6,
+      "days_7d": [
+        {
+          "day_start": "2026-11-01T00:00:00.000Z",
+          "events": 6
+        }
+      ]
+    },
+    {
+      "geohash": "mk",
+      "kind": 20001,
+      "events_24h": 99,
+      "hours_24h": [
+        {
+          "hour_start": "2026-10-31T08:00:00.000Z",
+          "events": 6
+        },
+        {
+          "hour_start": "2026-11-01T06:00:00.000Z",
+          "events": 6
+        },
+        {
+          "hour_start": "2026-11-01T07:00:00.000Z",
+          "events": 87
+        }
+      ],
+      "events_7d": 99,
+      "days_7d": [
+        {
+          "day_start": "2026-10-31T00:00:00.000Z",
+          "events": 6
+        },
+        {
+          "day_start": "2026-11-01T00:00:00.000Z",
+          "events": 93
+        }
+      ]
+    },
+    {
+      "geohash": "s",
+      "kind": 20001,
+      "events_24h": 6,
+      "hours_24h": [
+        {
+          "hour_start": "2026-10-31T08:00:00.000Z",
+          "events": 6
+        }
+      ],
+      "events_7d": 6,
+      "days_7d": [
+        {
+          "day_start": "2026-10-31T00:00:00.000Z",
+          "events": 6
+        }
+      ]
+    },
+    {
+      "geohash": "sg",
+      "kind": 20001,
+      "events_24h": 12,
+      "hours_24h": [
+        {
+          "hour_start": "2026-10-31T08:00:00.000Z",
+          "events": 12
+        }
+      ],
+      "events_7d": 12,
+      "days_7d": [
+        {
+          "day_start": "2026-10-31T00:00:00.000Z",
+          "events": 12
+        }
+      ]
+    },
+    {
+      "geohash": "sp",
+      "kind": 20001,
+      "events_24h": 30,
+      "hours_24h": [
+        {
+          "hour_start": "2026-10-31T08:00:00.000Z",
+          "events": 24
+        },
+        {
+          "hour_start": "2026-11-01T07:00:00.000Z",
+          "events": 6
+        }
+      ],
+      "events_7d": 30,
+      "days_7d": [
+        {
+          "day_start": "2026-10-31T00:00:00.000Z",
+          "events": 24
+        },
+        {
+          "day_start": "2026-11-01T00:00:00.000Z",
+          "events": 6
+        }
+      ]
+    },
+    {
+      "geohash": "st",
+      "kind": 20001,
+      "events_24h": 36,
+      "hours_24h": [
+        {
+          "hour_start": "2026-10-31T08:00:00.000Z",
+          "events": 36
+        }
+      ],
+      "events_7d": 36,
+      "days_7d": [
+        {
+          "day_start": "2026-10-31T00:00:00.000Z",
+          "events": 36
+        }
+      ]
+    },
+    {
+      "geohash": "su",
+      "kind": 20001,
+      "events_24h": 12,
+      "hours_24h": [
+        {
+          "hour_start": "2026-10-31T08:00:00.000Z",
+          "events": 12
+        }
+      ],
+      "events_7d": 12,
+      "days_7d": [
+        {
+          "day_start": "2026-10-31T00:00:00.000Z",
+          "events": 12
+        }
+      ]
+    },
+    {
+      "geohash": "sv",
+      "kind": 20001,
+      "events_24h": 12,
+      "hours_24h": [
+        {
+          "hour_start": "2026-10-31T08:00:00.000Z",
+          "events": 12
+        }
+      ],
+      "events_7d": 12,
+      "days_7d": [
+        {
+          "day_start": "2026-10-31T00:00:00.000Z",
+          "events": 12
+        }
+      ]
+    },
+    {
+      "geohash": "t5",
+      "kind": 20001,
+      "events_24h": 12,
+      "hours_24h": [
+        {
+          "hour_start": "2026-10-31T08:00:00.000Z",
+          "events": 12
+        }
+      ],
+      "events_7d": 12,
+      "days_7d": [
+        {
+          "day_start": "2026-10-31T00:00:00.000Z",
+          "events": 12
+        }
+      ]
+    },
+    {
+      "geohash": "th",
+      "kind": 20001,
+      "events_24h": 12,
+      "hours_24h": [
+        {
+          "hour_start": "2026-10-31T08:00:00.000Z",
+          "events": 12
+        }
+      ],
+      "events_7d": 12,
+      "days_7d": [
+        {
+          "day_start": "2026-10-31T00:00:00.000Z",
+          "events": 12
+        }
+      ]
+    },
+    {
+      "geohash": "thrrx",
+      "kind": 20000,
+      "events_24h": 40,
+      "hours_24h": [
+        {
+          "hour_start": "2026-11-01T07:00:00.000Z",
+          "events": 40
+        }
+      ],
+      "events_7d": 40,
+      "days_7d": [
+        {
+          "day_start": "2026-11-01T00:00:00.000Z",
+          "events": 40
+        }
+      ]
+    },
+    {
+      "geohash": "tj",
+      "kind": 20001,
+      "events_24h": 12,
+      "hours_24h": [
+        {
+          "hour_start": "2026-10-31T08:00:00.000Z",
+          "events": 12
+        }
+      ],
+      "events_7d": 12,
+      "days_7d": [
+        {
+          "day_start": "2026-10-31T00:00:00.000Z",
+          "events": 12
+        }
+      ]
+    },
+    {
+      "geohash": "u0",
+      "kind": 20000,
+      "events_24h": 129,
+      "hours_24h": [
+        {
+          "hour_start": "2026-10-31T08:00:00.000Z",
+          "events": 3
+        },
+        {
+          "hour_start": "2026-11-01T07:00:00.000Z",
+          "events": 126
+        }
+      ],
+      "events_7d": 129,
+      "days_7d": [
+        {
+          "day_start": "2026-10-31T00:00:00.000Z",
+          "events": 3
+        },
+        {
+          "day_start": "2026-11-01T00:00:00.000Z",
+          "events": 126
+        }
+      ]
+    },
+    {
+      "geohash": "u0",
+      "kind": 20001,
+      "events_24h": 349,
+      "hours_24h": [
+        {
+          "hour_start": "2026-10-31T08:00:00.000Z",
+          "events": 147
+        },
+        {
+          "hour_start": "2026-11-01T06:00:00.000Z",
+          "events": 18
+        },
+        {
+          "hour_start": "2026-11-01T07:00:00.000Z",
+          "events": 184
+        }
+      ],
+      "events_7d": 349,
+      "days_7d": [
+        {
+          "day_start": "2026-10-31T00:00:00.000Z",
+          "events": 147
+        },
+        {
+          "day_start": "2026-11-01T00:00:00.000Z",
+          "events": 202
+        }
+      ]
+    },
+    {
+      "geohash": "u1",
+      "kind": 20001,
+      "events_24h": 10,
+      "hours_24h": [
+        {
+          "hour_start": "2026-10-31T08:00:00.000Z",
+          "events": 4
+        },
+        {
+          "hour_start": "2026-11-01T06:00:00.000Z",
+          "events": 6
+        }
+      ],
+      "events_7d": 10,
+      "days_7d": [
+        {
+          "day_start": "2026-10-31T00:00:00.000Z",
+          "events": 4
+        },
+        {
+          "day_start": "2026-11-01T00:00:00.000Z",
+          "events": 6
+        }
+      ]
+    },
+    {
+      "geohash": "u2",
+      "kind": 20001,
+      "events_24h": 8,
+      "hours_24h": [
+        {
+          "hour_start": "2026-10-31T08:00:00.000Z",
+          "events": 8
+        }
+      ],
+      "events_7d": 8,
+      "days_7d": [
+        {
+          "day_start": "2026-10-31T00:00:00.000Z",
+          "events": 8
+        }
+      ]
+    },
+    {
+      "geohash": "u4pru",
+      "kind": 20001,
+      "events_24h": 24,
+      "hours_24h": [
+        {
+          "hour_start": "2026-11-01T07:00:00.000Z",
+          "events": 24
+        }
+      ],
+      "events_7d": 24,
+      "days_7d": [
+        {
+          "day_start": "2026-11-01T00:00:00.000Z",
+          "events": 24
+        }
+      ]
+    },
+    {
+      "geohash": "ustr",
+      "kind": 20000,
+      "events_24h": 6,
+      "hours_24h": [
+        {
+          "hour_start": "2026-11-01T07:00:00.000Z",
+          "events": 6
+        }
+      ],
+      "events_7d": 6,
+      "days_7d": [
+        {
+          "day_start": "2026-11-01T00:00:00.000Z",
+          "events": 6
+        }
+      ]
+    },
+    {
+      "geohash": "ustr",
+      "kind": 20001,
+      "events_24h": 43,
+      "hours_24h": [
+        {
+          "hour_start": "2026-11-01T07:00:00.000Z",
+          "events": 43
+        }
+      ],
+      "events_7d": 43,
+      "days_7d": [
+        {
+          "day_start": "2026-11-01T00:00:00.000Z",
+          "events": 43
+        }
+      ]
+    },
+    {
+      "geohash": "w8",
+      "kind": 20001,
+      "events_24h": 9,
+      "hours_24h": [
+        {
+          "hour_start": "2026-10-31T08:00:00.000Z",
+          "events": 9
+        }
+      ],
+      "events_7d": 9,
+      "days_7d": [
+        {
+          "day_start": "2026-10-31T00:00:00.000Z",
+          "events": 9
+        }
+      ]
+    },
+    {
+      "geohash": "w8cu",
+      "kind": 20001,
+      "events_24h": 9,
+      "hours_24h": [
+        {
+          "hour_start": "2026-10-31T08:00:00.000Z",
+          "events": 9
+        }
+      ],
+      "events_7d": 9,
+      "days_7d": [
+        {
+          "day_start": "2026-10-31T00:00:00.000Z",
+          "events": 9
+        }
+      ]
+    },
+    {
+      "geohash": "w8cu2",
+      "kind": 20001,
+      "events_24h": 9,
+      "hours_24h": [
+        {
+          "hour_start": "2026-10-31T08:00:00.000Z",
+          "events": 9
+        }
+      ],
+      "events_7d": 9,
+      "days_7d": [
+        {
+          "day_start": "2026-10-31T00:00:00.000Z",
+          "events": 9
+        }
+      ]
+    },
+    {
+      "geohash": "wc",
+      "kind": 20001,
+      "events_24h": 6,
+      "hours_24h": [
+        {
+          "hour_start": "2026-10-31T08:00:00.000Z",
+          "events": 6
+        }
+      ],
+      "events_7d": 6,
+      "days_7d": [
+        {
+          "day_start": "2026-10-31T00:00:00.000Z",
+          "events": 6
+        }
+      ]
+    },
+    {
+      "geohash": "wsmc",
+      "kind": 20001,
+      "events_24h": 7,
+      "hours_24h": [
+        {
+          "hour_start": "2026-10-31T08:00:00.000Z",
+          "events": 2
+        },
+        {
+          "hour_start": "2026-11-01T07:00:00.000Z",
+          "events": 5
+        }
+      ],
+      "events_7d": 7,
+      "days_7d": [
+        {
+          "day_start": "2026-10-31T00:00:00.000Z",
+          "events": 2
+        },
+        {
+          "day_start": "2026-11-01T00:00:00.000Z",
+          "events": 5
+        }
+      ]
+    },
+    {
+      "geohash": "wsmc8",
+      "kind": 20001,
+      "events_24h": 7,
+      "hours_24h": [
+        {
+          "hour_start": "2026-10-31T08:00:00.000Z",
+          "events": 2
+        },
+        {
+          "hour_start": "2026-11-01T07:00:00.000Z",
+          "events": 5
+        }
+      ],
+      "events_7d": 7,
+      "days_7d": [
+        {
+          "day_start": "2026-10-31T00:00:00.000Z",
+          "events": 2
+        },
+        {
+          "day_start": "2026-11-01T00:00:00.000Z",
+          "events": 5
+        }
+      ]
+    },
+    {
+      "geohash": "wt",
+      "kind": 20001,
+      "events_24h": 27,
+      "hours_24h": [
+        {
+          "hour_start": "2026-10-31T08:00:00.000Z",
+          "events": 16
+        },
+        {
+          "hour_start": "2026-11-01T07:00:00.000Z",
+          "events": 11
+        }
+      ],
+      "events_7d": 27,
+      "days_7d": [
+        {
+          "day_start": "2026-10-31T00:00:00.000Z",
+          "events": 16
+        },
+        {
+          "day_start": "2026-11-01T00:00:00.000Z",
+          "events": 11
+        }
+      ]
+    },
+    {
+      "geohash": "wttf",
+      "kind": 20001,
+      "events_24h": 7,
+      "hours_24h": [
+        {
+          "hour_start": "2026-10-31T08:00:00.000Z",
+          "events": 2
+        },
+        {
+          "hour_start": "2026-11-01T07:00:00.000Z",
+          "events": 5
+        }
+      ],
+      "events_7d": 7,
+      "days_7d": [
+        {
+          "day_start": "2026-10-31T00:00:00.000Z",
+          "events": 2
+        },
+        {
+          "day_start": "2026-11-01T00:00:00.000Z",
+          "events": 5
+        }
+      ]
+    },
+    {
+      "geohash": "wttf2",
+      "kind": 20001,
+      "events_24h": 7,
+      "hours_24h": [
+        {
+          "hour_start": "2026-10-31T08:00:00.000Z",
+          "events": 2
+        },
+        {
+          "hour_start": "2026-11-01T07:00:00.000Z",
+          "events": 5
+        }
+      ],
+      "events_7d": 7,
+      "days_7d": [
+        {
+          "day_start": "2026-10-31T00:00:00.000Z",
+          "events": 2
+        },
+        {
+          "day_start": "2026-11-01T00:00:00.000Z",
+          "events": 5
+        }
+      ]
+    },
+    {
+      "geohash": "wtw3",
+      "kind": 20001,
+      "events_24h": 10,
+      "hours_24h": [
+        {
+          "hour_start": "2026-10-31T08:00:00.000Z",
+          "events": 4
+        },
+        {
+          "hour_start": "2026-11-01T07:00:00.000Z",
+          "events": 6
+        }
+      ],
+      "events_7d": 10,
+      "days_7d": [
+        {
+          "day_start": "2026-10-31T00:00:00.000Z",
+          "events": 4
+        },
+        {
+          "day_start": "2026-11-01T00:00:00.000Z",
+          "events": 6
+        }
+      ]
+    },
+    {
+      "geohash": "wtw31",
+      "kind": 20001,
+      "events_24h": 6,
+      "hours_24h": [
+        {
+          "hour_start": "2026-11-01T07:00:00.000Z",
+          "events": 6
+        }
+      ],
+      "events_7d": 6,
+      "days_7d": [
+        {
+          "day_start": "2026-11-01T00:00:00.000Z",
+          "events": 6
+        }
+      ]
+    },
+    {
+      "geohash": "wv",
+      "kind": 20001,
+      "events_24h": 8,
+      "hours_24h": [
+        {
+          "hour_start": "2026-10-31T08:00:00.000Z",
+          "events": 2
+        },
+        {
+          "hour_start": "2026-11-01T07:00:00.000Z",
+          "events": 6
+        }
+      ],
+      "events_7d": 8,
+      "days_7d": [
+        {
+          "day_start": "2026-10-31T00:00:00.000Z",
+          "events": 2
+        },
+        {
+          "day_start": "2026-11-01T00:00:00.000Z",
+          "events": 6
+        }
+      ]
+    },
+    {
+      "geohash": "wvyq",
+      "kind": 20001,
+      "events_24h": 8,
+      "hours_24h": [
+        {
+          "hour_start": "2026-10-31T08:00:00.000Z",
+          "events": 2
+        },
+        {
+          "hour_start": "2026-11-01T07:00:00.000Z",
+          "events": 6
+        }
+      ],
+      "events_7d": 8,
+      "days_7d": [
+        {
+          "day_start": "2026-10-31T00:00:00.000Z",
+          "events": 2
+        },
+        {
+          "day_start": "2026-11-01T00:00:00.000Z",
+          "events": 6
+        }
+      ]
+    },
+    {
+      "geohash": "wvyqc",
+      "kind": 20001,
+      "events_24h": 8,
+      "hours_24h": [
+        {
+          "hour_start": "2026-10-31T08:00:00.000Z",
+          "events": 2
+        },
+        {
+          "hour_start": "2026-11-01T07:00:00.000Z",
+          "events": 6
+        }
+      ],
+      "events_7d": 8,
+      "days_7d": [
+        {
+          "day_start": "2026-10-31T00:00:00.000Z",
+          "events": 2
+        },
+        {
+          "day_start": "2026-11-01T00:00:00.000Z",
+          "events": 6
+        }
+      ]
+    },
+    {
+      "geohash": "wy",
+      "kind": 20001,
+      "events_24h": 91,
+      "hours_24h": [
+        {
+          "hour_start": "2026-10-31T08:00:00.000Z",
+          "events": 17
+        },
+        {
+          "hour_start": "2026-11-01T06:00:00.000Z",
+          "events": 4
+        },
+        {
+          "hour_start": "2026-11-01T07:00:00.000Z",
+          "events": 70
+        }
+      ],
+      "events_7d": 91,
+      "days_7d": [
+        {
+          "day_start": "2026-10-31T00:00:00.000Z",
+          "events": 17
+        },
+        {
+          "day_start": "2026-11-01T00:00:00.000Z",
+          "events": 74
+        }
+      ]
+    },
+    {
+      "geohash": "wy6k",
+      "kind": 20001,
+      "events_24h": 6,
+      "hours_24h": [
+        {
+          "hour_start": "2026-11-01T07:00:00.000Z",
+          "events": 6
+        }
+      ],
+      "events_7d": 6,
+      "days_7d": [
+        {
+          "day_start": "2026-11-01T00:00:00.000Z",
+          "events": 6
+        }
+      ]
+    },
+    {
+      "geohash": "wy6k9",
+      "kind": 20001,
+      "events_24h": 6,
+      "hours_24h": [
+        {
+          "hour_start": "2026-11-01T07:00:00.000Z",
+          "events": 6
+        }
+      ],
+      "events_7d": 6,
+      "days_7d": [
+        {
+          "day_start": "2026-11-01T00:00:00.000Z",
+          "events": 6
+        }
+      ]
+    },
+    {
+      "geohash": "wy6r",
+      "kind": 20001,
+      "events_24h": 6,
+      "hours_24h": [
+        {
+          "hour_start": "2026-10-31T08:00:00.000Z",
+          "events": 2
+        },
+        {
+          "hour_start": "2026-11-01T07:00:00.000Z",
+          "events": 4
+        }
+      ],
+      "events_7d": 6,
+      "days_7d": [
+        {
+          "day_start": "2026-10-31T00:00:00.000Z",
+          "events": 2
+        },
+        {
+          "day_start": "2026-11-01T00:00:00.000Z",
+          "events": 4
+        }
+      ]
+    },
+    {
+      "geohash": "wy6rx",
+      "kind": 20001,
+      "events_24h": 6,
+      "hours_24h": [
+        {
+          "hour_start": "2026-10-31T08:00:00.000Z",
+          "events": 2
+        },
+        {
+          "hour_start": "2026-11-01T07:00:00.000Z",
+          "events": 4
+        }
+      ],
+      "events_7d": 6,
+      "days_7d": [
+        {
+          "day_start": "2026-10-31T00:00:00.000Z",
+          "events": 2
+        },
+        {
+          "day_start": "2026-11-01T00:00:00.000Z",
+          "events": 4
+        }
+      ]
+    },
+    {
+      "geohash": "wyd8",
+      "kind": 20001,
+      "events_24h": 7,
+      "hours_24h": [
+        {
+          "hour_start": "2026-10-31T08:00:00.000Z",
+          "events": 1
+        },
+        {
+          "hour_start": "2026-11-01T07:00:00.000Z",
+          "events": 6
+        }
+      ],
+      "events_7d": 7,
+      "days_7d": [
+        {
+          "day_start": "2026-10-31T00:00:00.000Z",
+          "events": 1
+        },
+        {
+          "day_start": "2026-11-01T00:00:00.000Z",
+          "events": 6
+        }
+      ]
+    },
+    {
+      "geohash": "wyd80",
+      "kind": 20001,
+      "events_24h": 7,
+      "hours_24h": [
+        {
+          "hour_start": "2026-10-31T08:00:00.000Z",
+          "events": 1
+        },
+        {
+          "hour_start": "2026-11-01T07:00:00.000Z",
+          "events": 6
+        }
+      ],
+      "events_7d": 7,
+      "days_7d": [
+        {
+          "day_start": "2026-10-31T00:00:00.000Z",
+          "events": 1
+        },
+        {
+          "day_start": "2026-11-01T00:00:00.000Z",
+          "events": 6
+        }
+      ]
+    },
+    {
+      "geohash": "wydj",
+      "kind": 20001,
+      "events_24h": 12,
+      "hours_24h": [
+        {
+          "hour_start": "2026-11-01T06:00:00.000Z",
+          "events": 1
+        },
+        {
+          "hour_start": "2026-11-01T07:00:00.000Z",
+          "events": 11
+        }
+      ],
+      "events_7d": 12,
+      "days_7d": [
+        {
+          "day_start": "2026-11-01T00:00:00.000Z",
+          "events": 12
+        }
+      ]
+    },
+    {
+      "geohash": "wydjj",
+      "kind": 20001,
+      "events_24h": 6,
+      "hours_24h": [
+        {
+          "hour_start": "2026-11-01T06:00:00.000Z",
+          "events": 1
+        },
+        {
+          "hour_start": "2026-11-01T07:00:00.000Z",
+          "events": 5
+        }
+      ],
+      "events_7d": 6,
+      "days_7d": [
+        {
+          "day_start": "2026-11-01T00:00:00.000Z",
+          "events": 6
+        }
+      ]
+    },
+    {
+      "geohash": "wydjr",
+      "kind": 20001,
+      "events_24h": 6,
+      "hours_24h": [
+        {
+          "hour_start": "2026-11-01T07:00:00.000Z",
+          "events": 6
+        }
+      ],
+      "events_7d": 6,
+      "days_7d": [
+        {
+          "day_start": "2026-11-01T00:00:00.000Z",
+          "events": 6
+        }
+      ]
+    },
+    {
+      "geohash": "wydk",
+      "kind": 20001,
+      "events_24h": 12,
+      "hours_24h": [
+        {
+          "hour_start": "2026-11-01T06:00:00.000Z",
+          "events": 1
+        },
+        {
+          "hour_start": "2026-11-01T07:00:00.000Z",
+          "events": 11
+        }
+      ],
+      "events_7d": 12,
+      "days_7d": [
+        {
+          "day_start": "2026-11-01T00:00:00.000Z",
+          "events": 12
+        }
+      ]
+    },
+    {
+      "geohash": "wydks",
+      "kind": 20001,
+      "events_24h": 6,
+      "hours_24h": [
+        {
+          "hour_start": "2026-11-01T06:00:00.000Z",
+          "events": 1
+        },
+        {
+          "hour_start": "2026-11-01T07:00:00.000Z",
+          "events": 5
+        }
+      ],
+      "events_7d": 6,
+      "days_7d": [
+        {
+          "day_start": "2026-11-01T00:00:00.000Z",
+          "events": 6
+        }
+      ]
+    },
+    {
+      "geohash": "wydkv",
+      "kind": 20001,
+      "events_24h": 6,
+      "hours_24h": [
+        {
+          "hour_start": "2026-11-01T07:00:00.000Z",
+          "events": 6
+        }
+      ],
+      "events_7d": 6,
+      "days_7d": [
+        {
+          "day_start": "2026-11-01T00:00:00.000Z",
+          "events": 6
+        }
+      ]
+    },
+    {
+      "geohash": "wydm",
+      "kind": 20001,
+      "events_24h": 14,
+      "hours_24h": [
+        {
+          "hour_start": "2026-11-01T07:00:00.000Z",
+          "events": 14
+        }
+      ],
+      "events_7d": 14,
+      "days_7d": [
+        {
+          "day_start": "2026-11-01T00:00:00.000Z",
+          "events": 14
+        }
+      ]
+    },
+    {
+      "geohash": "wydm3",
+      "kind": 20001,
+      "events_24h": 6,
+      "hours_24h": [
+        {
+          "hour_start": "2026-11-01T07:00:00.000Z",
+          "events": 6
+        }
+      ],
+      "events_7d": 6,
+      "days_7d": [
+        {
+          "day_start": "2026-11-01T00:00:00.000Z",
+          "events": 6
+        }
+      ]
+    },
+    {
+      "geohash": "wydm8",
+      "kind": 20001,
+      "events_24h": 5,
+      "hours_24h": [
+        {
+          "hour_start": "2026-11-01T07:00:00.000Z",
+          "events": 5
+        }
+      ],
+      "events_7d": 5,
+      "days_7d": [
+        {
+          "day_start": "2026-11-01T00:00:00.000Z",
+          "events": 5
+        }
+      ]
+    },
+    {
+      "geohash": "wykh",
+      "kind": 20001,
+      "events_24h": 6,
+      "hours_24h": [
+        {
+          "hour_start": "2026-11-01T07:00:00.000Z",
+          "events": 6
+        }
+      ],
+      "events_7d": 6,
+      "days_7d": [
+        {
+          "day_start": "2026-11-01T00:00:00.000Z",
+          "events": 6
+        }
+      ]
+    },
+    {
+      "geohash": "wykh8",
+      "kind": 20001,
+      "events_24h": 6,
+      "hours_24h": [
+        {
+          "hour_start": "2026-11-01T07:00:00.000Z",
+          "events": 6
+        }
+      ],
+      "events_7d": 6,
+      "days_7d": [
+        {
+          "day_start": "2026-11-01T00:00:00.000Z",
+          "events": 6
+        }
+      ]
+    },
+    {
+      "geohash": "xn",
+      "kind": 20001,
+      "events_24h": 41,
+      "hours_24h": [
+        {
+          "hour_start": "2026-11-01T07:00:00.000Z",
+          "events": 41
+        }
+      ],
+      "events_7d": 41,
+      "days_7d": [
+        {
+          "day_start": "2026-11-01T00:00:00.000Z",
+          "events": 41
+        }
+      ]
+    },
+    {
+      "geohash": "xn0m",
+      "kind": 20001,
+      "events_24h": 9,
+      "hours_24h": [
+        {
+          "hour_start": "2026-11-01T06:00:00.000Z",
+          "events": 1
+        },
+        {
+          "hour_start": "2026-11-01T07:00:00.000Z",
+          "events": 8
+        }
+      ],
+      "events_7d": 9,
+      "days_7d": [
+        {
+          "day_start": "2026-11-01T00:00:00.000Z",
+          "events": 9
+        }
+      ]
+    },
+    {
+      "geohash": "xn0mg",
+      "kind": 20001,
+      "events_24h": 6,
+      "hours_24h": [
+        {
+          "hour_start": "2026-11-01T06:00:00.000Z",
+          "events": 1
+        },
+        {
+          "hour_start": "2026-11-01T07:00:00.000Z",
+          "events": 5
+        }
+      ],
+      "events_7d": 6,
+      "days_7d": [
+        {
+          "day_start": "2026-11-01T00:00:00.000Z",
+          "events": 6
+        }
+      ]
+    },
+    {
+      "geohash": "xn0q",
+      "kind": 20001,
+      "events_24h": 9,
+      "hours_24h": [
+        {
+          "hour_start": "2026-10-31T08:00:00.000Z",
+          "events": 3
+        },
+        {
+          "hour_start": "2026-11-01T07:00:00.000Z",
+          "events": 6
+        }
+      ],
+      "events_7d": 9,
+      "days_7d": [
+        {
+          "day_start": "2026-10-31T00:00:00.000Z",
+          "events": 3
+        },
+        {
+          "day_start": "2026-11-01T00:00:00.000Z",
+          "events": 6
+        }
+      ]
+    },
+    {
+      "geohash": "xn0qp",
+      "kind": 20001,
+      "events_24h": 9,
+      "hours_24h": [
+        {
+          "hour_start": "2026-10-31T08:00:00.000Z",
+          "events": 3
+        },
+        {
+          "hour_start": "2026-11-01T07:00:00.000Z",
+          "events": 6
+        }
+      ],
+      "events_7d": 9,
+      "days_7d": [
+        {
+          "day_start": "2026-10-31T00:00:00.000Z",
+          "events": 3
+        },
+        {
+          "day_start": "2026-11-01T00:00:00.000Z",
+          "events": 6
+        }
+      ]
+    },
+    {
+      "geohash": "xn0s",
+      "kind": 20001,
+      "events_24h": 5,
+      "hours_24h": [
+        {
+          "hour_start": "2026-10-31T08:00:00.000Z",
+          "events": 1
+        },
+        {
+          "hour_start": "2026-11-01T07:00:00.000Z",
+          "events": 4
+        }
+      ],
+      "events_7d": 5,
+      "days_7d": [
+        {
+          "day_start": "2026-10-31T00:00:00.000Z",
+          "events": 1
+        },
+        {
+          "day_start": "2026-11-01T00:00:00.000Z",
+          "events": 4
+        }
+      ]
+    },
+    {
+      "geohash": "xn0sb",
+      "kind": 20001,
+      "events_24h": 5,
+      "hours_24h": [
+        {
+          "hour_start": "2026-10-31T08:00:00.000Z",
+          "events": 1
+        },
+        {
+          "hour_start": "2026-11-01T07:00:00.000Z",
+          "events": 4
+        }
+      ],
+      "events_7d": 5,
+      "days_7d": [
+        {
+          "day_start": "2026-10-31T00:00:00.000Z",
+          "events": 1
+        },
+        {
+          "day_start": "2026-11-01T00:00:00.000Z",
+          "events": 4
+        }
+      ]
+    },
+    {
+      "geohash": "xn1r",
+      "kind": 20001,
+      "events_24h": 5,
+      "hours_24h": [
+        {
+          "hour_start": "2026-11-01T07:00:00.000Z",
+          "events": 5
+        }
+      ],
+      "events_7d": 5,
+      "days_7d": [
+        {
+          "day_start": "2026-11-01T00:00:00.000Z",
+          "events": 5
+        }
+      ]
+    },
+    {
+      "geohash": "xn1rs",
+      "kind": 20001,
+      "events_24h": 5,
+      "hours_24h": [
+        {
+          "hour_start": "2026-11-01T07:00:00.000Z",
+          "events": 5
+        }
+      ],
+      "events_7d": 5,
+      "days_7d": [
+        {
+          "day_start": "2026-11-01T00:00:00.000Z",
+          "events": 5
+        }
+      ]
+    },
+    {
+      "geohash": "xn4n",
+      "kind": 20001,
+      "events_24h": 5,
+      "hours_24h": [
+        {
+          "hour_start": "2026-10-31T08:00:00.000Z",
+          "events": 1
+        },
+        {
+          "hour_start": "2026-11-01T07:00:00.000Z",
+          "events": 4
+        }
+      ],
+      "events_7d": 5,
+      "days_7d": [
+        {
+          "day_start": "2026-10-31T00:00:00.000Z",
+          "events": 1
+        },
+        {
+          "day_start": "2026-11-01T00:00:00.000Z",
+          "events": 4
+        }
+      ]
+    },
+    {
+      "geohash": "xn4nn",
+      "kind": 20001,
+      "events_24h": 5,
+      "hours_24h": [
+        {
+          "hour_start": "2026-10-31T08:00:00.000Z",
+          "events": 1
+        },
+        {
+          "hour_start": "2026-11-01T07:00:00.000Z",
+          "events": 4
+        }
+      ],
+      "events_7d": 5,
+      "days_7d": [
+        {
+          "day_start": "2026-10-31T00:00:00.000Z",
+          "events": 1
+        },
+        {
+          "day_start": "2026-11-01T00:00:00.000Z",
+          "events": 4
+        }
+      ]
+    },
+    {
+      "geohash": "xn74",
+      "kind": 20001,
+      "events_24h": 10,
+      "hours_24h": [
+        {
+          "hour_start": "2026-11-01T07:00:00.000Z",
+          "events": 10
+        }
+      ],
+      "events_7d": 10,
+      "days_7d": [
+        {
+          "day_start": "2026-11-01T00:00:00.000Z",
+          "events": 10
+        }
+      ]
+    },
+    {
+      "geohash": "xn74f",
+      "kind": 20001,
+      "events_24h": 10,
+      "hours_24h": [
+        {
+          "hour_start": "2026-11-01T07:00:00.000Z",
+          "events": 10
+        }
+      ],
+      "events_7d": 10,
+      "days_7d": [
+        {
+          "day_start": "2026-11-01T00:00:00.000Z",
+          "events": 10
+        }
+      ]
+    },
+    {
+      "geohash": "xn76",
+      "kind": 20001,
+      "events_24h": 22,
+      "hours_24h": [
+        {
+          "hour_start": "2026-10-31T08:00:00.000Z",
+          "events": 3
+        },
+        {
+          "hour_start": "2026-11-01T07:00:00.000Z",
+          "events": 19
+        }
+      ],
+      "events_7d": 22,
+      "days_7d": [
+        {
+          "day_start": "2026-10-31T00:00:00.000Z",
+          "events": 3
+        },
+        {
+          "day_start": "2026-11-01T00:00:00.000Z",
+          "events": 19
+        }
+      ]
+    },
+    {
+      "geohash": "xn76c",
+      "kind": 20001,
+      "events_24h": 14,
+      "hours_24h": [
+        {
+          "hour_start": "2026-11-01T07:00:00.000Z",
+          "events": 14
+        }
+      ],
+      "events_7d": 14,
+      "days_7d": [
+        {
+          "day_start": "2026-11-01T00:00:00.000Z",
+          "events": 14
+        }
+      ]
+    },
+    {
+      "geohash": "xn7e",
+      "kind": 20001,
+      "events_24h": 8,
+      "hours_24h": [
+        {
+          "hour_start": "2026-10-31T08:00:00.000Z",
+          "events": 2
+        },
+        {
+          "hour_start": "2026-11-01T07:00:00.000Z",
+          "events": 6
+        }
+      ],
+      "events_7d": 8,
+      "days_7d": [
+        {
+          "day_start": "2026-10-31T00:00:00.000Z",
+          "events": 2
+        },
+        {
+          "day_start": "2026-11-01T00:00:00.000Z",
+          "events": 6
+        }
+      ]
+    },
+    {
+      "geohash": "xn7e7",
+      "kind": 20001,
+      "events_24h": 8,
+      "hours_24h": [
+        {
+          "hour_start": "2026-10-31T08:00:00.000Z",
+          "events": 2
+        },
+        {
+          "hour_start": "2026-11-01T07:00:00.000Z",
+          "events": 6
+        }
+      ],
+      "events_7d": 8,
+      "days_7d": [
+        {
+          "day_start": "2026-10-31T00:00:00.000Z",
+          "events": 2
+        },
+        {
+          "day_start": "2026-11-01T00:00:00.000Z",
+          "events": 6
+        }
+      ]
+    }
+  ]
+}
