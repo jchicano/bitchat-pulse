@@ -99,3 +99,10 @@ No verificado en fase 3:
 - Cobertura total de NIP-66 (qué monitores existen y a cuántos relays dan cuenta).
 - Disponibilidad de `relay.damus.io` y `nostr.2b9t.xyz` desde esta red.
 -.bitmap.lat: cómo obtiene los datos y con qué cobertura (solo meta-descripción leída).
+
+
+## Fase 6 — CI/CD (2026-11-01)
+
+- **F6-1 (workflows)**: `.github/workflows/ci.yml` (lint/typecheck/tests/build collector+web Node 20/22), `.github/workflows/deploy-pages.yml` (Cloudflare Pages with previews). `dependabot.yml` added.
+- **F6-2 (security/headers)**: `web/public/_headers` with CSP allowing MapLibre/OSM tiles, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`; `_redirects` for SPA. `VITE_DATA_BASE` configurable via env.
+- **F6-3 (docs)**: `docs/RELEASE.md` with procedure and list of secrets/variables without values.
