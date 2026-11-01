@@ -5,7 +5,7 @@
 - **Frontend**: deployed to Cloudflare Pages via GitHub Actions
 
 ## Prerequisites
-The supervisor must configure these secrets/variables in GitHub (no values in repo):
+Supervisor must configure these secrets/variables in GitHub (no values in repo):
 
 ### GitHub Secrets
 - `CLOUDFLARE_API_TOKEN` - Cloudflare API token with "Cloudflare Pages: Edit" permission
