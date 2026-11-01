@@ -102,6 +102,10 @@ export function openDb(path: string): Db {
   const db = new Database(path);
   if (path !== ":memory:") db.pragma("journal_mode = WAL");
   db.pragma("synchronous = NORMAL");
+  // The daemon runs the collector as a child process, so two connections may
+  // write (buckets in the child, probes in the parent). WAL serialises writers;
+  // this timeout makes the second writer wait instead of failing with BUSY.
+  db.pragma("busy_timeout = 5000");
   migrate(db);
   return db;
 }

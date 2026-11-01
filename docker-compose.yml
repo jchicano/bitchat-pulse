@@ -1,0 +1,25 @@
+services:
+  pulse:
+    build: .
+    image: bitchat-pulse:local
+    environment:
+      PULSE_DB: /data/pulse.db
+      PULSE_PUBLIC_DIR: /data/public-data
+      PULSE_BACKUP_DIR: /data/backups
+      PULSE_PORT: "8080"
+      PULSE_CORS_ORIGIN: "${PULSE_CORS_ORIGIN:-}"
+      PULSE_LOG_LEVEL: "${PULSE_LOG_LEVEL:-info}"
+    ports:
+      # Loopback by default; set PULSE_BIND=0.0.0.0 to expose it directly.
+      - "${PULSE_BIND:-127.0.0.1}:${PULSE_HOST_PORT:-8080}:8080"
+    volumes:
+      - pulse-data:/data
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  pulse-data:

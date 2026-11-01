@@ -55,6 +55,12 @@ export interface Thresholds {
   export_activity_days: number;
   export_anomalies_hours: number;
   export_history_max_segments: number;
+  /** Deployment and public server (phase 4). */
+  health_max_probe_age_seconds: number;
+  health_max_export_age_seconds: number;
+  public_cache_seconds: number;
+  backup_keep_days: number;
+  backup_interval_hours: number;
 }
 
 const NUMERIC_KEYS = [
@@ -97,6 +103,11 @@ const NUMERIC_KEYS = [
   "export_activity_days",
   "export_anomalies_hours",
   "export_history_max_segments",
+  "health_max_probe_age_seconds",
+  "health_max_export_age_seconds",
+  "public_cache_seconds",
+  "backup_keep_days",
+  "backup_interval_hours",
 ] as const;
 
 export interface AppConfig {
@@ -154,6 +165,11 @@ export function parseThresholds(raw: Record<string, unknown>, origin = "config")
   if (t.export_activity_days <= 0) throw new Error("export_activity_days must be > 0");
   if (t.export_anomalies_hours <= 0) throw new Error("export_anomalies_hours must be > 0");
   if (t.export_history_max_segments < 1) throw new Error("export_history_max_segments must be >= 1");
+  if (t.health_max_probe_age_seconds <= 0) throw new Error("health_max_probe_age_seconds must be > 0");
+  if (t.health_max_export_age_seconds <= 0) throw new Error("health_max_export_age_seconds must be > 0");
+  if (t.public_cache_seconds < 0) throw new Error("public_cache_seconds must be >= 0");
+  if (t.backup_keep_days < 1) throw new Error("backup_keep_days must be >= 1");
+  if (t.backup_interval_hours <= 0) throw new Error("backup_interval_hours must be > 0");
   return t;
 }
 

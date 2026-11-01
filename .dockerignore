@@ -1,0 +1,17 @@
+.git
+.github
+node_modules
+collector/node_modules
+collector/dist
+collector/data
+collector/test
+public-data/*.json
+examples
+schemas
+docs
+web
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+.env

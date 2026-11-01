@@ -1,4 +1,4 @@
-# bitchat-pulse — collector (fases 1–3)
+# bitchat-pulse — collector (fases 1–4)
 
 Colector **pasivo**, sonda de salud de relays, semáforo de 5 estados y detección
 de picos de actividad para los canales por geohash de Bitchat. Proyecto **NO
@@ -16,12 +16,15 @@ oficial**, sin relación con Bitchat ni con su autor.
   (sin precisión inventada).
 - `export`: escribe los cuatro JSON públicos (`meta`, `status`, `activity`,
   `anomalies`) con escritura atómica; contrato en `docs/DATA_CONTRACT.md`.
+- `backup`: copia online de SQLite con retención configurable.
+- `serve`: proceso de despliegue; HTTP (`/healthz`, `/data/*`), sondeo,
+  exportación y backups periódicos, y `collect` supervisado como hijo.
 
 ## Uso
 
 ```bash
 npm install
-npm test                                   # 183 tests
+npm test                                   # 202 tests
 npm run probe -- --limit 12                # sondea 12 relays y clasifica
 npm run status                             # tabla de estados (327 relays si sondeaste todos)
 npm run collect -- --limit 20              # escucha pasiva (Ctrl-C para parar)
@@ -36,6 +39,9 @@ npm run backtest -- --since 14d            # cobertura + salidas sobre datos rea
 npm run export                             # JSON públicos en public-data/
 npm run export -- --out examples           # instantánea de ejemplo (ruta relativa a la raíz)
 npm run export -- --every 300              # bucle cada 5 min (Ctrl-C para parar)
+npm run backup                             # copia de SQLite + retención
+npm run serve                              # despliegue: HTTP + sondeo + export + backups
+npm run serve -- --limit 12 --no-probe     # prueba corta sin red de sondeo
 ```
 
 ```bash
@@ -46,8 +52,10 @@ npm run anomalies -- --last 7d --state pico --json
 Configuración: `config/thresholds.json` (local, ignorada por git) o, si no existe,
 `config/thresholds.example.json`. **Ningún umbral está en el código**: falta una
 clave y el arranque falla. Variables de entorno: `PULSE_CONFIG`, `PULSE_DB`,
-`PULSE_LOG_LEVEL=debug|info|warn|error`. Base de datos por defecto:
-`collector/data/pulse.db` (ignorada por git).
+`PULSE_LOG_LEVEL=debug|info|warn|error`. En despliegue, `serve` añade
+`PULSE_PUBLIC_DIR`, `PULSE_BACKUP_DIR`, `PULSE_HOST`, `PULSE_PORT` y
+`PULSE_CORS_ORIGIN` (ver [`docs/DEPLOY.md`](../docs/DEPLOY.md)). Base de datos
+por defecto: `collector/data/pulse.db` (ignorada por git).
 
 ## Arquitectura
 
@@ -157,6 +165,19 @@ publican** (P-032), historial de salud como segmentos de estado, actividad
 horaria (24 h) y diaria (7 d), y `anomalies.json` solo con picos concluyentes.
 `examples/` es una instantánea real fechada, no un fixture inventado.
 
+## Despliegue (fase 4)
+
+`serve` es el proceso único del contenedor: sirve `/healthz` y solo los cuatro
+JSON de la lista blanca, sondea y exporta según config, hace backup al arrancar
+y cada 24 h, y lanza `collect` como hijo (lo relanza si cae). `/healthz`
+devuelve 200/503 con antigüedad de sondeo y exportación; abre SQLite en modo
+solo lectura y no revela rutas. Escritura atómica por archivo, CORS exacto
+(`PULSE_CORS_ORIGIN`, vacío = sin CORS) y caché corta. Docker multi-stage,
+usuario no root y volumen `/data`; pasos y restauración de backup en
+[`docs/DEPLOY.md`](../docs/DEPLOY.md). Docker y Fly.io están **SIN VERIFICAR**
+en la máquina del agente (no hay Docker); `serve`, healthz y backup/restore sí
+se probaron sin Docker.
+
 ## Privacidad (no negociable)
 
 Se guarda: relay, geohash **truncado a 5**, ventana, kind, **conteos**, latencias,
@@ -197,11 +218,12 @@ identificable configurable en `config/thresholds.example.json`.
 | Dependencia | Por qué |
 |---|---|
 | `ws` | Cliente WebSocket para Nostr (D-010) y servidor local para los tests del prober |
-| `better-sqlite3` | SQLite embebido síncrono (D-010), sin servidor que operar |
+| `better-sqlite3` | SQLite embebido síncrono (D-010), sin servidor que operar; también hace la copia online de `backup` |
 | `typescript`, `vitest`, `@types/*` | Toolchain de desarrollo (D-010). vitest ^5: la rama ^3 arrastraba 3 advisories (tinypool, @vitest/mocker); con v5 `npm audit` = 0 |
 | `ajv` (dev) | Validar los JSON Schema draft-07 de `/schemas` en tests; no entra en runtime (P-034) |
 
-Sin dependencias de CLI, HTTP ni de logging: `fetch` nativo y parser propio de argumentos.
+Sin dependencias de CLI, HTTP ni de logging: `fetch` nativo, `node:http` y
+parser propio de argumentos.
 
 ## Verificación rápida (para el supervisor)
 
@@ -212,6 +234,8 @@ npm run backtest -- --synthetic
 npm run detect -- --since 7d --dry-run
 npm run export && ls -l public-data
 npm test -- export
+npm run backup && ls -l collector/data/backups
+npm run serve -- --limit 12 --no-probe   # y en otra terminal: curl -s localhost:8080/healthz
 sqlite3 collector/data/pulse.db "PRAGMA table_info(activity_buckets);"
 sqlite3 collector/data/pulse.db "SELECT state, reason, COUNT(*) FROM anomalies GROUP BY 1,2;"
 ```
@@ -231,6 +255,9 @@ DOWN/DEGRADADO/SILENCIOSO makes the candidate inconclusive instead of an alert.
 `export` writes four versioned, schema-validated JSON files (relay status plus
 24h state segments, hourly 24h / daily 7d activity per geohash cell, conclusive
 peaks, metadata) with atomic per-file writes; cells below K are suppressed.
+`serve` is the single deployment process: it exposes `/healthz` and only those
+four files, runs probing/exporting/backups on config intervals, and supervises
+`collect` as a child. `backup` takes an online SQLite copy with retention.
 No message content, pubkeys, nicknames or event ids are ever persisted or
 exported, no event is ever published, and all thresholds live in JSON config. DOWN means
 "unreachable from this network", and SILENCIOSO requires actual listening
