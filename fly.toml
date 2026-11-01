@@ -1,0 +1,35 @@
+# Fly.io example. Edit `app` to a unique name; the supervisor runs `fly launch`.
+app = "bitchat-pulse-demo"
+primary_region = "mad"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  PULSE_DB = "/data/pulse.db"
+  PULSE_PUBLIC_DIR = "/data/public-data"
+  PULSE_BACKUP_DIR = "/data/backups"
+  PULSE_PORT = "8080"
+
+[mounts]
+  source = "pulse_data"
+  destination = "/data"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = false
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    interval = "30s"
+    timeout = "5s"
+    grace_period = "45s"
+    method = "GET"
+    path = "/healthz"
+
+[[vm]]
+  memory = "512mb"
+  cpu_kind = "shared"
+  cpus = 1

@@ -20,6 +20,8 @@
     "anomalies": "npm run build --silent && node collector/dist/cli/index.js anomalies",
     "backtest": "npm run build --silent && node collector/dist/cli/index.js backtest",
     "export": "npm run build --silent && node collector/dist/cli/index.js export",
+    "backup": "npm run build --silent && node collector/dist/cli/index.js backup",
+    "serve": "npm run build --silent && node collector/dist/cli/index.js serve",
     "test": "npm test -w collector",
     "typecheck": "tsc -p collector/tsconfig.json --noEmit"
   }

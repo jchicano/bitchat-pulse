@@ -1,13 +1,13 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { loadConfig, REPO_ROOT } from "../config.js";
+import { loadConfig, REPO_ROOT, type AppConfig } from "../config.js";
 import { writeExport } from "../export/atomic.js";
-import { buildExport } from "../export/payload.js";
+import { buildExport, type ExportPayloads } from "../export/payload.js";
 import { openDb } from "../store/db.js";
 import { Store } from "../store/store.js";
 import { intFlag, stringFlag } from "./args.js";
 
-function collectorVersion(): string {
+export function collectorVersion(): string {
   const pkgPath = resolve(REPO_ROOT, "collector", "package.json");
   const parsed: unknown = JSON.parse(readFileSync(pkgPath, "utf8"));
   if (parsed === null || typeof parsed !== "object" || !("version" in parsed)) {
@@ -20,11 +20,34 @@ function collectorVersion(): string {
   return version;
 }
 
+export interface ExportOnceResult {
+  outDir: string;
+  generatedAt: string;
+  payloads: ExportPayloads;
+}
+
+/** Builds and writes one export pass. Shared by the CLI and `serve`. */
+export function exportOnce(
+  config: AppConfig,
+  outDir: string,
+  nowSec: number,
+  version: string,
+): ExportOnceResult {
+  const db = openDb(config.dbPath);
+  const store = new Store(db);
+  try {
+    const payloads = buildExport(store, config.thresholds, { nowSec, collectorVersion: version });
+    writeExport(outDir, payloads);
+    return { outDir, generatedAt: payloads.meta.generated_at, payloads };
+  } finally {
+    db.close();
+  }
+}
+
 /**
  * `export`: writes the public JSON files once, or every N seconds with
  * `--every`. The DB is opened per pass so a long-running loop always reads the
- * latest buckets. No HTTP server: a static host or a systemd timer does the
- * scheduling in phase 4.
+ * latest buckets. No HTTP server: a static host or `serve` does the scheduling.
  */
 export function runExport(flags: Record<string, string | boolean>): void {
   const config = loadConfig();
@@ -35,21 +58,14 @@ export function runExport(flags: Record<string, string | boolean>): void {
   const version = collectorVersion();
 
   const once = (): void => {
-    const db = openDb(config.dbPath);
-    const store = new Store(db);
-    try {
-      const nowSec = Math.floor(Date.now() / 1000);
-      const payloads = buildExport(store, config.thresholds, { nowSec, collectorVersion: version });
-      writeExport(outDir, payloads);
-      const { counts, generated_at: generatedAt } = payloads.meta;
-      process.stdout.write(
-        `Exported 4 files to ${outDir} at ${generatedAt}: ` +
-          `${counts.relays} relays (${counts.history_relays} with history), ` +
-          `${counts.cells} cells, ${counts.anomalies} anomalies\n`,
-      );
-    } finally {
-      db.close();
-    }
+    const nowSec = Math.floor(Date.now() / 1000);
+    const result = exportOnce(config, outDir, nowSec, version);
+    const { counts } = result.payloads.meta;
+    process.stdout.write(
+      `Exported 4 files to ${outDir} at ${result.generatedAt}: ` +
+        `${counts.relays} relays (${counts.history_relays} with history), ` +
+        `${counts.cells} cells, ${counts.anomalies} anomalies\n`,
+    );
   };
 
   once();

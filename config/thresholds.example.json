@@ -46,6 +46,12 @@
   "export_anomalies_hours": 24,
   "export_history_max_segments": 100,
 
+  "health_max_probe_age_seconds": 600,
+  "health_max_export_age_seconds": 900,
+  "public_cache_seconds": 60,
+  "backup_keep_days": 7,
+  "backup_interval_hours": 24,
+
   "user_agent": "bitchat-pulse/0.1 (unofficial relay health monitor; passive read-only)",
   "db_path": "collector/data/pulse.db"
 }

@@ -435,6 +435,28 @@ export class Store {
       .all(filter.from, filter.to, limit) as AnomalyRecord[];
   }
 
+  /** Most recent probe timestamp across the fleet, for /healthz. */
+  lastProbeAt(): number | null {
+    const row = this.db.prepare(`SELECT MAX(probed_at) AS at FROM relay_probes`).get() as { at: number | null };
+    return row.at;
+  }
+
+  /** Most recent bucket window, i.e. the freshest activity observation. */
+  lastBucketWindow(): number | null {
+    const row = this.db.prepare(`SELECT MAX(window_start) AS at FROM activity_buckets`).get() as {
+      at: number | null;
+    };
+    return row.at;
+  }
+
+  /** Listening sessions that are still open (the collector is subscribed). */
+  openSessionCount(): number {
+    const row = this.db
+      .prepare(`SELECT COUNT(*) AS n FROM collector_sessions WHERE ended_at IS NULL`)
+      .get() as { n: number };
+    return row.n;
+  }
+
   /** Coverage summary, so a backtest can state honestly how much data it had. */
   dataStats(): { buckets: number; cells: number; relays: number; firstWindow: number | null; lastWindow: number | null } {
     const row = this.db

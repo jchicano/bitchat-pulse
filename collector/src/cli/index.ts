@@ -1,11 +1,13 @@
 #!/usr/bin/env node
 import { parseArgs } from "./args.js";
 import { runAnomalies } from "./anomalies.js";
+import { runBackup } from "./backup.js";
 import { runBacktest } from "./backtest.js";
 import { runCollect } from "./collect.js";
 import { runDetect } from "./detect.js";
 import { runExport } from "./export.js";
 import { runProbe } from "./probe.js";
+import { runServe } from "../server/serve.js";
 import { runStatus } from "./status.js";
 
 const USAGE = `bitchat-pulse collector (unofficial, passive, aggregates only)
@@ -18,6 +20,8 @@ Usage:
   pulse anomalies [--last 24h | --since 7d] [--state pico|no_concluyente] [--limit N] [--json]
   pulse backtest  [--since 14d] [--until ISO] [--synthetic] [--limit N] [--json]
   pulse export    [--out DIR] [--every SECONDS]
+  pulse backup    [--out DIR] [--keep DAYS]
+  pulse serve     [--limit N] [--no-collect] [--no-probe]
 
 Config:  config/thresholds.json (falls back to config/thresholds.example.json)
 Env:     PULSE_CONFIG, PULSE_DB, PULSE_LOG_LEVEL=debug|info|warn|error
@@ -53,6 +57,12 @@ async function main(): Promise<void> {
       return;
     case "export":
       runExport(flags);
+      return;
+    case "backup":
+      await runBackup(flags);
+      return;
+    case "serve":
+      await runServe(flags);
       return;
     default:
       process.stdout.write(USAGE);
