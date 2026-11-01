@@ -3,8 +3,8 @@
 | Fase | Prompt | Resultado | Aprobación del supervisor |
 |------|--------|-----------|---------------------------|
 | 0 | prompts/00-verificacion.md | FACTS.md verificado y **aprobado por el supervisor (2026-10-31)** | ✅ FASE 0 CERRADA |
-| 1 | prompts/01-colector-sondeo.md | Colector + sondeo + clasificador + CLI | Ejecutar tests y `status` con relays reales |
-| 2 | prompts/02-deteccion.md | Detección de picos con gating por salud | Revisar backtest y falsos positivos |
+| 1 | prompts/01-colector-sondeo.md | Colector + sondeo + clasificador + CLI | ✅ Verificado por el supervisor (2026-11-01): `npm ci`, `npm test` (114 tests) y `npm run typecheck` correctos; `status` con relays reales |
+| 2 | prompts/02-deteccion.md | Detección de picos con gating por salud (`docs/DETECTION.md`) | ✅ Supervisor indica continuar (2026-11-01); backtest y falsos positivos documentados en `docs/DETECTION.md` |
 | 3 | prompts/03-exportacion.md | JSON públicos + test de privacidad | Comprobar que no hay campos prohibidos |
 | 4 | prompts/04-despliegue-colector.md | Docker, healthz, backups, DEPLOY.md | Ejecutar despliegue (secretos del supervisor) |
 | 5 | prompts/05-frontend.md | Web estática con semáforo, mapa y línea temporal | Probar en móvil y escritorio |

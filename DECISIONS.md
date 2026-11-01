@@ -1,6 +1,6 @@
 # DECISIONS.md
 
-Estado a fecha 2026-10-31. Origen: conversación entre el supervisor (Jay) y Claude como asesor.
+Estado a fecha 2026-11-01. Origen: conversación entre el supervisor (Jay) y Claude como asesor.
 
 ## CONFIRMADAS (dichas explícitamente por el supervisor)
 - **D-001** Objetivo: demo de portfolio para darse a conocer en GitHub.
@@ -54,3 +54,16 @@ Contexto: se expuso el plan al inicio de la fase y la herramienta de preguntas s
 - **P-023** [PROPUESTA] **Línea base = mediana de eventos por bucket** sobre los 12 buckets completados anteriores a la ventana, y solo se aplica si hay ≥6 buckets y la esperanza es ≥3 eventos. Motivo: la mediana ignora picos puntuales; sin historia suficiente la regla de flujo se desactiva en vez de adivinar.
 - **P-024** [PROPUESTA] **vitest ^5** en lugar de ^3 (D-010 solo fija "vitest"). Motivo: `npm audit` marcaba 3 vulnerabilidades (2 críticas) en tinypool/@vitest/mocker de la rama 3; con 5.0.5 queda en 0 y los 114 tests siguen pasando. Es dependencia de desarrollo, no de runtime.
 
+
+### 2026-11-01 — Fase 2 (detección de picos). PROPUESTAS del agente, pendientes de confirmación del supervisor
+
+Ninguna contradice una CONFIRMADA. P-017…P-024 (fase 1) siguen pendientes de
+confirmación explícita; el supervisor verificó la fase 1 (`npm ci`, `npm test`,
+`npm run typecheck`) pero no se pronunció sobre ellas.
+
+- **P-025** [PROPUESTA] **Suelo de Poisson en sigma**: `sigma = max(sigma_EWMA, sigma_floor, sqrt(media))`. Motivo: con ventanas de conteo y una varianza EWMA calculada con pocas observaciones, sigma se subestima y el ruido normal supera `z ≥ 3`. Medido en el banco sintético: la varianza EWMA sola produjo **490 falsos positivos**; con el suelo, 0. Coste: los picos deben superar `media + 3·sqrt(media)` (para media 8, ≥16,5 eventos), lo que reduce algo la sensibilidad. Alternativa descartada: subir `detection_z_threshold`, que también amortigua picos reales.
+- **P-026** [PROPUESTA] **Línea base sin tabla de estado**: se recalcula desde el inicio de la serie en cada `detect` y la idempotencia se garantiza con `UNIQUE(geohash, kind, window_start)` + upsert. Motivo: una tabla de estado se desincroniza al cambiar `α`, umbrales o el rango, y hace que dos ejecuciones den resultados distintos. Coste: O(n) por ejecución (asumible con miles de ventanas). `--reset` reconstruye un rango cuando cambian los umbrales.
+- **P-027** [PROPUESTA] **Persistir también los candidatos no concluyentes**, con `state = no_concluyente` y motivo textual (`health:...`, `no_prior_activity`). Motivo: el prompt pide marcar los candidatos con relay degradado y no publicarlos; guardarlos permite auditar el gating y explicar por qué no hay alerta. Los `not_peak` no se guardan (serían millones de filas).
+- **P-028** [PROPUESTA] **Política de gating**: solo relays que aportaron eventos en la ventana; **cualquier** estado dentro de ±`detection_health_tolerance_seconds` (un fallo transitorio seguido de recuperación también bloquea); `DOWN`/`DEGRADADO`/`SILENCIOSO` bloquean; `INCOMPATIBLE` no bloquea; relay sin sonda se marca `health_unknown:N` pero **no** bloquea. Motivo: descartar todo lo no sondeado dejaría la detección inservible con sondas cada 3 min; bloquear por `INCOMPATIBLE` ocultaría justo la anomalía de un relay que no debería estar aportando. Contrapartida: un relay caído que no aportó no aparece como contribuyente (falso positivo posible, documentado en `docs/DETECTION.md`).
+- **P-029** [PROPUESTA] **Franja `dow_hour` por defecto y configurable** (`detection_slot_mode = "hour"` como alternativa), siempre en **UTC**. Motivo: es el modelo que pide el prompt; UTC evita inventar una zona horaria por geohash. Hallazgo: con buckets de 5 min cada franja recibe 12 observaciones por semana, así que `min_observations = 4` se alcanza en ~20 min de datos de esa hora, no en 4 semanas. `hour` reduce el número de franjas (más datos por franja) a costa de mezclar días laborables y fines de semana.
+- **P-030** [PROPUESTA] **Dos backtests separados**: `--synthetic` (etiquetado, determinista, con precision/recall) y datos reales (solo cobertura y salidas, **sin** precision/recall porque no hay picos etiquetados). Motivo: publicar precisión sobre tráfico real sin etiquetas sería maquillar el resultado.
