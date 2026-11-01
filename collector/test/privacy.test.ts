@@ -48,7 +48,7 @@ describe("privacy — schema", () => {
     const db = openDb(":memory:");
     const tables = tableNames(db);
     expect(tables).toEqual(
-      expect.arrayContaining(["activity_buckets", "relay_probes", "relay_status_history"]),
+      expect.arrayContaining(["activity_buckets", "relay_probes", "relay_status_history", "anomalies"]),
     );
     for (const table of tables) {
       const columns = db.prepare(`PRAGMA table_info(${table})`).all() as { name: string }[];
