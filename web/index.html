@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>bitchat-pulse — Monitor de relays Bitchat (no oficial)</title>
+  <meta name="description" content="Monitor pasivo de relays de Bitchat: agregados de actividad por geohash, semáforo de salud de relays y detección de picos.">
+  <link rel="preconnect" href="https://demotiles.maplibre.org">
+  <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
+</head>
+<body>
+  <header>
+    <h1>bitchat-pulse</h1>
+    <p class="subtitle">Monitor pasivo de relays de Bitchat (no oficial)</p>
+  </header>
+  <div id="banner" class="banner" role="status" aria-live="polite"></div>
+  <main>
+    <section id="semaphore" aria-labelledby="semaphore-title">
+      <h2 id="semaphore-title">Semáforo de relays</h2>
+      <div id="semaphore-content" class="content"></div>
+    </section>
+    <section id="activity-map" aria-labelledby="map-title">
+      <h2 id="map-title">Actividad por celda (geohash)</h2>
+      <div class="controls">
+        <label for="window-select">Ventana:</label>
+        <select id="window-select" aria-label="Seleccionar ventana">
+          <option value="24h" selected>24 horas</option>
+          <option value="7d">7 días</option>
+        </select>
+      </div>
+      <div id="map" class="map-container" role="application" aria-label="Mapa de actividad por celda"></div>
+      <p class="map-attribution">Mapa: © OpenStreetMap contributors (tiles). Los datos mostrados son agregados y anónimos.</p>
+    </section>
+    <section id="anomalies" aria-labelledby="anomalies-title">
+      <h2 id="anomalies-title">Anomalías / Picos</h2>
+      <div id="anomalies-content" class="content"></div>
+    </section>
+  </main>
+  <footer>
+    <p class="disclaimer">Proyecto no oficial, sin relación con Bitchat ni con su autor. Datos agregados y anónimos.</p>
+    <p class="privacy-note">Sin analíticas de terceros ni cookies. Solo consumo de JSON públicos.</p>
+  </footer>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
