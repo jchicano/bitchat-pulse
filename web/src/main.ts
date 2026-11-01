@@ -13,8 +13,8 @@ async function init() {
   const windowSelect = document.getElementById('window-select') as HTMLSelectElement;
   
   try {
-    semaphoreEl.innerHTML = '<div class="loading">Cargando...</div>';
-    anomaliesEl.innerHTML = '<div class="loading">Cargando...</div>';
+    semaphoreEl.innerHTML = '<div class="loading">Loading...</div>';
+    anomaliesEl.innerHTML = '<div class="loading">Loading...</div>';
     
     const data = await fetchAll();
     
@@ -22,16 +22,21 @@ async function init() {
     renderSemaphore(semaphoreEl, data.status.relays);
     renderAnomalies(anomaliesEl, data.anomalies.anomalies);
     
-    let map = renderMap(mapEl, data.activity.cells, windowSelect.value as '24h' | '7d');
-    
-    windowSelect.addEventListener('change', () => {
-      map.remove();
-      map = renderMap(mapEl, data.activity.cells, windowSelect.value as '24h' | '7d');
-    });
+    try {
+      let map = renderMap(mapEl, data.activity.cells, windowSelect.value as '24h' | '7d');
+      
+      windowSelect.addEventListener('change', () => {
+        map.remove();
+        map = renderMap(mapEl, data.activity.cells, windowSelect.value as '24h' | '7d');
+      });
+    } catch (mapError) {
+      console.error('Error loading map:', mapError);
+      mapEl.innerHTML = '<div class="error">Error loading map</div>';
+    }
   } catch (error) {
     console.error('Error loading data:', error);
-    semaphoreEl.innerHTML = '<div class="error">Error al cargar datos. Asegúrate de que los archivos JSON estén disponibles.</div>';
-    anomaliesEl.innerHTML = '<div class="error">Error al cargar datos.</div>';
+    semaphoreEl.innerHTML = '<div class="error">Error loading data. Make sure JSON files are available.</div>';
+    anomaliesEl.innerHTML = '<div class="error">Error loading data.</div>';
   }
 }
 
