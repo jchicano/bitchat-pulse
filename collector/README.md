@@ -1,4 +1,4 @@
-# bitchat-pulse — collector (fases 1–2)
+# bitchat-pulse — collector (fases 1–3)
 
 Colector **pasivo**, sonda de salud de relays, semáforo de 5 estados y detección
 de picos de actividad para los canales por geohash de Bitchat. Proyecto **NO
@@ -14,12 +14,14 @@ oficial**, sin relación con Bitchat ni con su autor.
 - `anomalies`: lista los candidatos guardados.
 - `backtest`: banco sintético etiquetado o informe honesto de los datos reales
   (sin precisión inventada).
+- `export`: escribe los cuatro JSON públicos (`meta`, `status`, `activity`,
+  `anomalies`) con escritura atómica; contrato en `docs/DATA_CONTRACT.md`.
 
 ## Uso
 
 ```bash
 npm install
-npm test                                   # 165 tests
+npm test                                   # 183 tests
 npm run probe -- --limit 12                # sondea 12 relays y clasifica
 npm run status                             # tabla de estados (327 relays si sondeaste todos)
 npm run collect -- --limit 20              # escucha pasiva (Ctrl-C para parar)
@@ -31,6 +33,9 @@ npm run detect -- --since 7d --dry-run     # solo informa, no escribe
 npm run anomalies -- --last 24h            # picos y no concluyentes guardados
 npm run backtest -- --synthetic            # banco etiquetado y determinista
 npm run backtest -- --since 14d            # cobertura + salidas sobre datos reales
+npm run export                             # JSON públicos en public-data/
+npm run export -- --out examples           # instantánea de ejemplo (ruta relativa a la raíz)
+npm run export -- --every 300              # bucle cada 5 min (Ctrl-C para parar)
 ```
 
 ```bash
@@ -90,8 +95,10 @@ config/online_relays_gps.csv (D-009, versionado, sin fetch en runtime)
 | `src/detection/gating.ts` | Función pura: salud de los relays contribuyentes |
 | `src/detection/engine.ts` | Recalcula la base desde los buckets y persiste candidatos |
 | `src/detection/backtest.ts` | Banco sintético etiquetado + informe de datos reales |
+| `src/export/payload.ts` | Construye los cuatro JSON públicos (K, truncado, segmentos) |
+| `src/export/atomic.ts` | Escritura temporal + `fsync` + `rename` |
 | `src/store/*` | Migraciones + acceso a datos |
-| `src/cli/*` | `collect`, `probe`, `status`, `detect`, `anomalies`, `backtest` |
+| `src/cli/*` | `collect`, `probe`, `status`, `detect`, `anomalies`, `backtest`, `export` |
 
 ## Semáforo (D-002, D-008, D-011)
 
@@ -139,13 +146,26 @@ Detalle completo en [`docs/DETECTION.md`](../docs/DETECTION.md). Resumen:
 - la línea base **no se persiste**: se recalcula desde los buckets en cada
   ejecución (P-026).
 
+## Exportación pública (fase 3)
+
+`export` es la única vía por la que salen datos del colector; la BD no se expone.
+Escribe `public-data/{meta,status,activity,anomalies}.json` cada 5 min (o una
+pasada con `--out`), validados contra `schemas/*.schema.json` en tests. Detalle
+campo a campo en [`docs/DATA_CONTRACT.md`](../docs/DATA_CONTRACT.md). Reglas
+clave: geohash ≤ 5 (D-007), celdas con < K eventos en 24 h o 7 d **no se
+publican** (P-032), historial de salud como segmentos de estado, actividad
+horaria (24 h) y diaria (7 d), y `anomalies.json` solo con picos concluyentes.
+`examples/` es una instantánea real fechada, no un fixture inventado.
+
 ## Privacidad (no negociable)
 
 Se guarda: relay, geohash **truncado a 5**, ventana, kind, **conteos**, latencias,
 campos NIP-11 curados (software, versión, NIPs, flags de `limitation`), motivos
 `CLOSED`/`NOTICE` del propio relay (truncados a 200 chars), estados y, en
 `anomalies`, `(geohash, kind, ventana, eventos, media, score, estado, motivo)`.
-El motivo solo contiene estados del semáforo y URLs de relay.
+El motivo solo contiene estados del semáforo y URLs de relay. La exportación
+pública vuelve a truncar a 5, aplica K y un test recorre los JSON para rechazar
+claves/valores prohibidos (`test/export-privacy.test.ts`).
 
 No se guarda **nunca**: contenido, pubkeys, nicks, ids de evento, firmas, tags
 completos. El parseo descarta esos campos antes de cualquier estructura de datos;
@@ -168,8 +188,9 @@ identificable configurable en `config/thresholds.example.json`.
   cobertura 75 %, K=5. Son valores iniciales, no conclusiones.
 - Los eventos 20000/20001 **sin tag `g`** se descartan (y se cuentan en logs);
   en una escucha real de 90 s fueron mayoría. Causa sin verificar (Q-024).
-- `k_min_events` (K=5) está en configuración pero **el filtrado k-anonimato se
-  aplica en la exportación pública (fase 3)**, no almacenar agregados crudos en local.
+- `k_min_events` (K=5) es el mínimo de **eventos** para publicar una celda en
+  `activity.json` (en ambas ventanas) y un pico en `anomalies.json`. No cuenta
+  usuarios distintos (Q-030); los agregados crudos se quedan en local.
 
 ## Dependencias (justificación)
 
@@ -178,6 +199,7 @@ identificable configurable en `config/thresholds.example.json`.
 | `ws` | Cliente WebSocket para Nostr (D-010) y servidor local para los tests del prober |
 | `better-sqlite3` | SQLite embebido síncrono (D-010), sin servidor que operar |
 | `typescript`, `vitest`, `@types/*` | Toolchain de desarrollo (D-010). vitest ^5: la rama ^3 arrastraba 3 advisories (tinypool, @vitest/mocker); con v5 `npm audit` = 0 |
+| `ajv` (dev) | Validar los JSON Schema draft-07 de `/schemas` en tests; no entra en runtime (P-034) |
 
 Sin dependencias de CLI, HTTP ni de logging: `fetch` nativo y parser propio de argumentos.
 
@@ -188,6 +210,8 @@ npm ci && npm test && npm run typecheck
 npm run probe -- --limit 12 && npm run status -- --limit 12
 npm run backtest -- --synthetic
 npm run detect -- --since 7d --dry-run
+npm run export && ls -l public-data
+npm test -- export
 sqlite3 collector/data/pulse.db "PRAGMA table_info(activity_buckets);"
 sqlite3 collector/data/pulse.db "SELECT state, reason, COUNT(*) FROM anomalies GROUP BY 1,2;"
 ```
@@ -204,7 +228,10 @@ hour) and stores peaks and inconclusive candidates; `anomalies` lists them and
 `backtest` runs a labelled synthetic benchmark (or an honest coverage report on
 real data). Peaks are gated by relay health: a contributing relay that was
 DOWN/DEGRADADO/SILENCIOSO makes the candidate inconclusive instead of an alert.
-No message content, pubkeys, nicknames or event ids are ever persisted, no event
-is ever published, and all thresholds live in JSON config. DOWN means
+`export` writes four versioned, schema-validated JSON files (relay status plus
+24h state segments, hourly 24h / daily 7d activity per geohash cell, conclusive
+peaks, metadata) with atomic per-file writes; cells below K are suppressed.
+No message content, pubkeys, nicknames or event ids are ever persisted or
+exported, no event is ever published, and all thresholds live in JSON config. DOWN means
 "unreachable from this network", and SILENCIOSO requires actual listening
 coverage so an idle collector cannot fake silence.

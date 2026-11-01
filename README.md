@@ -8,25 +8,27 @@ evento. Nunca publica eventos.
 
 **Estado**: fase 0 aprobada (2026-10-31); fase 1 verificada por el supervisor
 (2026-11-01); fase 2 aprobada (2026-11-01) y documentada en `docs/DETECTION.md`;
-fase 3 en curso (exportación pública).
+fase 3 implementada (exportación pública, pendiente de verificación).
 
 ## Arranque rápido
 
 ```bash
 npm ci
-npm test                              # 165 tests (clasificador, detección, privacidad…)
+npm test                              # 183 tests (clasificador, detección, exportación, privacidad…)
 npm run probe -- --limit 12           # sondea 12 relays reales y los clasifica
 npm run status                        # tabla de estados
 npm run collect -- --limit 20         # escucha pasiva, agregados cada 5 s
 npm run detect -- --since 7d          # picos por geohash (EWMA + z-score + gating)
 npm run anomalies -- --last 24h       # candidatos guardados
 npm run backtest -- --synthetic       # banco etiquetado y determinista
+npm run export                        # JSON públicos en public-data/ (solo agregados)
 ```
 
 Documentación: `collector/README.md` (arquitectura, privacidad, límites),
 `docs/DETECTION.md` (modelo de detección, backtest y falsos positivos),
+`docs/DATA_CONTRACT.md` (contrato de los JSON públicos y ejemplos),
 `FACTS.md` (hechos verificados con fuente), `DECISIONS.md` (D-001…D-011
-confirmadas; P-017…P-030 propuestas), `config/RELAYS.md` (procedencia de la
+confirmadas; P-017…P-035 propuestas), `config/RELAYS.md` (procedencia de la
 lista de relays, D-009), `docs/PLAN.md` (fases).
 
 ## English
@@ -37,5 +39,8 @@ Unofficial, read-only Bitchat relay monitor. TypeScript monorepo (`collector/`,
 count), a NIP-11 + WebSocket/EOSE prober, a pure five-state health classifier,
 and EWMA/z-score peak detection per geohash cell with health gating (peaks
 during a degraded/down/silent relay window are stored as inconclusive, never
-published). `npm test` runs 165 tests, including a privacy test that fails if
-any table ever stores message content, pubkeys, nicknames or event ids.
+published). `export` writes four versioned, schema-validated JSON files for the
+static frontend (relay status + 24h segments, hourly/daily activity per geohash
+cell, conclusive peaks, metadata) with K-anonymous cells and atomic writes.
+`npm test` runs 183 tests, including privacy tests that fail if any table or
+exported file stores message content, pubkeys, nicknames or event ids.
