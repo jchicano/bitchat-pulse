@@ -47,6 +47,14 @@ export interface Thresholds {
   detection_lookback_days: number;
   /** Baseline slot granularity: day-of-week + hour (prompt default) or hour only. */
   detection_slot_mode: "dow_hour" | "hour";
+  /** Public export (phase 3). */
+  export_dir: string;
+  export_interval_seconds: number;
+  export_status_history_hours: number;
+  export_activity_hours: number;
+  export_activity_days: number;
+  export_anomalies_hours: number;
+  export_history_max_segments: number;
 }
 
 const NUMERIC_KEYS = [
@@ -83,6 +91,12 @@ const NUMERIC_KEYS = [
   "detection_sigma_floor",
   "detection_health_tolerance_seconds",
   "detection_lookback_days",
+  "export_interval_seconds",
+  "export_status_history_hours",
+  "export_activity_hours",
+  "export_activity_days",
+  "export_anomalies_hours",
+  "export_history_max_segments",
 ] as const;
 
 export interface AppConfig {
@@ -118,7 +132,11 @@ export function parseThresholds(raw: Record<string, unknown>, origin = "config")
   if (slotMode !== "dow_hour" && slotMode !== "hour") {
     throw new Error(`detection_slot_mode must be "dow_hour" or "hour", got ${JSON.stringify(slotMode)}`);
   }
-  const t = { ...out, detection_slot_mode: slotMode } as unknown as Thresholds;
+  const exportDir = raw.export_dir;
+  if (typeof exportDir !== "string" || exportDir.trim().length === 0) {
+    throw new Error(`export_dir must be a non-empty string, got ${JSON.stringify(exportDir)}`);
+  }
+  const t = { ...out, detection_slot_mode: slotMode, export_dir: exportDir } as unknown as Thresholds;
   if (t.geohash_max_precision < 1 || t.geohash_max_precision > 12) {
     throw new Error(`geohash_max_precision must be in [1,12] (privacy cap, D-007)`);
   }
@@ -130,6 +148,12 @@ export function parseThresholds(raw: Record<string, unknown>, origin = "config")
     throw new Error("detection_alpha must be in (0,1]");
   }
   if (t.detection_sigma_floor <= 0) throw new Error("detection_sigma_floor must be > 0");
+  if (t.export_interval_seconds <= 0) throw new Error("export_interval_seconds must be > 0");
+  if (t.export_status_history_hours <= 0) throw new Error("export_status_history_hours must be > 0");
+  if (t.export_activity_hours <= 0) throw new Error("export_activity_hours must be > 0");
+  if (t.export_activity_days <= 0) throw new Error("export_activity_days must be > 0");
+  if (t.export_anomalies_hours <= 0) throw new Error("export_anomalies_hours must be > 0");
+  if (t.export_history_max_segments < 1) throw new Error("export_history_max_segments must be >= 1");
   return t;
 }
 

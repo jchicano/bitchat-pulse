@@ -53,6 +53,22 @@ export interface StatusRow {
   status: string;
 }
 
+/** Status transitions for the public history, ordered by relay then time. */
+export interface StatusHistoryRow {
+  relay: string;
+  evaluatedAt: number;
+  status: string;
+  reasonCode: string;
+}
+
+/** Activity summed across relays, grouped into fixed-length UTC slots. */
+export interface CellAggregateRow {
+  geohash: string;
+  kind: number;
+  slotStart: number;
+  events: number;
+}
+
 export interface AnomalyRecord {
   geohash: string;
   kind: number;
@@ -307,6 +323,39 @@ export class Store {
          ORDER BY window_start, geohash, kind, relay`,
       )
       .all(fromSec, toSec) as BucketRow[];
+  }
+
+  /**
+   * Sums activity across relays into UTC slots of `slotSeconds` (3600 for
+   * hourly, 86400 for daily). Aggregation happens in SQL so the exporter does
+   * not load every raw bucket for a 7-day window into memory.
+   */
+  aggregateCells(fromSec: number, toSec: number, slotSeconds: number): CellAggregateRow[] {
+    if (slotSeconds <= 0) throw new Error("slotSeconds must be > 0");
+    return this.db
+      .prepare(
+        `SELECT geohash AS geohash, kind AS kind,
+                CAST(window_start / ? AS INTEGER) * ? AS slotStart,
+                SUM(event_count) AS events
+         FROM activity_buckets
+         WHERE window_start >= ? AND window_start < ?
+         GROUP BY geohash, kind, slotStart
+         ORDER BY geohash, kind, slotStart`,
+      )
+      .all(slotSeconds, slotSeconds, fromSec, toSec) as CellAggregateRow[];
+  }
+
+  /** Status history in a time range, ordered by relay and observation time. */
+  statusHistoryBetween(fromSec: number, toSec: number): StatusHistoryRow[] {
+    return this.db
+      .prepare(
+        `SELECT relay AS relay, evaluated_at AS evaluatedAt, status AS status,
+                reason_code AS reasonCode
+         FROM relay_status_history
+         WHERE evaluated_at >= ? AND evaluated_at <= ?
+         ORDER BY relay, evaluated_at, history_id`,
+      )
+      .all(fromSec, toSec) as StatusHistoryRow[];
   }
 
   /**
