@@ -90,4 +90,10 @@ Ninguna contradice una CONFIRMADA. Confirmadas por el supervisor el 2026-11-01.
 - **P-039** [CONFIRMADA 2026-11-01] **Static `/data/*` en lista blanca + CORS exacto + sin caché agresivo**: solo `meta,status,activity,anomalies.json`; `PULSE_CORS_ORIGIN` exacto o vacío (sin `*`); `Cache-Control: public, max-age=public_cache_seconds` (60); `X-Content-Type-Options: nosniff`; HEAD soportado; 404/405. Motivo: evitar servir temporales/backups, cumplir "solo agregados", minimizar caché por si se regenera.
 - **P-040** [CONFIRMADA 2026-11-01] **Imagen no root + volumen único + puerto loopback por defecto**: multi-stage `node:22-bookworm-slim`, `USER pulse` (10001), `PULSE_BIND=127.0.0.1` por defecto en compose, volumen nombrado `/data`. `busy_timeout=5000` por seguridad con hijo+padre. Motivo: minimizar superficie, compatible con proxy inverso, y evitar exposición directa. Docker/Fly sin verificar aún.
 
+### 2026-11-01 — Fase 5 (frontend estático). Confirmadas por el supervisor el 2026-11-01
+
+Ninguna contradice una CONFIRMADA. Confirmadas por el supervisor el 2026-11-01.
+
+- **P-041** [CONFIRMADA 2026-11-01] **Stack Vite + TypeScript + MapLibre GL**: sin frameworks pesados. Motivo: estático, ligero, fácil de servir desde Cloudflare Pages/VPS estático, MapLibre es open-source para mostrar celdas geohash. Los tiles se documentarán con su política de uso. No se añaden analíticas ni cookies.
+
 
