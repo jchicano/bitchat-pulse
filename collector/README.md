@@ -113,7 +113,7 @@ Precedencia, gana la primera regla que cumple:
 | SILENCIOSO | Sonda sana **y** 0 eventos Bitchat **y** cobertura de escucha suficiente | `no_bitchat_traffic` |
 | OK | Resto; incluye "sin medición de flujo" | `healthy`, `no_flow_coverage` |
 
-Decisiones finas (registradas en `DECISIONS.md`, pendientes de confirmación):
+Decisiones finas (registradas en `DECISIONS.md`, confirmadas por el supervisor el 2026-11-01):
 
 - **EOSE lento ≠ DOWN.** El relay aceptó el WebSocket: está degradado, no caído.
 - **Cero eventos ⇒ SILENCIOSO**, nunca `flow_below_baseline` (D-011: un salto desde

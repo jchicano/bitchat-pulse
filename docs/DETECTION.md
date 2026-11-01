@@ -217,6 +217,6 @@ npm run anomalies -- --last 1h
 
 ## Decisiones y preguntas abiertas
 
-- Decisiones de esta fase: `DECISIONS.md` P-025…P-029 (propuestas, pendientes de
-  confirmación del supervisor).
+- Decisiones de esta fase: `DECISIONS.md` P-025…P-030, confirmadas por el
+  supervisor el 2026-11-01.
 - Preguntas nuevas: `docs/OPEN_QUESTIONS.md` Q-027…Q-031.

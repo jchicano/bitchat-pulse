@@ -28,7 +28,7 @@ Documentación: `collector/README.md` (arquitectura, privacidad, límites),
 `docs/DETECTION.md` (modelo de detección, backtest y falsos positivos),
 `docs/DATA_CONTRACT.md` (contrato de los JSON públicos y ejemplos),
 `FACTS.md` (hechos verificados con fuente), `DECISIONS.md` (D-001…D-011
-confirmadas; P-017…P-035 propuestas), `config/RELAYS.md` (procedencia de la
+confirmadas; P-003…P-013 y P-017…P-035 confirmadas el 2026-11-01), `config/RELAYS.md` (procedencia de la
 lista de relays, D-009), `docs/PLAN.md` (fases).
 
 ## English
