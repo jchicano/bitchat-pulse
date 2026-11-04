@@ -51,7 +51,7 @@ export function writeJsonAtomic(filePath: string, value: unknown): void {
   }
 }
 
-/** Writes the four public files. Returns the absolute paths written. */
+/** Writes the public files. Returns the absolute paths written. */
 export function writeExport(dir: string, payloads: ExportPayloads): string[] {
   const files: [string, unknown][] = [
     [EXPORT_FILES[0], payloads.meta],
@@ -59,6 +59,9 @@ export function writeExport(dir: string, payloads: ExportPayloads): string[] {
     [EXPORT_FILES[2], payloads.activity],
     [EXPORT_FILES[3], payloads.anomalies],
   ];
+  if (payloads.relaysGeo) {
+    files.push([EXPORT_FILES[4], payloads.relaysGeo]);
+  }
   return files.map(([name, payload]) => {
     const filePath = join(dir, name);
     writeJsonAtomic(filePath, payload);

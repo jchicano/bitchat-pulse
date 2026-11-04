@@ -1,5 +1,7 @@
 import type { Thresholds } from "../config.js";
 import type { CellAggregateRow, StatusHistoryRow, Store } from "../store/store.js";
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 
 /**
  * Public export payloads (phase 3). Nothing here is raw: every field is an
@@ -11,7 +13,7 @@ import type { CellAggregateRow, StatusHistoryRow, Store } from "../store/store.j
 export const MAX_PUBLIC_GEOHASH_PRECISION = 5;
 export const SCHEMA_VERSION = "1" as const;
 
-export const EXPORT_FILES = ["meta.json", "status.json", "activity.json", "anomalies.json"] as const;
+export const EXPORT_FILES = ["meta.json", "status.json", "activity.json", "anomalies.json", "relays.geo.json"] as const;
 
 export interface ExportWindow {
   from: string;
@@ -112,11 +114,28 @@ export interface MetaExport {
   };
 }
 
+export interface RelayGeoExport {
+  relay: string;
+  lat: number;
+  lon: number;
+  country?: string;
+  city?: string;
+  source: string;
+  verified: boolean;
+}
+
+export interface RelaysGeoExport {
+  schema_version: typeof SCHEMA_VERSION;
+  generated_at: string;
+  relays: RelayGeoExport[];
+}
+
 export interface ExportPayloads {
   meta: MetaExport;
   status: StatusExport;
   activity: ActivityExport;
   anomalies: AnomaliesExport;
+  relaysGeo?: RelaysGeoExport;
 }
 
 export interface BuildExportOptions {
@@ -332,6 +351,47 @@ function buildAnomalies(store: Store, thresholds: Thresholds, nowSec: number): A
   };
 }
 
+function buildRelaysGeo(nowSec: number): RelaysGeoExport {
+  const locationsPath = join(process.cwd(), "relays-locations.json");
+  const relays: RelayGeoExport[] = [];
+  if (existsSync(locationsPath)) {
+    try {
+      const raw = readFileSync(locationsPath, "utf8");
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) {
+        for (const item of parsed) {
+          if (
+            typeof item === "object" &&
+            item !== null &&
+            typeof item.relay === "string" &&
+            typeof item.lat === "number" &&
+            typeof item.lon === "number" &&
+            Number.isFinite(item.lat) &&
+            Number.isFinite(item.lon)
+          ) {
+            relays.push({
+              relay: item.relay,
+              lat: item.lat,
+              lon: item.lon,
+              country: typeof item.country === "string" ? item.country : undefined,
+              city: typeof item.city === "string" ? item.city : undefined,
+              source: typeof item.source === "string" ? item.source : "unknown",
+              verified: item.verified === true,
+            });
+          }
+        }
+      }
+    } catch {
+      // ignore errors, export empty list
+    }
+  }
+  return {
+    schema_version: SCHEMA_VERSION,
+    generated_at: isoUtc(nowSec),
+    relays: relays.sort((a, b) => a.relay.localeCompare(b.relay)),
+  };
+}
+
 /** Pure-ish builder: reads the store, writes nothing. Tests use it directly. */
 export function buildExport(
   store: Store,
@@ -341,6 +401,7 @@ export function buildExport(
   const status = buildStatus(store, thresholds, options.nowSec);
   const activity = buildActivity(store, thresholds, options.nowSec);
   const anomalies = buildAnomalies(store, thresholds, options.nowSec);
+  const relaysGeo = buildRelaysGeo(options.nowSec);
   const meta: MetaExport = {
     schema_version: SCHEMA_VERSION,
     generated_at: isoUtc(options.nowSec),
@@ -355,5 +416,5 @@ export function buildExport(
       anomalies: anomalies.anomalies.length,
     },
   };
-  return { meta, status, activity, anomalies };
+  return { meta, status, activity, anomalies, relaysGeo };
 }

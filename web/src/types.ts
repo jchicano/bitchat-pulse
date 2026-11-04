@@ -91,3 +91,19 @@ export interface Anomalies {
   window: { from: string; to: string };
   anomalies: Anomaly[];
 }
+
+export interface RelayGeo {
+  relay: string;
+  lat: number;
+  lon: number;
+  country?: string;
+  city?: string;
+  source: string;
+  verified: boolean;
+}
+
+export interface RelaysGeo {
+  schema_version: string;
+  generated_at: string;
+  relays: RelayGeo[];
+}

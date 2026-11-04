@@ -1,17 +1,17 @@
 {
   "schema_version": "1",
-  "generated_at": "2026-11-01T07:29:16.000Z",
+  "generated_at": "2026-11-01T18:19:06.000Z",
   "window": {
-    "from": "2026-10-31T07:29:16.000Z",
-    "to": "2026-11-01T07:29:16.000Z"
+    "from": "2026-10-31T18:19:06.000Z",
+    "to": "2026-11-01T18:19:06.000Z"
   },
   "collector_version": "0.1.0",
   "geohash_max_precision": 5,
   "k_min_events": 5,
   "counts": {
     "relays": 327,
-    "history_relays": 327,
-    "cells": 81,
+    "history_relays": 0,
+    "cells": 65,
     "anomalies": 0
   }
 }
