@@ -4,7 +4,7 @@ import { join } from "node:path";
 import type { Logger } from "../log.js";
 
 /** Only these four files are public; anything else in the directory stays private. */
-export const PUBLIC_FILES = ["meta.json", "status.json", "activity.json", "anomalies.json"] as const;
+export const PUBLIC_FILES = ["meta.json", "status.json", "activity.json", "anomalies.json", "relays.geo.json"] as const;
 const PUBLIC_SET: ReadonlySet<string> = new Set(PUBLIC_FILES);
 
 export interface PublicServerOptions {

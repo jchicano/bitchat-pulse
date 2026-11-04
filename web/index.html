@@ -20,16 +20,21 @@
       <div id="semaphore-content" class="content"></div>
     </section>
     <section id="activity-map" aria-labelledby="map-title">
-      <h2 id="map-title">Activity by Cell (geohash)</h2>
+      <h2 id="map-title">Map</h2>
       <div class="controls">
+        <label for="view-select">View:</label>
+        <select id="view-select" aria-label="Select map view">
+          <option value="activity" selected>Activity by cell (geohash)</option>
+          <option value="relays">Relay locations</option>
+        </select>
         <label for="window-select">Window:</label>
         <select id="window-select" aria-label="Select window">
           <option value="24h" selected>24 hours</option>
           <option value="7d">7 days</option>
         </select>
       </div>
-      <div id="map" class="map-container" role="application" aria-label="Activity map by cell"></div>
-      <p class="map-attribution">Map: © OpenStreetMap contributors (tiles). Data shown is aggregated and anonymous.</p>
+      <div id="map" class="map-container" role="application" aria-label="Map"></div>
+      <p class="map-attribution">Map: © OpenStreetMap contributors (tiles). Data shown is aggregated and anonymous. Relay locations are approximate/unverified.</p>
     </section>
     <section id="anomalies" aria-labelledby="anomalies-title">
       <h2 id="anomalies-title">Anomalies / Peaks</h2>

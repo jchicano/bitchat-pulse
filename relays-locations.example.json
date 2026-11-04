@@ -1,0 +1,12 @@
+[
+  {
+    "relay": "wss://example.com",
+    "lat": 40.4168,
+    "lon": -3.7038,
+    "country": "ES",
+    "city": "Madrid",
+    "source": "nip11",
+    "verified": false,
+    "note": "Example only - replace with real data"
+  }
+]

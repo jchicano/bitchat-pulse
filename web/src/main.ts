@@ -4,6 +4,7 @@ import { renderBanner } from './components/banner';
 import { renderSemaphore } from './components/semaphore';
 import { renderMap } from './components/map';
 import { renderAnomalies } from './components/anomalies';
+import type maplibregl from 'maplibre-gl';
 
 async function init() {
   const bannerEl = document.getElementById('banner')!;
@@ -11,6 +12,7 @@ async function init() {
   const mapEl = document.getElementById('map')!;
   const anomaliesEl = document.getElementById('anomalies-content')!;
   const windowSelect = document.getElementById('window-select') as HTMLSelectElement;
+  const viewSelect = document.getElementById('view-select') as HTMLSelectElement | null;
   
   try {
     semaphoreEl.innerHTML = '<div class="loading">Loading...</div>';
@@ -23,12 +25,26 @@ async function init() {
     renderAnomalies(anomaliesEl, data.anomalies.anomalies);
     
     try {
-      let map = renderMap(mapEl, data.activity.cells, windowSelect.value as '24h' | '7d');
+      let map: maplibregl.Map | null = null;
       
-      windowSelect.addEventListener('change', () => {
-        map.remove();
-        map = renderMap(mapEl, data.activity.cells, windowSelect.value as '24h' | '7d');
-      });
+      function renderCurrentMap() {
+        if (map) {
+          map.remove();
+        }
+        const view = viewSelect?.value || 'activity';
+        if (view === 'relays') {
+          map = renderMap(mapEl, data.activity.cells, windowSelect.value as '24h' | '7d', data.relaysGeo?.relays, data.status.relays);
+        } else {
+          map = renderMap(mapEl, data.activity.cells, windowSelect.value as '24h' | '7d', null, data.status.relays);
+        }
+      }
+      
+      renderCurrentMap();
+      
+      windowSelect.addEventListener('change', renderCurrentMap);
+      if (viewSelect) {
+        viewSelect.addEventListener('change', renderCurrentMap);
+      }
     } catch (mapError) {
       console.error('Error loading map:', mapError);
       mapEl.innerHTML = '<div class="error">Error loading map</div>';

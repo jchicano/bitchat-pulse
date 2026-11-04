@@ -1,31 +1,49 @@
 {
   "schema_version": "1",
-  "generated_at": "2026-11-01T07:29:16.000Z",
+  "generated_at": "2026-11-01T18:19:06.000Z",
   "window_24h": {
-    "from": "2026-10-31T07:29:16.000Z",
-    "to": "2026-11-01T07:29:16.000Z"
+    "from": "2026-10-31T18:19:06.000Z",
+    "to": "2026-11-01T18:19:06.000Z"
   },
   "window_7d": {
-    "from": "2026-10-25T07:29:16.000Z",
-    "to": "2026-11-01T07:29:16.000Z"
+    "from": "2026-10-25T18:19:06.000Z",
+    "to": "2026-11-01T18:19:06.000Z"
   },
   "k_min_events": 5,
   "geohash_max_precision": 5,
   "cells": [
     {
-      "geohash": "7h",
+      "geohash": "0000",
       "kind": 20001,
       "events_24h": 6,
       "hours_24h": [
         {
-          "hour_start": "2026-10-31T08:00:00.000Z",
+          "hour_start": "2026-11-01T07:00:00.000Z",
           "events": 6
         }
       ],
       "events_7d": 6,
       "days_7d": [
         {
-          "day_start": "2026-10-31T00:00:00.000Z",
+          "day_start": "2026-11-01T00:00:00.000Z",
+          "events": 6
+        }
+      ]
+    },
+    {
+      "geohash": "6v",
+      "kind": 20001,
+      "events_24h": 6,
+      "hours_24h": [
+        {
+          "hour_start": "2026-11-01T07:00:00.000Z",
+          "events": 6
+        }
+      ],
+      "events_7d": 6,
+      "days_7d": [
+        {
+          "day_start": "2026-11-01T00:00:00.000Z",
           "events": 6
         }
       ]
@@ -51,7 +69,7 @@
     {
       "geohash": "9z",
       "kind": 20001,
-      "events_24h": 9,
+      "events_24h": 10,
       "hours_24h": [
         {
           "hour_start": "2026-11-01T06:00:00.000Z",
@@ -59,21 +77,21 @@
         },
         {
           "hour_start": "2026-11-01T07:00:00.000Z",
-          "events": 6
+          "events": 7
         }
       ],
-      "events_7d": 9,
+      "events_7d": 10,
       "days_7d": [
         {
           "day_start": "2026-11-01T00:00:00.000Z",
-          "events": 9
+          "events": 10
         }
       ]
     },
     {
       "geohash": "9zqw",
       "kind": 20001,
-      "events_24h": 6,
+      "events_24h": 7,
       "hours_24h": [
         {
           "hour_start": "2026-11-01T06:00:00.000Z",
@@ -81,21 +99,21 @@
         },
         {
           "hour_start": "2026-11-01T07:00:00.000Z",
-          "events": 5
+          "events": 6
         }
       ],
-      "events_7d": 6,
+      "events_7d": 7,
       "days_7d": [
         {
           "day_start": "2026-11-01T00:00:00.000Z",
-          "events": 6
+          "events": 7
         }
       ]
     },
     {
       "geohash": "9zqwx",
       "kind": 20001,
-      "events_24h": 6,
+      "events_24h": 7,
       "hours_24h": [
         {
           "hour_start": "2026-11-01T06:00:00.000Z",
@@ -103,7 +121,51 @@
         },
         {
           "hour_start": "2026-11-01T07:00:00.000Z",
-          "events": 5
+          "events": 6
+        }
+      ],
+      "events_7d": 7,
+      "days_7d": [
+        {
+          "day_start": "2026-11-01T00:00:00.000Z",
+          "events": 7
+        }
+      ]
+    },
+    {
+      "geohash": "dq",
+      "kind": 20001,
+      "events_24h": 19,
+      "hours_24h": [
+        {
+          "hour_start": "2026-11-01T06:00:00.000Z",
+          "events": 2
+        },
+        {
+          "hour_start": "2026-11-01T07:00:00.000Z",
+          "events": 17
+        }
+      ],
+      "events_7d": 23,
+      "days_7d": [
+        {
+          "day_start": "2026-10-31T00:00:00.000Z",
+          "events": 4
+        },
+        {
+          "day_start": "2026-11-01T00:00:00.000Z",
+          "events": 19
+        }
+      ]
+    },
+    {
+      "geohash": "dr",
+      "kind": 20001,
+      "events_24h": 6,
+      "hours_24h": [
+        {
+          "hour_start": "2026-11-01T07:00:00.000Z",
+          "events": 6
         }
       ],
       "events_7d": 6,
@@ -111,54 +173,6 @@
         {
           "day_start": "2026-11-01T00:00:00.000Z",
           "events": 6
-        }
-      ]
-    },
-    {
-      "geohash": "db",
-      "kind": 20001,
-      "events_24h": 24,
-      "hours_24h": [
-        {
-          "hour_start": "2026-10-31T08:00:00.000Z",
-          "events": 24
-        }
-      ],
-      "events_7d": 24,
-      "days_7d": [
-        {
-          "day_start": "2026-10-31T00:00:00.000Z",
-          "events": 24
-        }
-      ]
-    },
-    {
-      "geohash": "dq",
-      "kind": 20001,
-      "events_24h": 22,
-      "hours_24h": [
-        {
-          "hour_start": "2026-10-31T08:00:00.000Z",
-          "events": 4
-        },
-        {
-          "hour_start": "2026-11-01T06:00:00.000Z",
-          "events": 2
-        },
-        {
-          "hour_start": "2026-11-01T07:00:00.000Z",
-          "events": 16
-        }
-      ],
-      "events_7d": 22,
-      "days_7d": [
-        {
-          "day_start": "2026-10-31T00:00:00.000Z",
-          "events": 4
-        },
-        {
-          "day_start": "2026-11-01T00:00:00.000Z",
-          "events": 18
         }
       ]
     },
@@ -168,15 +182,11 @@
       "events_24h": 7,
       "hours_24h": [
         {
-          "hour_start": "2026-10-31T08:00:00.000Z",
-          "events": 1
-        },
-        {
           "hour_start": "2026-11-01T07:00:00.000Z",
-          "events": 6
+          "events": 7
         }
       ],
-      "events_7d": 7,
+      "events_7d": 8,
       "days_7d": [
         {
           "day_start": "2026-10-31T00:00:00.000Z",
@@ -184,7 +194,7 @@
         },
         {
           "day_start": "2026-11-01T00:00:00.000Z",
-          "events": 6
+          "events": 7
         }
       ]
     },
@@ -194,15 +204,11 @@
       "events_24h": 7,
       "hours_24h": [
         {
-          "hour_start": "2026-10-31T08:00:00.000Z",
-          "events": 1
-        },
-        {
           "hour_start": "2026-11-01T07:00:00.000Z",
-          "events": 6
+          "events": 7
         }
       ],
-      "events_7d": 7,
+      "events_7d": 8,
       "days_7d": [
         {
           "day_start": "2026-10-31T00:00:00.000Z",
@@ -210,14 +216,14 @@
         },
         {
           "day_start": "2026-11-01T00:00:00.000Z",
-          "events": 6
+          "events": 7
         }
       ]
     },
     {
       "geohash": "dr5r",
       "kind": 20001,
-      "events_24h": 17,
+      "events_24h": 20,
       "hours_24h": [
         {
           "hour_start": "2026-11-01T06:00:00.000Z",
@@ -225,68 +231,32 @@
         },
         {
           "hour_start": "2026-11-01T07:00:00.000Z",
-          "events": 15
+          "events": 18
         }
       ],
-      "events_7d": 17,
+      "events_7d": 20,
       "days_7d": [
         {
           "day_start": "2026-11-01T00:00:00.000Z",
-          "events": 17
+          "events": 20
         }
       ]
     },
     {
       "geohash": "ew",
       "kind": 20000,
-      "events_24h": 43,
+      "events_24h": 67,
       "hours_24h": [
         {
           "hour_start": "2026-11-01T07:00:00.000Z",
-          "events": 43
+          "events": 67
         }
       ],
-      "events_7d": 43,
+      "events_7d": 67,
       "days_7d": [
         {
           "day_start": "2026-11-01T00:00:00.000Z",
-          "events": 43
-        }
-      ]
-    },
-    {
-      "geohash": "ez",
-      "kind": 20001,
-      "events_24h": 24,
-      "hours_24h": [
-        {
-          "hour_start": "2026-10-31T08:00:00.000Z",
-          "events": 24
-        }
-      ],
-      "events_7d": 24,
-      "days_7d": [
-        {
-          "day_start": "2026-10-31T00:00:00.000Z",
-          "events": 24
-        }
-      ]
-    },
-    {
-      "geohash": "gb",
-      "kind": 20001,
-      "events_24h": 24,
-      "hours_24h": [
-        {
-          "hour_start": "2026-10-31T08:00:00.000Z",
-          "events": 24
-        }
-      ],
-      "events_7d": 24,
-      "days_7d": [
-        {
-          "day_start": "2026-10-31T00:00:00.000Z",
-          "events": 24
+          "events": 67
         }
       ]
     },
@@ -311,22 +281,18 @@
     {
       "geohash": "mk",
       "kind": 20001,
-      "events_24h": 99,
+      "events_24h": 102,
       "hours_24h": [
-        {
-          "hour_start": "2026-10-31T08:00:00.000Z",
-          "events": 6
-        },
         {
           "hour_start": "2026-11-01T06:00:00.000Z",
           "events": 6
         },
         {
           "hour_start": "2026-11-01T07:00:00.000Z",
-          "events": 87
+          "events": 96
         }
       ],
-      "events_7d": 99,
+      "events_7d": 108,
       "days_7d": [
         {
           "day_start": "2026-10-31T00:00:00.000Z",
@@ -334,55 +300,15 @@
         },
         {
           "day_start": "2026-11-01T00:00:00.000Z",
-          "events": 93
-        }
-      ]
-    },
-    {
-      "geohash": "s",
-      "kind": 20001,
-      "events_24h": 6,
-      "hours_24h": [
-        {
-          "hour_start": "2026-10-31T08:00:00.000Z",
-          "events": 6
-        }
-      ],
-      "events_7d": 6,
-      "days_7d": [
-        {
-          "day_start": "2026-10-31T00:00:00.000Z",
-          "events": 6
-        }
-      ]
-    },
-    {
-      "geohash": "sg",
-      "kind": 20001,
-      "events_24h": 12,
-      "hours_24h": [
-        {
-          "hour_start": "2026-10-31T08:00:00.000Z",
-          "events": 12
-        }
-      ],
-      "events_7d": 12,
-      "days_7d": [
-        {
-          "day_start": "2026-10-31T00:00:00.000Z",
-          "events": 12
+          "events": 102
         }
       ]
     },
     {
       "geohash": "sp",
       "kind": 20001,
-      "events_24h": 30,
+      "events_24h": 6,
       "hours_24h": [
-        {
-          "hour_start": "2026-10-31T08:00:00.000Z",
-          "events": 24
-        },
         {
           "hour_start": "2026-11-01T07:00:00.000Z",
           "events": 6
@@ -397,96 +323,6 @@
         {
           "day_start": "2026-11-01T00:00:00.000Z",
           "events": 6
-        }
-      ]
-    },
-    {
-      "geohash": "st",
-      "kind": 20001,
-      "events_24h": 36,
-      "hours_24h": [
-        {
-          "hour_start": "2026-10-31T08:00:00.000Z",
-          "events": 36
-        }
-      ],
-      "events_7d": 36,
-      "days_7d": [
-        {
-          "day_start": "2026-10-31T00:00:00.000Z",
-          "events": 36
-        }
-      ]
-    },
-    {
-      "geohash": "su",
-      "kind": 20001,
-      "events_24h": 12,
-      "hours_24h": [
-        {
-          "hour_start": "2026-10-31T08:00:00.000Z",
-          "events": 12
-        }
-      ],
-      "events_7d": 12,
-      "days_7d": [
-        {
-          "day_start": "2026-10-31T00:00:00.000Z",
-          "events": 12
-        }
-      ]
-    },
-    {
-      "geohash": "sv",
-      "kind": 20001,
-      "events_24h": 12,
-      "hours_24h": [
-        {
-          "hour_start": "2026-10-31T08:00:00.000Z",
-          "events": 12
-        }
-      ],
-      "events_7d": 12,
-      "days_7d": [
-        {
-          "day_start": "2026-10-31T00:00:00.000Z",
-          "events": 12
-        }
-      ]
-    },
-    {
-      "geohash": "t5",
-      "kind": 20001,
-      "events_24h": 12,
-      "hours_24h": [
-        {
-          "hour_start": "2026-10-31T08:00:00.000Z",
-          "events": 12
-        }
-      ],
-      "events_7d": 12,
-      "days_7d": [
-        {
-          "day_start": "2026-10-31T00:00:00.000Z",
-          "events": 12
-        }
-      ]
-    },
-    {
-      "geohash": "th",
-      "kind": 20001,
-      "events_24h": 12,
-      "hours_24h": [
-        {
-          "hour_start": "2026-10-31T08:00:00.000Z",
-          "events": 12
-        }
-      ],
-      "events_7d": 12,
-      "days_7d": [
-        {
-          "day_start": "2026-10-31T00:00:00.000Z",
-          "events": 12
         }
       ]
     },
@@ -509,32 +345,10 @@
       ]
     },
     {
-      "geohash": "tj",
-      "kind": 20001,
-      "events_24h": 12,
-      "hours_24h": [
-        {
-          "hour_start": "2026-10-31T08:00:00.000Z",
-          "events": 12
-        }
-      ],
-      "events_7d": 12,
-      "days_7d": [
-        {
-          "day_start": "2026-10-31T00:00:00.000Z",
-          "events": 12
-        }
-      ]
-    },
-    {
       "geohash": "u0",
       "kind": 20000,
-      "events_24h": 129,
+      "events_24h": 126,
       "hours_24h": [
-        {
-          "hour_start": "2026-10-31T08:00:00.000Z",
-          "events": 3
-        },
         {
           "hour_start": "2026-11-01T07:00:00.000Z",
           "events": 126
@@ -555,22 +369,18 @@
     {
       "geohash": "u0",
       "kind": 20001,
-      "events_24h": 349,
+      "events_24h": 220,
       "hours_24h": [
-        {
-          "hour_start": "2026-10-31T08:00:00.000Z",
-          "events": 147
-        },
         {
           "hour_start": "2026-11-01T06:00:00.000Z",
           "events": 18
         },
         {
           "hour_start": "2026-11-01T07:00:00.000Z",
-          "events": 184
+          "events": 202
         }
       ],
-      "events_7d": 349,
+      "events_7d": 367,
       "days_7d": [
         {
           "day_start": "2026-10-31T00:00:00.000Z",
@@ -578,19 +388,15 @@
         },
         {
           "day_start": "2026-11-01T00:00:00.000Z",
-          "events": 202
+          "events": 220
         }
       ]
     },
     {
       "geohash": "u1",
       "kind": 20001,
-      "events_24h": 10,
+      "events_24h": 6,
       "hours_24h": [
-        {
-          "hour_start": "2026-10-31T08:00:00.000Z",
-          "events": 4
-        },
         {
           "hour_start": "2026-11-01T06:00:00.000Z",
           "events": 6
@@ -609,38 +415,20 @@
       ]
     },
     {
-      "geohash": "u2",
-      "kind": 20001,
-      "events_24h": 8,
-      "hours_24h": [
-        {
-          "hour_start": "2026-10-31T08:00:00.000Z",
-          "events": 8
-        }
-      ],
-      "events_7d": 8,
-      "days_7d": [
-        {
-          "day_start": "2026-10-31T00:00:00.000Z",
-          "events": 8
-        }
-      ]
-    },
-    {
       "geohash": "u4pru",
       "kind": 20001,
-      "events_24h": 24,
+      "events_24h": 36,
       "hours_24h": [
         {
           "hour_start": "2026-11-01T07:00:00.000Z",
-          "events": 24
+          "events": 36
         }
       ],
-      "events_7d": 24,
+      "events_7d": 36,
       "days_7d": [
         {
           "day_start": "2026-11-01T00:00:00.000Z",
-          "events": 24
+          "events": 36
         }
       ]
     },
@@ -681,92 +469,16 @@
       ]
     },
     {
-      "geohash": "w8",
-      "kind": 20001,
-      "events_24h": 9,
-      "hours_24h": [
-        {
-          "hour_start": "2026-10-31T08:00:00.000Z",
-          "events": 9
-        }
-      ],
-      "events_7d": 9,
-      "days_7d": [
-        {
-          "day_start": "2026-10-31T00:00:00.000Z",
-          "events": 9
-        }
-      ]
-    },
-    {
-      "geohash": "w8cu",
-      "kind": 20001,
-      "events_24h": 9,
-      "hours_24h": [
-        {
-          "hour_start": "2026-10-31T08:00:00.000Z",
-          "events": 9
-        }
-      ],
-      "events_7d": 9,
-      "days_7d": [
-        {
-          "day_start": "2026-10-31T00:00:00.000Z",
-          "events": 9
-        }
-      ]
-    },
-    {
-      "geohash": "w8cu2",
-      "kind": 20001,
-      "events_24h": 9,
-      "hours_24h": [
-        {
-          "hour_start": "2026-10-31T08:00:00.000Z",
-          "events": 9
-        }
-      ],
-      "events_7d": 9,
-      "days_7d": [
-        {
-          "day_start": "2026-10-31T00:00:00.000Z",
-          "events": 9
-        }
-      ]
-    },
-    {
-      "geohash": "wc",
+      "geohash": "wsmc",
       "kind": 20001,
       "events_24h": 6,
       "hours_24h": [
         {
-          "hour_start": "2026-10-31T08:00:00.000Z",
-          "events": 6
-        }
-      ],
-      "events_7d": 6,
-      "days_7d": [
-        {
-          "day_start": "2026-10-31T00:00:00.000Z",
-          "events": 6
-        }
-      ]
-    },
-    {
-      "geohash": "wsmc",
-      "kind": 20001,
-      "events_24h": 7,
-      "hours_24h": [
-        {
-          "hour_start": "2026-10-31T08:00:00.000Z",
-          "events": 2
-        },
-        {
           "hour_start": "2026-11-01T07:00:00.000Z",
-          "events": 5
+          "events": 6
         }
       ],
-      "events_7d": 7,
+      "events_7d": 8,
       "days_7d": [
         {
           "day_start": "2026-10-31T00:00:00.000Z",
@@ -774,25 +486,21 @@
         },
         {
           "day_start": "2026-11-01T00:00:00.000Z",
-          "events": 5
+          "events": 6
         }
       ]
     },
     {
       "geohash": "wsmc8",
       "kind": 20001,
-      "events_24h": 7,
+      "events_24h": 6,
       "hours_24h": [
         {
-          "hour_start": "2026-10-31T08:00:00.000Z",
-          "events": 2
-        },
-        {
           "hour_start": "2026-11-01T07:00:00.000Z",
-          "events": 5
+          "events": 6
         }
       ],
-      "events_7d": 7,
+      "events_7d": 8,
       "days_7d": [
         {
           "day_start": "2026-10-31T00:00:00.000Z",
@@ -800,25 +508,21 @@
         },
         {
           "day_start": "2026-11-01T00:00:00.000Z",
-          "events": 5
+          "events": 6
         }
       ]
     },
     {
       "geohash": "wt",
       "kind": 20001,
-      "events_24h": 27,
+      "events_24h": 12,
       "hours_24h": [
         {
-          "hour_start": "2026-10-31T08:00:00.000Z",
-          "events": 16
-        },
-        {
           "hour_start": "2026-11-01T07:00:00.000Z",
-          "events": 11
+          "events": 12
         }
       ],
-      "events_7d": 27,
+      "events_7d": 28,
       "days_7d": [
         {
           "day_start": "2026-10-31T00:00:00.000Z",
@@ -826,25 +530,21 @@
         },
         {
           "day_start": "2026-11-01T00:00:00.000Z",
-          "events": 11
+          "events": 12
         }
       ]
     },
     {
       "geohash": "wttf",
       "kind": 20001,
-      "events_24h": 7,
+      "events_24h": 6,
       "hours_24h": [
         {
-          "hour_start": "2026-10-31T08:00:00.000Z",
-          "events": 2
-        },
-        {
           "hour_start": "2026-11-01T07:00:00.000Z",
-          "events": 5
+          "events": 6
         }
       ],
-      "events_7d": 7,
+      "events_7d": 8,
       "days_7d": [
         {
           "day_start": "2026-10-31T00:00:00.000Z",
@@ -852,25 +552,21 @@
         },
         {
           "day_start": "2026-11-01T00:00:00.000Z",
-          "events": 5
+          "events": 6
         }
       ]
     },
     {
       "geohash": "wttf2",
       "kind": 20001,
-      "events_24h": 7,
+      "events_24h": 6,
       "hours_24h": [
         {
-          "hour_start": "2026-10-31T08:00:00.000Z",
-          "events": 2
-        },
-        {
           "hour_start": "2026-11-01T07:00:00.000Z",
-          "events": 5
+          "events": 6
         }
       ],
-      "events_7d": 7,
+      "events_7d": 8,
       "days_7d": [
         {
           "day_start": "2026-10-31T00:00:00.000Z",
@@ -878,19 +574,15 @@
         },
         {
           "day_start": "2026-11-01T00:00:00.000Z",
-          "events": 5
+          "events": 6
         }
       ]
     },
     {
       "geohash": "wtw3",
       "kind": 20001,
-      "events_24h": 10,
+      "events_24h": 6,
       "hours_24h": [
-        {
-          "hour_start": "2026-10-31T08:00:00.000Z",
-          "events": 4
-        },
         {
           "hour_start": "2026-11-01T07:00:00.000Z",
           "events": 6
@@ -929,12 +621,8 @@
     {
       "geohash": "wv",
       "kind": 20001,
-      "events_24h": 8,
+      "events_24h": 6,
       "hours_24h": [
-        {
-          "hour_start": "2026-10-31T08:00:00.000Z",
-          "events": 2
-        },
         {
           "hour_start": "2026-11-01T07:00:00.000Z",
           "events": 6
@@ -955,12 +643,8 @@
     {
       "geohash": "wvyq",
       "kind": 20001,
-      "events_24h": 8,
+      "events_24h": 6,
       "hours_24h": [
-        {
-          "hour_start": "2026-10-31T08:00:00.000Z",
-          "events": 2
-        },
         {
           "hour_start": "2026-11-01T07:00:00.000Z",
           "events": 6
@@ -981,12 +665,8 @@
     {
       "geohash": "wvyqc",
       "kind": 20001,
-      "events_24h": 8,
+      "events_24h": 6,
       "hours_24h": [
-        {
-          "hour_start": "2026-10-31T08:00:00.000Z",
-          "events": 2
-        },
         {
           "hour_start": "2026-11-01T07:00:00.000Z",
           "events": 6
@@ -1007,22 +687,18 @@
     {
       "geohash": "wy",
       "kind": 20001,
-      "events_24h": 91,
+      "events_24h": 82,
       "hours_24h": [
-        {
-          "hour_start": "2026-10-31T08:00:00.000Z",
-          "events": 17
-        },
         {
           "hour_start": "2026-11-01T06:00:00.000Z",
           "events": 4
         },
         {
           "hour_start": "2026-11-01T07:00:00.000Z",
-          "events": 70
+          "events": 78
         }
       ],
-      "events_7d": 91,
+      "events_7d": 99,
       "days_7d": [
         {
           "day_start": "2026-10-31T00:00:00.000Z",
@@ -1030,7 +706,7 @@
         },
         {
           "day_start": "2026-11-01T00:00:00.000Z",
-          "events": 74
+          "events": 82
         }
       ]
     },
@@ -1073,18 +749,14 @@
     {
       "geohash": "wy6r",
       "kind": 20001,
-      "events_24h": 6,
+      "events_24h": 5,
       "hours_24h": [
         {
-          "hour_start": "2026-10-31T08:00:00.000Z",
-          "events": 2
-        },
-        {
           "hour_start": "2026-11-01T07:00:00.000Z",
-          "events": 4
+          "events": 5
         }
       ],
-      "events_7d": 6,
+      "events_7d": 7,
       "days_7d": [
         {
           "day_start": "2026-10-31T00:00:00.000Z",
@@ -1092,25 +764,21 @@
         },
         {
           "day_start": "2026-11-01T00:00:00.000Z",
-          "events": 4
+          "events": 5
         }
       ]
     },
     {
       "geohash": "wy6rx",
       "kind": 20001,
-      "events_24h": 6,
+      "events_24h": 5,
       "hours_24h": [
         {
-          "hour_start": "2026-10-31T08:00:00.000Z",
-          "events": 2
-        },
-        {
           "hour_start": "2026-11-01T07:00:00.000Z",
-          "events": 4
+          "events": 5
         }
       ],
-      "events_7d": 6,
+      "events_7d": 7,
       "days_7d": [
         {
           "day_start": "2026-10-31T00:00:00.000Z",
@@ -1118,19 +786,15 @@
         },
         {
           "day_start": "2026-11-01T00:00:00.000Z",
-          "events": 4
+          "events": 5
         }
       ]
     },
     {
       "geohash": "wyd8",
       "kind": 20001,
-      "events_24h": 7,
+      "events_24h": 6,
       "hours_24h": [
-        {
-          "hour_start": "2026-10-31T08:00:00.000Z",
-          "events": 1
-        },
         {
           "hour_start": "2026-11-01T07:00:00.000Z",
           "events": 6
@@ -1151,12 +815,8 @@
     {
       "geohash": "wyd80",
       "kind": 20001,
-      "events_24h": 7,
+      "events_24h": 6,
       "hours_24h": [
-        {
-          "hour_start": "2026-10-31T08:00:00.000Z",
-          "events": 1
-        },
         {
           "hour_start": "2026-11-01T07:00:00.000Z",
           "events": 6
@@ -1177,7 +837,7 @@
     {
       "geohash": "wydj",
       "kind": 20001,
-      "events_24h": 12,
+      "events_24h": 14,
       "hours_24h": [
         {
           "hour_start": "2026-11-01T06:00:00.000Z",
@@ -1185,21 +845,21 @@
         },
         {
           "hour_start": "2026-11-01T07:00:00.000Z",
-          "events": 11
+          "events": 13
         }
       ],
-      "events_7d": 12,
+      "events_7d": 14,
       "days_7d": [
         {
           "day_start": "2026-11-01T00:00:00.000Z",
-          "events": 12
+          "events": 14
         }
       ]
     },
     {
       "geohash": "wydjj",
       "kind": 20001,
-      "events_24h": 6,
+      "events_24h": 7,
       "hours_24h": [
         {
           "hour_start": "2026-11-01T06:00:00.000Z",
@@ -1207,39 +867,39 @@
         },
         {
           "hour_start": "2026-11-01T07:00:00.000Z",
-          "events": 5
+          "events": 6
         }
       ],
-      "events_7d": 6,
+      "events_7d": 7,
       "days_7d": [
         {
           "day_start": "2026-11-01T00:00:00.000Z",
-          "events": 6
+          "events": 7
         }
       ]
     },
     {
       "geohash": "wydjr",
       "kind": 20001,
-      "events_24h": 6,
+      "events_24h": 7,
       "hours_24h": [
         {
           "hour_start": "2026-11-01T07:00:00.000Z",
-          "events": 6
+          "events": 7
         }
       ],
-      "events_7d": 6,
+      "events_7d": 7,
       "days_7d": [
         {
           "day_start": "2026-11-01T00:00:00.000Z",
-          "events": 6
+          "events": 7
         }
       ]
     },
     {
       "geohash": "wydk",
       "kind": 20001,
-      "events_24h": 12,
+      "events_24h": 13,
       "hours_24h": [
         {
           "hour_start": "2026-11-01T06:00:00.000Z",
@@ -1247,21 +907,21 @@
         },
         {
           "hour_start": "2026-11-01T07:00:00.000Z",
-          "events": 11
+          "events": 12
         }
       ],
-      "events_7d": 12,
+      "events_7d": 13,
       "days_7d": [
         {
           "day_start": "2026-11-01T00:00:00.000Z",
-          "events": 12
+          "events": 13
         }
       ]
     },
     {
       "geohash": "wydks",
       "kind": 20001,
-      "events_24h": 6,
+      "events_24h": 7,
       "hours_24h": [
         {
           "hour_start": "2026-11-01T06:00:00.000Z",
@@ -1269,14 +929,14 @@
         },
         {
           "hour_start": "2026-11-01T07:00:00.000Z",
-          "events": 5
+          "events": 6
         }
       ],
-      "events_7d": 6,
+      "events_7d": 7,
       "days_7d": [
         {
           "day_start": "2026-11-01T00:00:00.000Z",
-          "events": 6
+          "events": 7
         }
       ]
     },
@@ -1301,36 +961,36 @@
     {
       "geohash": "wydm",
       "kind": 20001,
-      "events_24h": 14,
+      "events_24h": 16,
       "hours_24h": [
         {
           "hour_start": "2026-11-01T07:00:00.000Z",
-          "events": 14
+          "events": 16
         }
       ],
-      "events_7d": 14,
+      "events_7d": 16,
       "days_7d": [
         {
           "day_start": "2026-11-01T00:00:00.000Z",
-          "events": 14
+          "events": 16
         }
       ]
     },
     {
       "geohash": "wydm3",
       "kind": 20001,
-      "events_24h": 6,
+      "events_24h": 7,
       "hours_24h": [
         {
           "hour_start": "2026-11-01T07:00:00.000Z",
-          "events": 6
+          "events": 7
         }
       ],
-      "events_7d": 6,
+      "events_7d": 7,
       "days_7d": [
         {
           "day_start": "2026-11-01T00:00:00.000Z",
-          "events": 6
+          "events": 7
         }
       ]
     },
@@ -1355,36 +1015,36 @@
     {
       "geohash": "wykh",
       "kind": 20001,
-      "events_24h": 6,
+      "events_24h": 7,
       "hours_24h": [
         {
           "hour_start": "2026-11-01T07:00:00.000Z",
-          "events": 6
+          "events": 7
         }
       ],
-      "events_7d": 6,
+      "events_7d": 7,
       "days_7d": [
         {
           "day_start": "2026-11-01T00:00:00.000Z",
-          "events": 6
+          "events": 7
         }
       ]
     },
     {
       "geohash": "wykh8",
       "kind": 20001,
-      "events_24h": 6,
+      "events_24h": 7,
       "hours_24h": [
         {
           "hour_start": "2026-11-01T07:00:00.000Z",
-          "events": 6
+          "events": 7
         }
       ],
-      "events_7d": 6,
+      "events_7d": 7,
       "days_7d": [
         {
           "day_start": "2026-11-01T00:00:00.000Z",
-          "events": 6
+          "events": 7
         }
       ]
     },
@@ -1409,7 +1069,7 @@
     {
       "geohash": "xn0m",
       "kind": 20001,
-      "events_24h": 9,
+      "events_24h": 10,
       "hours_24h": [
         {
           "hour_start": "2026-11-01T06:00:00.000Z",
@@ -1417,14 +1077,14 @@
         },
         {
           "hour_start": "2026-11-01T07:00:00.000Z",
-          "events": 8
+          "events": 9
         }
       ],
-      "events_7d": 9,
+      "events_7d": 10,
       "days_7d": [
         {
           "day_start": "2026-11-01T00:00:00.000Z",
-          "events": 9
+          "events": 10
         }
       ]
     },
@@ -1453,12 +1113,8 @@
     {
       "geohash": "xn0q",
       "kind": 20001,
-      "events_24h": 9,
+      "events_24h": 6,
       "hours_24h": [
-        {
-          "hour_start": "2026-10-31T08:00:00.000Z",
-          "events": 3
-        },
         {
           "hour_start": "2026-11-01T07:00:00.000Z",
           "events": 6
@@ -1479,12 +1135,8 @@
     {
       "geohash": "xn0qp",
       "kind": 20001,
-      "events_24h": 9,
+      "events_24h": 6,
       "hours_24h": [
-        {
-          "hour_start": "2026-10-31T08:00:00.000Z",
-          "events": 3
-        },
         {
           "hour_start": "2026-11-01T07:00:00.000Z",
           "events": 6
@@ -1503,90 +1155,38 @@
       ]
     },
     {
-      "geohash": "xn0s",
-      "kind": 20001,
-      "events_24h": 5,
-      "hours_24h": [
-        {
-          "hour_start": "2026-10-31T08:00:00.000Z",
-          "events": 1
-        },
-        {
-          "hour_start": "2026-11-01T07:00:00.000Z",
-          "events": 4
-        }
-      ],
-      "events_7d": 5,
-      "days_7d": [
-        {
-          "day_start": "2026-10-31T00:00:00.000Z",
-          "events": 1
-        },
-        {
-          "day_start": "2026-11-01T00:00:00.000Z",
-          "events": 4
-        }
-      ]
-    },
-    {
-      "geohash": "xn0sb",
-      "kind": 20001,
-      "events_24h": 5,
-      "hours_24h": [
-        {
-          "hour_start": "2026-10-31T08:00:00.000Z",
-          "events": 1
-        },
-        {
-          "hour_start": "2026-11-01T07:00:00.000Z",
-          "events": 4
-        }
-      ],
-      "events_7d": 5,
-      "days_7d": [
-        {
-          "day_start": "2026-10-31T00:00:00.000Z",
-          "events": 1
-        },
-        {
-          "day_start": "2026-11-01T00:00:00.000Z",
-          "events": 4
-        }
-      ]
-    },
-    {
       "geohash": "xn1r",
       "kind": 20001,
-      "events_24h": 5,
+      "events_24h": 6,
       "hours_24h": [
         {
           "hour_start": "2026-11-01T07:00:00.000Z",
-          "events": 5
+          "events": 6
         }
       ],
-      "events_7d": 5,
+      "events_7d": 6,
       "days_7d": [
         {
           "day_start": "2026-11-01T00:00:00.000Z",
-          "events": 5
+          "events": 6
         }
       ]
     },
     {
       "geohash": "xn1rs",
       "kind": 20001,
-      "events_24h": 5,
+      "events_24h": 6,
       "hours_24h": [
         {
           "hour_start": "2026-11-01T07:00:00.000Z",
-          "events": 5
+          "events": 6
         }
       ],
-      "events_7d": 5,
+      "events_7d": 6,
       "days_7d": [
         {
           "day_start": "2026-11-01T00:00:00.000Z",
-          "events": 5
+          "events": 6
         }
       ]
     },
@@ -1596,15 +1196,11 @@
       "events_24h": 5,
       "hours_24h": [
         {
-          "hour_start": "2026-10-31T08:00:00.000Z",
-          "events": 1
-        },
-        {
           "hour_start": "2026-11-01T07:00:00.000Z",
-          "events": 4
+          "events": 5
         }
       ],
-      "events_7d": 5,
+      "events_7d": 6,
       "days_7d": [
         {
           "day_start": "2026-10-31T00:00:00.000Z",
@@ -1612,7 +1208,7 @@
         },
         {
           "day_start": "2026-11-01T00:00:00.000Z",
-          "events": 4
+          "events": 5
         }
       ]
     },
@@ -1622,15 +1218,11 @@
       "events_24h": 5,
       "hours_24h": [
         {
-          "hour_start": "2026-10-31T08:00:00.000Z",
-          "events": 1
-        },
-        {
           "hour_start": "2026-11-01T07:00:00.000Z",
-          "events": 4
+          "events": 5
         }
       ],
-      "events_7d": 5,
+      "events_7d": 6,
       "days_7d": [
         {
           "day_start": "2026-10-31T00:00:00.000Z",
@@ -1638,55 +1230,51 @@
         },
         {
           "day_start": "2026-11-01T00:00:00.000Z",
-          "events": 4
+          "events": 5
         }
       ]
     },
     {
       "geohash": "xn74",
       "kind": 20001,
-      "events_24h": 10,
+      "events_24h": 13,
       "hours_24h": [
         {
           "hour_start": "2026-11-01T07:00:00.000Z",
-          "events": 10
+          "events": 13
         }
       ],
-      "events_7d": 10,
+      "events_7d": 13,
       "days_7d": [
         {
           "day_start": "2026-11-01T00:00:00.000Z",
-          "events": 10
+          "events": 13
         }
       ]
     },
     {
       "geohash": "xn74f",
       "kind": 20001,
-      "events_24h": 10,
+      "events_24h": 13,
       "hours_24h": [
         {
           "hour_start": "2026-11-01T07:00:00.000Z",
-          "events": 10
+          "events": 13
         }
       ],
-      "events_7d": 10,
+      "events_7d": 13,
       "days_7d": [
         {
           "day_start": "2026-11-01T00:00:00.000Z",
-          "events": 10
+          "events": 13
         }
       ]
     },
     {
       "geohash": "xn76",
       "kind": 20001,
-      "events_24h": 22,
+      "events_24h": 19,
       "hours_24h": [
-        {
-          "hour_start": "2026-10-31T08:00:00.000Z",
-          "events": 3
-        },
         {
           "hour_start": "2026-11-01T07:00:00.000Z",
           "events": 19
@@ -1725,18 +1313,14 @@
     {
       "geohash": "xn7e",
       "kind": 20001,
-      "events_24h": 8,
+      "events_24h": 7,
       "hours_24h": [
         {
-          "hour_start": "2026-10-31T08:00:00.000Z",
-          "events": 2
-        },
-        {
           "hour_start": "2026-11-01T07:00:00.000Z",
-          "events": 6
+          "events": 7
         }
       ],
-      "events_7d": 8,
+      "events_7d": 9,
       "days_7d": [
         {
           "day_start": "2026-10-31T00:00:00.000Z",
@@ -1744,25 +1328,21 @@
         },
         {
           "day_start": "2026-11-01T00:00:00.000Z",
-          "events": 6
+          "events": 7
         }
       ]
     },
     {
       "geohash": "xn7e7",
       "kind": 20001,
-      "events_24h": 8,
+      "events_24h": 7,
       "hours_24h": [
         {
-          "hour_start": "2026-10-31T08:00:00.000Z",
-          "events": 2
-        },
-        {
           "hour_start": "2026-11-01T07:00:00.000Z",
-          "events": 6
+          "events": 7
         }
       ],
-      "events_7d": 8,
+      "events_7d": 9,
       "days_7d": [
         {
           "day_start": "2026-10-31T00:00:00.000Z",
@@ -1770,7 +1350,7 @@
         },
         {
           "day_start": "2026-11-01T00:00:00.000Z",
-          "events": 6
+          "events": 7
         }
       ]
     }

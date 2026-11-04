@@ -108,4 +108,10 @@ Ninguna contradice una CONFIRMADA. Confirmadas por el supervisor el 2026-11-01.
 
 - **P-043** [CONFIRMADA 2026-11-01] **Licencia MIT**: se añade `LICENSE` MIT (P-010). Motivo: permisiva, compatible con proyectos comunitarios, facilita forks/uso. Proyecto no oficial, sin relación con Bitchat ni su autor.
 
+### 2026-11-04 — Mapa de relays (como bitmap.lat). Confirmada por el supervisor
+
+Ninguna contradice una CONFIRMADA. Confirmada por el supervisor el 2026-11-04.
+
+- **P-044** [CONFIRMADA 2026-11-04] **Mostrar relays en mapa con ubicaciones verificables**: Añadir capa de relays al mapa con marcadores diferenciados por estado. Solo se mostrarán relays con coordenadas explícitas (NIP-11 u otra fuente verificable). Se marcará claramente como "approximate/unverified". No se usará geolocalización por IP por defecto. Motivo: ofrecer vista similar a bitmap.lat pero manteniendo el principio "solo lo verificable" del proyecto.
+
 
