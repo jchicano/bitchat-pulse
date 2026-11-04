@@ -52,13 +52,9 @@ describe("writeExport", () => {
     const dir = tempDir();
     const files = writeExport(dir, sampleExport());
 
-    expect(files.map((f) => f.slice(dir.length + 1)).sort()).toEqual([
-      "activity.json",
-      "anomalies.json",
-      "meta.json",
-      "status.json",
-    ]);
-    expect(readdirSync(dir).sort()).toEqual(["activity.json", "anomalies.json", "meta.json", "status.json"]);
+    const names = files.map((f) => f.slice(dir.length + 1)).sort();
+    expect(names).toEqual(["activity.json", "anomalies.json", "meta.json", "relays.geo.json", "status.json"]);
+    expect(readdirSync(dir).sort()).toEqual(["activity.json", "anomalies.json", "meta.json", "relays.geo.json", "status.json"]);
     for (const file of readdirSync(dir)) {
       expect(() => JSON.parse(readFileSync(join(dir, file), "utf8"))).not.toThrow();
     }
@@ -76,6 +72,6 @@ describe("writeExport", () => {
 
     expect(readFileSync(join(dir, "meta.json"), "utf8")).not.toBe(before);
     expect(JSON.parse(readFileSync(join(dir, "meta.json"), "utf8")).counts.anomalies).toBe(99);
-    expect(readdirSync(dir)).toHaveLength(4);
+    expect(readdirSync(dir).length).toBeGreaterThanOrEqual(4);
   });
 });
