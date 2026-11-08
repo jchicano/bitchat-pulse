@@ -48,7 +48,7 @@ describe("writeJsonAtomic", () => {
 });
 
 describe("writeExport", () => {
-  it("writes exactly the four contract files with no leftovers", () => {
+  it("writes exactly the contract files with no leftovers", () => {
     const dir = tempDir();
     const files = writeExport(dir, sampleExport());
 

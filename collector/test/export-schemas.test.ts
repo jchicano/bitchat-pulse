@@ -9,7 +9,7 @@ import { Store } from "../src/store/store.js";
 import { testThresholds } from "./helpers.js";
 
 const NOW = Math.floor(Date.UTC(2026, 0, 5, 13, 0, 0) / 1000);
-const FILES = ["meta", "status", "activity", "anomalies"] as const;
+const FILES = ["meta", "status", "activity", "anomalies", "relays.geo"] as const;
 
 function schema(name: string): object {
   return JSON.parse(readFileSync(resolve(REPO_ROOT, "schemas", `${name}.schema.json`), "utf8")) as object;
@@ -56,9 +56,16 @@ function validator(name: string): ReturnType<typeof ajv.compile> {
 describe("JSON schemas", () => {
   it("validate the payloads produced by the exporter", () => {
     const payloads = sampleExport();
+    const byFile: Record<(typeof FILES)[number], unknown> = {
+      meta: payloads.meta,
+      status: payloads.status,
+      activity: payloads.activity,
+      anomalies: payloads.anomalies,
+      "relays.geo": payloads.relaysGeo,
+    };
     for (const name of FILES) {
       const validate = validator(name);
-      const ok = validate(payloads[name]);
+      const ok = validate(byFile[name]);
       expect(validate.errors ?? [], `${name}.json does not match its schema`).toEqual([]);
       expect(ok).toBe(true);
     }

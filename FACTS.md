@@ -112,3 +112,9 @@ No verificado en fase 3:
 
 - **F7-1 (core docs)**: `README.md` updated (what/arch/quickstart/privacy/limits), `LICENSE` (MIT), `CONTRIBUTING.md`, `SECURITY.md`.
 - **F7-2 (analysis)**: `docs/PRIVACY_ANALYSIS.md`, `docs/RELAY_RELIABILITY.md`, `docs/POST_DRAFT.md`.
+
+
+## Mapa de relays (2026-11-08)
+
+- **F8-1 (fuente)**: `relays-locations.json` generado desde `config/online_relays_gps.csv` con `loadRelays` (`collector/src/relays.ts:112`): **326 entradas** con coordenadas explícitas (`source: "upstream_csv"`, `verified: false`); `relay.damus.io` excluido por no tener coordenadas. Sin geolocalización por IP (P-044, P-045).
+- **F8-2 (export)**: `relays.geo.json` es el quinto archivo del contrato (`collector/src/export/payload.ts`, `EXPORT_FILES`; `schemas/relays.geo.schema.json`; `docs/DATA_CONTRACT.md`). Servido por `serve` vía lista blanca (`collector/src/server/http.ts:7`). Verificado en local: `/data/relays.geo.json` devuelve 326 relays, `npm test -w collector` 24 archivos/202 tests, web 3 archivos/6 tests, builds OK.

@@ -114,4 +114,10 @@ Ninguna contradice una CONFIRMADA. Confirmada por el supervisor el 2026-11-04.
 
 - **P-044** [CONFIRMADA 2026-11-04] **Mostrar relays en mapa con ubicaciones verificables**: Añadir capa de relays al mapa con marcadores diferenciados por estado. Solo se mostrarán relays con coordenadas explícitas (NIP-11 u otra fuente verificable). Se marcará claramente como "approximate/unverified". No se usará geolocalización por IP por defecto. Motivo: ofrecer vista similar a bitmap.lat pero manteniendo el principio "solo lo verificable" del proyecto.
 
+### 2026-11-08 — Poblado de ubicaciones de relays. Confirmada por el supervisor
+
+Ninguna contradice una CONFIRMADA. Confirmada por el supervisor el 2026-11-08.
+
+- **P-045** [CONFIRMADA 2026-11-08] **Ubicaciones desde el CSV geográfico versionado, sin geolocalización por IP**: `relays-locations.json` se genera desde `config/online_relays_gps.csv` (D-009) con el propio parser del colector (`loadRelays` en `collector/src/relays.ts`). Resultado: 326 entradas con `source: "upstream_csv"` y `verified: false`; `relay.damus.io` queda fuera por no tener coordenadas. La exactitud del directorio upstream no la verifica este proyecto (`config/RELAYS.md`). Motivo: es la única fuente explícita y versionada disponible; NIP-11 no expone ubicación y la geolocalización por IP se descarta por poco fiable (P-044).
+
 
