@@ -1,0 +1,2288 @@
+{
+  "schema_version": "1",
+  "generated_at": "2026-11-08T07:03:39.000Z",
+  "relays": [
+    {
+      "relay": "wss://00f2e774.relay.dev.thunderegg.us",
+      "lat": 39.0438,
+      "lon": -77.4874,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://0x-nostr-relay.fly.dev",
+      "lat": 37.7648,
+      "lon": -122.432,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://21milionidinostr.duckdns.org",
+      "lat": 41.8967,
+      "lon": 12.4822,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://adre.su",
+      "lat": 59.9311,
+      "lon": 30.3609,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://aeon.libretechsystems.xyz",
+      "lat": 55.486,
+      "lon": 9.86577,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://antiprimal.net",
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://armada.sharegap.net",
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://articles.layer3.news",
+      "lat": 37.3387,
+      "lon": -121.885,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://basspistol.org",
+      "lat": 49.0291,
+      "lon": 8.35696,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://bcast.girino.org",
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://bendernostur.duckdns.org:8443",
+      "lat": 50.1109,
+      "lon": 8.68213,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://bitchat.nostr1.com",
+      "lat": 40.7057,
+      "lon": -74.0136,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://bitcoinostr.duckdns.org",
+      "lat": 41.1976,
+      "lon": 1.11167,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://blossom.gnostr.cloud",
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://bridge.tagomago.me",
+      "lat": 42.3601,
+      "lon": -71.0589,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://bruh.samt.st",
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://btc.klendazu.com",
+      "lat": 41.2861,
+      "lon": 1.24993,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://bucket.coracle.social",
+      "lat": 37.7775,
+      "lon": -122.397,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://cache.trustr.ing",
+      "lat": 43.6548,
+      "lon": -79.3885,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://cdn.satellite.earth",
+      "lat": 40.8302,
+      "lon": -74.1299,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://chat-relay.zap-work.com",
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://chorus.mikedilger.com:444",
+      "lat": -36.8906,
+      "lon": 174.794,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://chorus.pjv.me",
+      "lat": 45.5201,
+      "lon": -122.99,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://communities.nos.social",
+      "lat": 40.8302,
+      "lon": -74.1299,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://conduitl2.fly.dev",
+      "lat": 37.7648,
+      "lon": -122.432,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://cs-relay.nostrdev.com",
+      "lat": 50.4754,
+      "lon": 12.3683,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://dev-relay.nostreon.com",
+      "lat": 60.1699,
+      "lon": 24.9384,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://dev.relay.edufeed.org",
+      "lat": 49.4521,
+      "lon": 11.0767,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://dev.relay.stream",
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://directories-safe-motherboard-recipients.trycloudflare.com",
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://dm-test-nostr-rs-42-disabled.samt.st",
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://dm-test-strfry-discovery.samt.st",
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://dm-test-strfry-generic.samt.st",
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://ec2.f7z.io",
+      "lat": 60.1699,
+      "lon": 24.9384,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://espelho.girino.org",
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://fanfares.nostr1.com",
+      "lat": 40.7057,
+      "lon": -74.0136,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://freelay.sovbit.host",
+      "lat": 60.1699,
+      "lon": 24.9384,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://herbstmeister.com",
+      "lat": 34.0549,
+      "lon": -118.243,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://hol.is",
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://inbox.scuba323.com",
+      "lat": 40.8218,
+      "lon": -74.45,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://infinity-signal-relay.digitalforlifeagency.workers.dev",
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://insta-relay.apps3.slidestr.net",
+      "lat": 40.4167,
+      "lon": -3.70329,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://kasztanowa.bieda.it",
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://kotukonostr.onrender.com",
+      "lat": 37.7775,
+      "lon": -122.397,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://mostro-p2p.tech",
+      "lat": 50.1109,
+      "lon": 8.68213,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://myvoiceourstory.org",
+      "lat": 37.3598,
+      "lon": -121.981,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://nexus.libernet.app",
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://nip85.nosfabrica.com",
+      "lat": 39.0997,
+      "lon": -94.5786,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://no.str.cr",
+      "lat": 8.96171,
+      "lon": -83.5246,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://node.kommonzenze.de",
+      "lat": 49.4521,
+      "lon": 11.0767,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://nos.lol",
+      "lat": 50.4754,
+      "lon": 12.3683,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://nosflare-leefcore.leefcore.workers.dev",
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://nostr-01.uid.ovh",
+      "lat": 50.9871,
+      "lon": 2.12554,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://nostr-01.yakihonne.com",
+      "lat": 1.32123,
+      "lon": 103.695,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://nostr-02.uid.ovh",
+      "lat": 50.9871,
+      "lon": 2.12554,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://nostr-2.21crypto.ch",
+      "lat": 47.5356,
+      "lon": 8.73209,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://nostr-dev.wellorder.net",
+      "lat": 45.5201,
+      "lon": -122.99,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://nostr-kyomu-haskell.onrender.com",
+      "lat": 37.7775,
+      "lon": -122.397,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://nostr-pr02.redscrypt.org",
+      "lat": 52.3676,
+      "lon": 4.90414,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://nostr-pub.wellorder.net",
+      "lat": 45.5201,
+      "lon": -122.99,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://nostr-relay.amethyst.name",
+      "lat": 39.0067,
+      "lon": -77.4291,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://nostr-relay.cbrx.io",
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://nostr-relay.corb.net",
+      "lat": 39.6478,
+      "lon": -104.988,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://nostr-relay.nextblockvending.com",
+      "lat": 47.2343,
+      "lon": -119.853,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://nostr-relay.xbytez.io",
+      "lat": 50.6924,
+      "lon": 3.20113,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://nostr-relay.zimage.com",
+      "lat": 34.0549,
+      "lon": -118.243,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://nostr-rs-relay-qj1h.onrender.com",
+      "lat": 37.7775,
+      "lon": -122.397,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://nostr-rs-relay.dev.fedibtc.com",
+      "lat": 39.0438,
+      "lon": -77.4874,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://nostr-verified.wellorder.net",
+      "lat": 45.5201,
+      "lon": -122.99,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://nostr.21crypto.ch",
+      "lat": 47.5356,
+      "lon": 8.73209,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://nostr.2b9t.xyz",
+      "lat": 34.0549,
+      "lon": -118.243,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://nostr.4rs.nl",
+      "lat": 49.0291,
+      "lon": 8.35696,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://nostr.88mph.life",
+      "lat": 52.1941,
+      "lon": -2.21905,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://nostr.ac",
+      "lat": 38.958,
+      "lon": -77.3592,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://nostr.azzamo.net",
+      "lat": 52.2633,
+      "lon": 21.0283,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://nostr.bond",
+      "lat": 50.1109,
+      "lon": 8.68213,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://nostr.carroarmato0.be",
+      "lat": 50.914,
+      "lon": 3.21378,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://nostr.chaima.info",
+      "lat": 51.5072,
+      "lon": -0.127586,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://nostr.christiansass.de",
+      "lat": 51.7634,
+      "lon": 7.8887,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://nostr.computingcache.com",
+      "lat": 34.0356,
+      "lon": -118.442,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://nostr.data.haus",
+      "lat": 50.4754,
+      "lon": 12.3683,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://nostr.davenov.com",
+      "lat": 50.1109,
+      "lon": 8.68213,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://nostr.debate.report",
+      "lat": 50.1109,
+      "lon": 8.68213,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://nostr.dlcdevkit.com",
+      "lat": 40.0992,
+      "lon": -83.1141,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://nostr.easycryptosend.it",
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://nostr.girino.org",
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://nostr.hekster.org",
+      "lat": 37.3986,
+      "lon": -121.964,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://nostr.hifish.org",
+      "lat": 47.4244,
+      "lon": 8.57658,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://nostr.hoppe-relay.it.com",
+      "lat": 42.8864,
+      "lon": -78.8784,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://nostr.iskarion.ddns.net",
+      "lat": 43.3076,
+      "lon": -2.95421,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://nostr.islandarea.net",
+      "lat": 35.4669,
+      "lon": -97.6473,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://nostr.janx.com",
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://nostr.liberty.fans",
+      "lat": 36.8767,
+      "lon": -89.5879,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://nostr.middling.mydns.jp",
+      "lat": 35.8099,
+      "lon": 140.12,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://nostr.mifen.me",
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://nostr.mikoshi.de",
+      "lat": 52.52,
+      "lon": 13.405,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://nostr.mom",
+      "lat": 50.4754,
+      "lon": 12.3683,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://nostr.myshosholoza.co.za",
+      "lat": 52.3676,
+      "lon": 4.90414,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://nostr.na.social",
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://nostr.nodesmap.com",
+      "lat": 59.3327,
+      "lon": 18.0656,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://nostr.notribe.net",
+      "lat": 40.8302,
+      "lon": -74.1299,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://nostr.novacisko.cz",
+      "lat": 52.2026,
+      "lon": 20.9397,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://nostr.overmind.lol",
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://nostr.overpay.com",
+      "lat": 29.7449,
+      "lon": -95.5343,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://nostr.oxtr.dev",
+      "lat": 50.4754,
+      "lon": 12.3683,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://nostr.pbfs.io",
+      "lat": 50.4754,
+      "lon": 12.3683,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://nostr.planix.org",
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://nostr.plantroon.com",
+      "lat": 50.1013,
+      "lon": 8.62643,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://nostr.purpura.cloud",
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://nostr.quali.chat",
+      "lat": 60.1699,
+      "lon": 24.9384,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://nostr.relay.hedwig.sh",
+      "lat": 60.1699,
+      "lon": 24.9384,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://nostr.rtvslawenia.com",
+      "lat": 49.4543,
+      "lon": 11.0746,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://nostr.sathoarder.com",
+      "lat": 48.5734,
+      "lon": 7.75211,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://nostr.snowbla.de",
+      "lat": 50.4754,
+      "lon": 12.3683,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://nostr.sovereignservices.xyz",
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://nostr.spaceshell.xyz",
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://nostr.spicyz.io",
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://nostr.stakey.net",
+      "lat": 52.3676,
+      "lon": 4.90414,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://nostr.tac.lol",
+      "lat": 47.4748,
+      "lon": -122.273,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://nostr.tagomago.me",
+      "lat": 42.3601,
+      "lon": -71.0589,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://nostr.thalheim.io",
+      "lat": 60.1699,
+      "lon": 24.9384,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://nostr.thebiglake.org",
+      "lat": 32.71,
+      "lon": -96.6745,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://nostr.twinkle.lol",
+      "lat": 51.902,
+      "lon": 7.6657,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://nostr.unkn0wn.world",
+      "lat": 46.8499,
+      "lon": 9.53287,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://nostr.vulpem.com",
+      "lat": 49.4543,
+      "lon": 11.0746,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://nostr.wecsats.io",
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://nostr.whitenode45.ddns.net",
+      "lat": 40.55,
+      "lon": -74.4758,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://nostr.wild-vibes.ts.net",
+      "lat": 48.8566,
+      "lon": 2.35222,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://nostr.yutakobayashi.com",
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://nostr2.girino.org",
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://nostrbtc.com",
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://nostrcity-club.fly.dev",
+      "lat": 37.7648,
+      "lon": -122.432,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://nostrelay.circum.space",
+      "lat": 52.6907,
+      "lon": 4.8181,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://nostrelites.org",
+      "lat": 34.9582,
+      "lon": -81.9907,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://nostrrelay.taylorperron.com",
+      "lat": 45.5029,
+      "lon": -73.5723,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://nostrride.io",
+      "lat": 37.3986,
+      "lon": -121.964,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://nrl.ceskar.xyz",
+      "lat": 50.5145,
+      "lon": 16.0119,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://nrs-01.darkcloudarcade.com",
+      "lat": 39.0997,
+      "lon": -94.5786,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://offchain.bostr.online",
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://offchain.pub",
+      "lat": 39.1585,
+      "lon": -94.5728,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://porchlight.social",
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://premium.primal.net",
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://prl.plus",
+      "lat": 55.7628,
+      "lon": 37.5983,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://public.crostr.com",
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://purplerelay.com",
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://r.0kb.io",
+      "lat": 32.789,
+      "lon": -96.7989,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay-arg.zombi.cloudrodion.com",
+      "lat": 1.35208,
+      "lon": 103.82,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay-can.zombi.cloudrodion.com",
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay-dev.gulugulu.moe",
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay-dev.satlantis.io",
+      "lat": 39.0438,
+      "lon": -77.4874,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay-fra.zombi.cloudrodion.com",
+      "lat": 48.8566,
+      "lon": 2.35222,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay-rpi.edufeed.org",
+      "lat": 49.4521,
+      "lon": 11.0767,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay-testnet.k8s.layer3.news",
+      "lat": 37.3387,
+      "lon": -121.885,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay-us.zombi.cloudrodion.com",
+      "lat": 40.7862,
+      "lon": -74.0743,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.44billion.net",
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.aarpia.com",
+      "lat": 37.3986,
+      "lon": -121.964,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.agentry.com",
+      "lat": 42.8864,
+      "lon": -78.8784,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.agora.social",
+      "lat": 50.7383,
+      "lon": 15.0648,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.agorist.space",
+      "lat": 52.3734,
+      "lon": 4.89406,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.aidatanorge.no",
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.angor.io",
+      "lat": 48.1046,
+      "lon": 11.6002,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.artio.inf.unibe.ch",
+      "lat": 46.9501,
+      "lon": 7.43678,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.artx.market",
+      "lat": 43.6548,
+      "lon": -79.3885,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.arx-ccn.com",
+      "lat": 50.4754,
+      "lon": 12.3683,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.beginningend.com",
+      "lat": 35.2227,
+      "lon": -97.4786,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.binaryrobot.com",
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.bitmacro.cloud",
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.bornheimer.app",
+      "lat": 51.5072,
+      "lon": -0.127586,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.bowlafterbowl.com",
+      "lat": 32.9483,
+      "lon": -96.7299,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.btcforplebs.com",
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.bullishbounty.com",
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.chorus.community",
+      "lat": 48.5333,
+      "lon": 10.7,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.cosmicbolt.net",
+      "lat": 37.3986,
+      "lon": -121.964,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.cyberguy.fyi",
+      "lat": 52.6907,
+      "lon": 4.8181,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.cypherflow.ai",
+      "lat": 48.8575,
+      "lon": 2.35138,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.decentralia.fr",
+      "lat": 48.122,
+      "lon": 11.589,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.degmods.com",
+      "lat": 50.4754,
+      "lon": 12.3683,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.directsponsor.net",
+      "lat": 42.8864,
+      "lon": -78.8784,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.ditto.pub",
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.dreamith.to",
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.dwadziesciajeden.pl",
+      "lat": 52.2297,
+      "lon": 21.0122,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.dyne.org",
+      "lat": 49.0291,
+      "lon": 8.35705,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.earthly.city",
+      "lat": 34.1749,
+      "lon": -118.54,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.edufeed.org",
+      "lat": 49.4521,
+      "lon": 11.0767,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.endfiat.money",
+      "lat": 59.3327,
+      "lon": 18.0656,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.fckstate.net",
+      "lat": 59.3293,
+      "lon": 18.0686,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.flashapp.me",
+      "lat": 43.6548,
+      "lon": -79.3885,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.fountain.fm",
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.froth.zone",
+      "lat": 60.1699,
+      "lon": 24.9384,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.fundstr.me",
+      "lat": 42.3601,
+      "lon": -71.0589,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.getsafebox.app",
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.getvia.xyz",
+      "lat": 60.1699,
+      "lon": 24.9384,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.goodmorningbitcoin.com",
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.guggero.org",
+      "lat": 46.5971,
+      "lon": 9.59652,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.gulugulu.moe",
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.homeinhk.xyz",
+      "lat": 35.694,
+      "lon": 139.754,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.illuminodes.com",
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.inforsupports.com",
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.internationalright-wing.org",
+      "lat": -22.5022,
+      "lon": -48.7114,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.islandbitcoin.com",
+      "lat": 12.8498,
+      "lon": 77.6545,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.kalcafe.xyz",
+      "lat": 37.3986,
+      "lon": -121.964,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.kaleidoswap.com",
+      "lat": 50.8476,
+      "lon": 4.35717,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.keykeeper.world",
+      "lat": 40.7824,
+      "lon": -74.0711,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.kilombino.com",
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.klabo.world",
+      "lat": 47.2343,
+      "lon": -119.853,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.laantungir.net",
+      "lat": -19.4692,
+      "lon": -42.5315,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.lab.rytswd.com",
+      "lat": 49.4543,
+      "lon": 11.0746,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.lanacoin-eternity.com",
+      "lat": 40.8302,
+      "lon": -74.1299,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.lanavault.space",
+      "lat": 60.1699,
+      "lon": 24.9384,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.layer.systems",
+      "lat": 49.0291,
+      "lon": 8.35695,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.liberbitworld.org",
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.libernet.app",
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.lightning.pub",
+      "lat": 39.0438,
+      "lon": -77.4874,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.loveisbitcoin.com",
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.manneken.brussels",
+      "lat": 49.4543,
+      "lon": 11.0746,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.mappingbitcoin.com",
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.mccormick.cx",
+      "lat": 52.3563,
+      "lon": 4.95714,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.minibolt.info",
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.mitchelltribe.com",
+      "lat": 39.0438,
+      "lon": -77.4874,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.mmwaves.de",
+      "lat": 48.8575,
+      "lon": 2.35138,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.momostr.pink",
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.mostr.pub",
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.mostro.network",
+      "lat": 40.8302,
+      "lon": -74.1299,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.mrmave.work",
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.mwaters.net",
+      "lat": 50.9871,
+      "lon": 2.12554,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.mypathtofire.de",
+      "lat": 42.8864,
+      "lon": -78.8784,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.nearhood.co.uk",
+      "lat": 51.5134,
+      "lon": -0.0890675,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.nmail.li",
+      "lat": 50.9871,
+      "lon": 2.12554,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.nostar.org",
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.nostr-check.me",
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.nostr.blockhenge.com",
+      "lat": 39.0438,
+      "lon": -77.4874,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.nostr.com",
+      "lat": 50.1109,
+      "lon": 8.68213,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.nostr.net",
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.nostr.place",
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.nostreon.com",
+      "lat": 60.1699,
+      "lon": 24.9384,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.nostrhub.fr",
+      "lat": 48.1045,
+      "lon": 11.6004,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.nostrian-conquest.com",
+      "lat": 41.223,
+      "lon": -111.974,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.nostriot.com",
+      "lat": 41.5695,
+      "lon": -83.9786,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.nostrmap.net",
+      "lat": 60.1699,
+      "lon": 24.9384,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.nostu.be",
+      "lat": 40.4167,
+      "lon": -3.70329,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.nostx.io",
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.novospes.com",
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.npubhaus.com",
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.nuts.cash",
+      "lat": 52.3676,
+      "lon": 4.90414,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.ohstr.com",
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.olas.app",
+      "lat": 60.1699,
+      "lon": 24.9384,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.openfarmtools.org",
+      "lat": 60.1699,
+      "lon": 24.9384,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.openresist.com",
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.paulstephenborile.com",
+      "lat": 49.4543,
+      "lon": 11.0746,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.plebeian.market",
+      "lat": 50.1109,
+      "lon": 8.68213,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.primal.net",
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.pyramid.li",
+      "lat": 47.4093,
+      "lon": 8.46503,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.qstr.app",
+      "lat": 51.5072,
+      "lon": -0.127586,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.ru.ac.th",
+      "lat": 13.7607,
+      "lon": 100.627,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.samt.st",
+      "lat": 40.8302,
+      "lon": -74.1299,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.satlantis.io",
+      "lat": 39.0438,
+      "lon": -77.4874,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.satmaxt.xyz",
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.satsmarkt.club",
+      "lat": 52.6907,
+      "lon": 4.8181,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.scuba323.com",
+      "lat": 40.8218,
+      "lon": -74.45,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.sharegap.net",
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.sigit.io",
+      "lat": 50.4754,
+      "lon": 12.3683,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.sincensura.org",
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.solife.me",
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.sovereignresonance.org",
+      "lat": 48.9006,
+      "lon": 2.25929,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.staging.commonshub.brussels",
+      "lat": 49.4543,
+      "lon": 11.0746,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.staging.plebeian.market",
+      "lat": 51.5072,
+      "lon": -0.127586,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.stickeroo.is-cool.dev",
+      "lat": 37.3387,
+      "lon": -121.885,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.trotters.cc",
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.typedcypher.com",
+      "lat": 51.5072,
+      "lon": -0.127586,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.underorion.se",
+      "lat": 50.1109,
+      "lon": 8.68213,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.veganostr.com",
+      "lat": 60.1699,
+      "lon": 24.9384,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.vrtmrz.net",
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.wavefunc.live",
+      "lat": 41.8781,
+      "lon": -87.6298,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.wavlake.com",
+      "lat": 41.2619,
+      "lon": -95.8608,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.wellorder.net",
+      "lat": 45.5201,
+      "lon": -122.99,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.wisp.talk",
+      "lat": 49.4543,
+      "lon": 11.0746,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay.zone667.com",
+      "lat": 60.1699,
+      "lon": 24.9384,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay0.gfcom.info",
+      "lat": 13.7653,
+      "lon": 100.647,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay01.lnfi.network",
+      "lat": 35.6764,
+      "lon": 139.65,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay02.lnfi.network",
+      "lat": 35.6764,
+      "lon": 139.65,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay1.gfcom.info",
+      "lat": 13.9215,
+      "lon": 100.538,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay1.nostrchat.io",
+      "lat": 60.1699,
+      "lon": 24.9384,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay2.angor.io",
+      "lat": 48.1046,
+      "lon": 11.6002,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relay2.veganostr.com",
+      "lat": 60.1699,
+      "lon": 24.9384,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relayone.geektank.ai",
+      "lat": 39.0997,
+      "lon": -94.5786,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relayone.soundhsa.com",
+      "lat": 39.0997,
+      "lon": -94.5786,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://relayrs.notoshi.win",
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://rele.speyhard.fi",
+      "lat": 51.5072,
+      "lon": -0.127586,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://reraw.pbla2fish.cc",
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://ribo.eu.nostria.app",
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://ribo.nostria.app",
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://ribo.us.nostria.app",
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://rilo.nostria.app",
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://schnorr.me",
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://shu01.shugur.net",
+      "lat": 21.4902,
+      "lon": 39.2246,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://slick.mjex.me",
+      "lat": 39.0418,
+      "lon": -77.4744,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://social.amanah.eblessing.co",
+      "lat": 48.1046,
+      "lon": 11.6002,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://soloco.nl",
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://spamspamspamspam.rest",
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://staging.yabu.me",
+      "lat": 35.6092,
+      "lon": 139.73,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://strfry.apps3.slidestr.net",
+      "lat": 40.4167,
+      "lon": -3.70329,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://strfry.bonsai.com",
+      "lat": 39.0438,
+      "lon": -77.4874,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://strfry.openhoofd.nl",
+      "lat": 51.5717,
+      "lon": 3.70417,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://strfry.shock.network",
+      "lat": 39.0438,
+      "lon": -77.4874,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://strfry.ymir.cloud",
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://syb.lol",
+      "lat": 34.0549,
+      "lon": -118.243,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://temp.iris.to",
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://testnet-relay.samt.st",
+      "lat": 40.8302,
+      "lon": -74.1299,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://testnet.samt.st",
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://testr.nymble.world",
+      "lat": 40.8054,
+      "lon": -74.0241,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://top.testrelay.top",
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://treuzkas.branruz.com",
+      "lat": 48.8575,
+      "lon": 2.35138,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://vault.iris.to",
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://weboftrust.libretechsystems.xyz",
+      "lat": 55.4724,
+      "lon": 9.87335,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://wheat.happytavern.co",
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://wot.codingarena.top",
+      "lat": 50.4754,
+      "lon": 12.3683,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://wot.dergigi.com",
+      "lat": 64.1476,
+      "lon": -21.9392,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://wot.makenomistakes.ca",
+      "lat": 43.7064,
+      "lon": -79.3986,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://wot.nostr.party",
+      "lat": 36.1659,
+      "lon": -86.7844,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://wot.nostr.place",
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://wot.rejecttheframe.xyz",
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://wot.shaving.kiwi",
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://wot.sudocarlos.com",
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://wot.utxo.one",
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://x.kojira.io",
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "source": "upstream_csv",
+      "verified": false
+    },
+    {
+      "relay": "wss://yabu.me",
+      "lat": 35.6092,
+      "lon": 139.73,
+      "source": "upstream_csv",
+      "verified": false
+    }
+  ]
+}

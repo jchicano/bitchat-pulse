@@ -14,7 +14,7 @@ Un solo proceso y un solo contenedor:
 1. Escribe una exportación inicial en `PULSE_PUBLIC_DIR`.
 2. Escucha HTTP en `PULSE_PORT` (por defecto 8080):
    - `GET /healthz` — salud del colector, del sondeo y de la exportación.
-   - `GET /data/{meta,status,activity,anomalies}.json` — solo esos cuatro.
+   - `GET /data/{meta,status,activity,anomalies,relays.geo}.json` — solo esos cinco.
 3. Lanza `collect` como proceso hijo (solo lectura: REQ/CLOSE, nunca EVENT).
    Si el hijo sale, lo relanza a los 5 s.
 4. Sondea la flota cada `probe_interval_seconds` (con jitter).
@@ -31,7 +31,7 @@ datos son públicos por diseño (solo agregados, K=5, geohash ≤5).
 | Variable | Por defecto | Uso |
 |----------|-------------|-----|
 | `PULSE_DB` | `collector/data/pulse.db` | SQLite (WAL) |
-| `PULSE_PUBLIC_DIR` | `public-data/` | los cuatro JSON públicos |
+| `PULSE_PUBLIC_DIR` | `public-data/` | los cinco JSON públicos |
 | `PULSE_BACKUP_DIR` | carpeta `backups/` junto a la BD | copias de SQLite |
 | `PULSE_CONFIG` | `config/thresholds.example.json` | umbrales (JSON) |
 | `PULSE_HOST` | `0.0.0.0` | interfaz de escucha |
@@ -229,7 +229,7 @@ camino soportado es Docker.
 ## Seguridad y privacidad
 
 - Sin secretos en la imagen ni en el repo; `.env` está en `.gitignore`.
-- El servidor solo lee los cuatro nombres de la lista blanca; un archivo
+- El servidor solo lee los cinco nombres de la lista blanca; un archivo
   llamado `private.json` en el mismo directorio devuelve 404.
 - Sin listado de directorios, sin `PUT`/`POST`, sin escritura por HTTP.
 - CORS restringido a un origen exacto; vacío significa "sin CORS", no `*`.

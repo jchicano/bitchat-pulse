@@ -1,6 +1,6 @@
 # Contrato de datos públicos (fase 3)
 
-Los cuatro JSON de `public-data/` son la **única** interfaz de lectura del
+Los cinco JSON de `public-data/` son la **única** interfaz de lectura del
 frontend. La base de datos SQLite no se expone nunca. Todos los valores son
 agregados, endpoints de relay o estados del semáforo: no hay contenido,
 pubkeys, nicks, ids de evento, firmas ni tags.
@@ -11,9 +11,12 @@ pubkeys, nicks, ids de evento, firmas ni tags.
 | `status.json` | Estado actual por relay + historial de 24 h en segmentos | 5 min |
 | `activity.json` | Actividad por celda: serie horaria de 24 h y diaria de 7 d | 5 min |
 | `anomalies.json` | Picos concluyentes recientes (los no concluyentes quedan internos) | 5 min |
+| `relays.geo.json` | Ubicaciones de relays del directorio geográfico versionado (`relays-locations.json`); solo relays con coordenadas explícitas, marcadas como no verificadas | Al cambiar `relays-locations.json` |
 
-Esquemas: `schemas/{meta,status,activity,anomalies}.schema.json` (JSON Schema
-draft-07). Ejemplos reales: `examples/` (instantánea del 2026-11-01T07:29Z).
+Esquemas: `schemas/{meta,status,activity,anomalies,relays.geo}.schema.json`
+(JSON Schema draft-07). Ejemplos reales: `examples/` (instantánea del
+2026-11-01T07:29Z; `relays.geo.json` se genera desde `relays-locations.json`
+y solo varía `generated_at`).
 
 ## Reglas comunes
 
@@ -28,7 +31,7 @@ draft-07). Ejemplos reales: `examples/` (instantánea del 2026-11-01T07:29Z).
   son inclusivos por abajo y exclusivos por arriba (`window_start >= from`).
 - **Escritura atómica**: cada archivo se escribe en un temporal del mismo
   directorio, se hace `fsync` y se renombra. Un lector ve el archivo anterior
-  completo o el nuevo completo. Los cuatro archivos **no** son una transacción
+  completo o el nuevo completo. Los cinco archivos **no** son una transacción
   única: entre el primero y el último puede haber milisegundos de mezcla. El
   frontend debe tolerar que `meta.json` y `activity.json` no tengan exactamente
   el mismo `generated_at`.
@@ -180,6 +183,35 @@ draft-07). Ejemplos reales: `examples/` (instantánea del 2026-11-01T07:29Z).
 - Ventana: `export_anomalies_hours` (24 h por defecto). Orden: más reciente
   primero y, a igual instante, geohash/kind ascendentes.
 
+## `relays.geo.json`
+
+```json
+{
+  "schema_version": "1",
+  "generated_at": "2026-11-01T07:29:16.000Z",
+  "relays": [
+    {
+      "relay": "wss://bitchat.nostr1.com",
+      "lat": 40.7057,
+      "lon": -74.0136,
+      "source": "upstream_csv",
+      "verified": false
+    }
+  ]
+}
+```
+
+- Fuente: `relays-locations.json` (raíz del repo), generado desde el directorio
+  geográfico versionado `config/online_relays_gps.csv` (D-009) con el propio
+  parser del colector (`collector/src/relays.ts`). **Sin geolocalización por IP.**
+- Solo se listan relays con coordenadas explícitas; `relay.damus.io` (D-009)
+  no tiene y queda fuera hasta que haya una fuente verificable.
+- `verified: false` siempre por ahora: la exactitud del directorio upstream no
+  la verifica este proyecto (`config/RELAYS.md`). `country`/`city` son
+  opcionales y hoy no se rellenan (el CSV solo trae lat/lon).
+- Orden: por URL de relay. Un array vacío es válido (sin coordenadas conocidas
+  no hay marcadores, pero el mapa de actividad sigue funcionando).
+
 ## Privacidad
 
 El test `collector/test/export-privacy.test.ts` recorre los JSON generados y
@@ -215,5 +247,5 @@ esquemas y los ejemplos sí se versionan.
 
 - Servidor HTTP, cabeceras de caché, CORS y compresión: fase 4/6.
 - Consumo desde el frontend y agregación visual: fase 5.
-- Garantía de que los cuatro archivos sean de la misma pasada: se documenta la
+- Garantía de que los cinco archivos sean de la misma pasada: se documenta la
   ventana de inconsistencia, no se resuelve con un manifiesto.

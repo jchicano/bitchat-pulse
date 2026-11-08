@@ -63,7 +63,7 @@ describe("public HTTP server", () => {
     expect((await res.json()) as { status: string }).toMatchObject({ status: "degraded" });
   });
 
-  it("serves only the four whitelisted data files with cache and CORS headers", async () => {
+  it("serves only the whitelisted data files with cache and CORS headers", async () => {
     const { base } = await start();
     const res = await fetch(`${base}/data/status.json`);
     expect(res.status).toBe(200);

@@ -153,7 +153,7 @@ describe("public export privacy", () => {
   it("keeps the committed examples free of forbidden material and below the thresholds", () => {
     const examplesDir = resolve(REPO_ROOT, "examples");
     const files = readdirSync(examplesDir).filter((file) => file.endsWith(".json"));
-    expect(files.sort()).toEqual(["activity.json", "anomalies.json", "meta.json", "status.json"]);
+    expect(files.sort()).toEqual(["activity.json", "anomalies.json", "meta.json", "relays.geo.json", "status.json"]);
     for (const file of files) assertPrivacy(entriesOf(join(examplesDir, file)));
 
     const activity: unknown = JSON.parse(readFileSync(join(examplesDir, "activity.json"), "utf8"));

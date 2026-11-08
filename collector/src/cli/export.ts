@@ -61,8 +61,9 @@ export function runExport(flags: Record<string, string | boolean>): void {
     const nowSec = Math.floor(Date.now() / 1000);
     const result = exportOnce(config, outDir, nowSec, version);
     const { counts } = result.payloads.meta;
+    const files = result.payloads.relaysGeo ? 5 : 4;
     process.stdout.write(
-      `Exported 4 files to ${outDir} at ${result.generatedAt}: ` +
+      `Exported ${files} files to ${outDir} at ${result.generatedAt}: ` +
         `${counts.relays} relays (${counts.history_relays} with history), ` +
         `${counts.cells} cells, ${counts.anomalies} anomalies\n`,
     );
