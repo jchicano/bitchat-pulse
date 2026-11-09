@@ -41,6 +41,19 @@ function getRelayColor(status?: string): string {
   }
 }
 
+function zoomToCluster(map: maplibregl.Map, sourceId: string, feature: GeoJSON.Feature): void {
+  const clusterId = (feature.properties as { cluster_id: number }).cluster_id;
+  const source = map.getSource(sourceId) as maplibregl.GeoJSONSource;
+  source.getClusterExpansionZoom(clusterId).then((zoom) => {
+    const center = (feature.geometry as GeoJSON.Point).coordinates as [number, number];
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      map.jumpTo({ center, zoom });
+    } else {
+      map.easeTo({ center, zoom });
+    }
+  }).catch(() => { /* keep current view on error */ });
+}
+
 function showMapFallback(container: HTMLElement, message: string): void {
   container.innerHTML = '';
   const fallback = document.createElement('div');
@@ -175,12 +188,7 @@ export function renderMap(
 
     map.on('click', 'cells-clusters', (e) => {
       if (!e.features || e.features.length === 0) return;
-      const feature = e.features[0];
-      const clusterId = feature.properties.cluster_id;
-      const source = map.getSource('cells') as maplibregl.GeoJSONSource;
-      source.getClusterExpansionZoom(clusterId).then((zoom) => {
-        map.easeTo({ center: (feature.geometry as GeoJSON.Point).coordinates as [number, number], zoom });
-      }).catch(() => { /* keep current view on error */ });
+      zoomToCluster(map, 'cells', e.features[0]);
     });
 
     map.on('click', 'cells', (e) => {
@@ -276,12 +284,7 @@ export function renderMap(
 
       map.on('click', 'relays-clusters', (e) => {
         if (!e.features || e.features.length === 0) return;
-        const feature = e.features[0];
-        const clusterId = feature.properties.cluster_id;
-        const source = map.getSource('relays') as maplibregl.GeoJSONSource;
-        source.getClusterExpansionZoom(clusterId).then((zoom) => {
-          map.easeTo({ center: (feature.geometry as GeoJSON.Point).coordinates as [number, number], zoom });
-        }).catch(() => { /* keep current view on error */ });
+        zoomToCluster(map, 'relays', e.features[0]);
       });
 
       map.on('click', 'relays', (e) => {

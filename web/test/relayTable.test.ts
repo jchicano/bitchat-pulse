@@ -36,8 +36,16 @@ describe('createRelayTable', () => {
       relay('wss://down.example', 'DOWN')
     ]);
     expect(el.querySelector('table')).not.toBeNull();
-    const firstUrl = el.querySelector('tbody tr td.mono')?.textContent;
+    const firstUrl = el.querySelector('tbody tr th[scope="row"]')?.textContent;
     expect(firstUrl).toBe('wss://down.example');
+  });
+
+  it('uses row headers and a single live region', () => {
+    const el = document.createElement('div');
+    createRelayTable(el, [relay('wss://a.example', 'OK')]);
+    expect(el.querySelectorAll('tbody tr th[scope="row"]')).toHaveLength(1);
+    expect(el.querySelectorAll('thead th[scope="col"]')).toHaveLength(7);
+    expect(el.querySelectorAll('[aria-live="polite"]')).toHaveLength(1);
   });
 
   it('filters by status', () => {

@@ -8,12 +8,13 @@
   <link rel="preconnect" href="https://tiles.openfreemap.org">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to main content</a>
   <header>
     <h1>bitchat-pulse</h1>
     <p class="subtitle">Passive Bitchat relay monitor (unofficial)</p>
   </header>
   <div id="banner" class="banner" role="status" aria-live="polite"></div>
-  <main>
+  <main id="main">
     <section id="overview" aria-labelledby="overview-title">
       <h2 id="overview-title" class="visually-hidden">Relay health overview</h2>
       <div id="summary-content" class="summary-strip" role="group" aria-label="Filter relays by status"></div>
@@ -32,7 +33,7 @@
           <option value="7d">7 days</option>
         </select>
       </div>
-      <div id="map" class="map-container" role="application" aria-label="Map"></div>
+      <div id="map" class="map-container" role="region" aria-label="Map. Use arrow keys to pan and plus and minus keys to zoom when focused."></div>
       <ul class="map-legend" aria-label="Map legend">
         <li><span class="status-dot st-ok" aria-hidden="true"></span>OK</li>
         <li><span class="status-dot st-degraded" aria-hidden="true"></span>Degraded</li>
