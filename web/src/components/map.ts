@@ -65,7 +65,7 @@ function showMapFallback(container: HTMLElement, message: string): void {
 export function renderMap(
   container: HTMLElement,
   cells: Cell[],
-  window: '24h' | '7d',
+  timeWindow: '24h' | '7d',
   relaysGeo?: RelayGeo[] | null,
   relays?: Relay[]
 ): maplibregl.Map | null {
@@ -89,6 +89,8 @@ export function renderMap(
   }));
   map.addControl(new maplibregl.NavigationControl());
 
+
+
   map.on('error', () => {
     showMapFallback(container, 'Map tiles could not be loaded. Check your connection and reload.');
   });
@@ -102,13 +104,13 @@ export function renderMap(
     // Activity cells, sized by volume
     const features = cells
       .filter(cell => {
-        const events = window === '24h' ? cell.events_24h : cell.events_7d;
+        const events = timeWindow === '24h' ? cell.events_24h : cell.events_7d;
         return events > 0;
       })
       .map(cell => {
         const coords = geohashToCenter(cell.geohash);
         if (!coords) return null;
-        const events = window === '24h' ? cell.events_24h : cell.events_7d;
+        const events = timeWindow === '24h' ? cell.events_24h : cell.events_7d;
         return {
           type: 'Feature' as const,
           geometry: {
@@ -158,6 +160,7 @@ export function renderMap(
       filter: ['has', 'point_count'],
       layout: {
         'text-field': ['get', 'point_count_abbreviated'],
+        'text-font': ['Noto Sans Regular'],
         'text-size': 12
       },
       paint: {
@@ -200,7 +203,7 @@ export function renderMap(
           geohash: String(props.geohash),
           kind: Number(props.kind),
           events: Number(props.events)
-        }, window))
+        }, timeWindow))
         .addTo(map);
     });
 
@@ -261,6 +264,7 @@ export function renderMap(
         filter: ['has', 'point_count'],
         layout: {
           'text-field': ['get', 'point_count_abbreviated'],
+          'text-font': ['Noto Sans Regular'],
           'text-size': 12
         },
         paint: {
