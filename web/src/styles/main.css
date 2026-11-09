@@ -383,6 +383,10 @@ table.data-table {
   font-size: 0.75rem;
   letter-spacing: 0.04em;
   white-space: nowrap;
+  position: sticky;
+  top: 0;
+  background: var(--surface);
+  z-index: 1;
 }
 
 .data-table tbody tr:hover {
@@ -503,6 +507,21 @@ table.data-table {
   text-align: center;
   padding: 2rem;
   color: var(--muted);
+}
+
+.loading {
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loading {
+    animation: none;
+  }
 }
 
 .error {
