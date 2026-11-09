@@ -62,13 +62,15 @@ export function renderMap(
       container,
       style: MAP_STYLE,
       center: [0, 20],
-      zoom: 1
+      zoom: 1,
+      attributionControl: false
     });
   } catch {
     showMapFallback(container, 'Map could not be initialised in this browser.');
     return null;
   }
 
+  map.addControl(new maplibregl.AttributionControl({ compact: true }));
   map.addControl(new maplibregl.NavigationControl());
 
   map.on('error', () => {
