@@ -1,5 +1,0 @@
-[     628ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:5173/favicon.ico:1
-[    1485ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://tiles.openfreemap.org/fonts/Open%20Sans%20Regular,Arial%20Unicode%20MS%20Regular/0-255.pbf:1
-[   79021ms] [ERROR] Error loading map: TypeError: Cannot create property '__pulseMap' on string '24h'
-    at renderMap (http://127.0.0.1:5173/src/components/map.ts?t=1794264495816:83:22)
-    at init (http://127.0.0.1:5173/src/main.ts?t=1794264495816:32:22) @ http://127.0.0.1:5173/src/main.ts?t=1794264495816:54
