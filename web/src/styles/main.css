@@ -199,8 +199,8 @@ a:focus-visible {
   width: 12px;
   height: 12px;
   border-radius: 50%;
-  background: #22d3ee;
-  opacity: 0.8;
+  background: #2e8aa8;
+  opacity: 0.55;
   display: inline-block;
 }
 
