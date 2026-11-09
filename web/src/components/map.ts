@@ -127,13 +127,13 @@ export function renderMap(
         'circle-color': [
           'step',
           ['get', 'events'],
-          '#155e75',
-          10, '#0e7490',
-          50, '#22d3ee',
-          200, '#a5f3fc'
+          '#16303e',
+          10, '#1d5b74',
+          50, '#2e8aa8',
+          200, '#69b7d0'
         ],
-        'circle-opacity': 0.75,
-        'circle-stroke-width': 1.5,
+        'circle-opacity': 0.55,
+        'circle-stroke-width': 1,
         'circle-stroke-color': '#0a0d13'
       }
     });
