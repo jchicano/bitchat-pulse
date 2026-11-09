@@ -36,21 +36,23 @@ async function init() {
     renderAnomalies(anomaliesEl, data.anomalies.anomalies, data.anomalies.window);
 
     try {
+      const initialRelaysView = viewSelect?.value === 'relays';
       const result = renderMap(
         mapEl,
-        data.activity.cells,
+        initialRelaysView ? [] : data.activity.cells,
         windowSelect.value as '24h' | '7d',
-        viewSelect?.value === 'relays' ? data.relaysGeo?.relays : null,
+        initialRelaysView ? data.relaysGeo?.relays : null,
         data.status.relays
       );
 
       const rerender = () => {
+        const relaysView = viewSelect?.value === 'relays';
         result?.remove();
         renderMap(
           mapEl,
-          data.activity.cells,
+          relaysView ? [] : data.activity.cells,
           windowSelect.value as '24h' | '7d',
-          viewSelect?.value === 'relays' ? data.relaysGeo?.relays : null,
+          relaysView ? data.relaysGeo?.relays : null,
           data.status.relays
         );
       };

@@ -1,0 +1,293 @@
+- generic [active] [ref=f2e1]:
+  - link "Skip to main content" [ref=f2e2] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=f2e3]:
+    - heading "bitchat-pulse" [level=1] [ref=f2e4]
+    - paragraph [ref=f2e5]: Passive Bitchat relay monitor (unofficial)
+  - status [ref=f2e6]: "Last updated: 3m ago (2026-11-09T22:44:50.000Z)"
+  - main [ref=f2e7]:
+    - region "Relay health overview" [ref=f2e8]:
+      - heading "Relay health overview" [level=2] [ref=f2e9]
+      - group "Filter relays by status" [ref=f2e10]:
+        - button "All 327" [pressed] [ref=f2e11] [cursor=pointer]:
+          - text: All
+          - generic [ref=f2e12]: "327"
+        - button "○ Down 95" [ref=f2e13] [cursor=pointer]:
+          - text: ○ Down
+          - generic [ref=f2e15]: "95"
+        - button "◉ Incompatible 5" [ref=f2e16] [cursor=pointer]:
+          - text: ◉ Incompatible
+          - generic [ref=f2e18]: "5"
+        - button "◐ Degraded 14" [ref=f2e19] [cursor=pointer]:
+          - text: ◐ Degraded
+          - generic [ref=f2e21]: "14"
+        - button "◯ Silent 44" [ref=f2e22] [cursor=pointer]:
+          - text: ◯ Silent
+          - generic [ref=f2e24]: "44"
+        - button "● OK 169" [ref=f2e25] [cursor=pointer]:
+          - text: ● OK
+          - generic [ref=f2e27]: "169"
+    - region "Map" [ref=f2e28]:
+      - heading "Map" [level=2] [ref=f2e29]
+      - generic [ref=f2e30]:
+        - generic [ref=f2e31]: "View:"
+        - combobox "Select map view" [ref=f2e32]:
+          - option "Activity by cell (geohash)" [selected]
+          - option "Relay locations"
+        - generic [ref=f2e33]: "Window:"
+        - combobox "Select window" [ref=f2e34]:
+          - option "24 hours" [selected]
+          - option "7 days"
+      - region "Map. Use arrow keys to pan and plus and minus keys to zoom when focused." [ref=f2e35]:
+        - generic [ref=f2e36]: Error loading map
+      - list "Map legend" [ref=f2e37]:
+        - listitem [ref=f2e38]: OK
+        - listitem [ref=f2e40]: Degraded
+        - listitem [ref=f2e42]: Down
+        - listitem [ref=f2e44]: Incompatible
+        - listitem [ref=f2e46]: Silent
+        - listitem [ref=f2e48]: Activity (size ∝ events)
+        - listitem [ref=f2e50]:
+          - generic [aria-hidden] [ref=f2e51]: "12"
+          - text: Grouped (click to zoom)
+      - paragraph [ref=f2e52]: Data shown is aggregated and anonymous. Relay locations are approximate/unverified.
+    - region "Relay Status" [ref=f2e53]:
+      - heading "Relay Status" [level=2] [ref=f2e54]
+      - generic [ref=f2e55]:
+        - generic [ref=f2e56]:
+          - generic [ref=f2e57]: "Search:"
+          - searchbox "Search relays by URL" [ref=f2e58]
+          - generic [ref=f2e59]: "Per page:"
+          - combobox "Rows per page" [ref=f2e60]:
+            - option "25" [selected]
+            - option "50"
+            - option "100"
+        - table "Showing 1–25 of 327 relays" [ref=f2e62]:
+          - caption [ref=f2e63]: Showing 1–25 of 327 relays
+          - rowgroup [ref=f2e64]:
+            - row [ref=f2e65]:
+              - columnheader "Status" [ref=f2e66]
+              - columnheader "Relay" [ref=f2e67]
+              - columnheader "HS" [ref=f2e68]
+              - columnheader "EOSE" [ref=f2e69]
+              - columnheader "Software" [ref=f2e70]
+              - columnheader "Events" [ref=f2e71]
+              - columnheader "Reason" [ref=f2e72]
+          - rowgroup [ref=f2e73]:
+            - row [ref=f2e74]:
+              - cell "○ Down" [ref=f2e75]
+              - rowheader "wss://00f2e774.relay.dev.thunderegg.us" [ref=f2e78]
+              - cell "—" [ref=f2e79]
+              - cell "—" [ref=f2e80]
+              - cell "—" [ref=f2e81]
+              - cell "0" [ref=f2e82]
+              - cell "dns_error" [ref=f2e83]
+            - row [ref=f2e84]:
+              - cell "○ Down" [ref=f2e85]
+              - rowheader "wss://0x-nostr-relay.fly.dev" [ref=f2e88]
+              - cell "—" [ref=f2e89]
+              - cell "—" [ref=f2e90]
+              - cell "—" [ref=f2e91]
+              - cell "0" [ref=f2e92]
+              - cell "dns_error" [ref=f2e93]
+            - row [ref=f2e94]:
+              - cell "○ Down" [ref=f2e95]
+              - rowheader "wss://aeon.libretechsystems.xyz" [ref=f2e98]
+              - cell "—" [ref=f2e99]
+              - cell "—" [ref=f2e100]
+              - cell "—" [ref=f2e101]
+              - cell "0" [ref=f2e102]
+              - cell "handshake_failed" [ref=f2e103]
+            - row [ref=f2e104]:
+              - cell "○ Down" [ref=f2e105]
+              - rowheader "wss://antiprimal.net" [ref=f2e108]
+              - cell "—" [ref=f2e109]
+              - cell "—" [ref=f2e110]
+              - cell "—" [ref=f2e111]
+              - cell "0" [ref=f2e112]
+              - cell "dns_error" [ref=f2e113]
+            - row [ref=f2e114]:
+              - cell "○ Down" [ref=f2e115]
+              - rowheader "wss://armada.sharegap.net" [ref=f2e118]
+              - cell "—" [ref=f2e119]
+              - cell "—" [ref=f2e120]
+              - cell "—" [ref=f2e121]
+              - cell "0" [ref=f2e122]
+              - cell "handshake_failed" [ref=f2e123]
+            - row [ref=f2e124]:
+              - cell "○ Down" [ref=f2e125]
+              - rowheader "wss://bitcoinostr.duckdns.org" [ref=f2e128]
+              - cell "—" [ref=f2e129]
+              - cell "—" [ref=f2e130]
+              - cell "—" [ref=f2e131]
+              - cell "0" [ref=f2e132]
+              - cell "handshake_failed" [ref=f2e133]
+            - row [ref=f2e134]:
+              - cell "○ Down" [ref=f2e135]
+              - rowheader "wss://blossom.gnostr.cloud" [ref=f2e138]
+              - cell "—" [ref=f2e139]
+              - cell "—" [ref=f2e140]
+              - cell "—" [ref=f2e141]
+              - cell "0" [ref=f2e142]
+              - cell "handshake_failed" [ref=f2e143]
+            - row [ref=f2e144]:
+              - cell "○ Down" [ref=f2e145]
+              - rowheader "wss://chorus.pjv.me" [ref=f2e148]
+              - cell "—" [ref=f2e149]
+              - cell "—" [ref=f2e150]
+              - cell "—" [ref=f2e151]
+              - cell "0" [ref=f2e152]
+              - cell "dns_error" [ref=f2e153]
+            - row [ref=f2e154]:
+              - cell "○ Down" [ref=f2e155]
+              - rowheader "wss://communities.nos.social" [ref=f2e158]
+              - cell "—" [ref=f2e159]
+              - cell "—" [ref=f2e160]
+              - cell "—" [ref=f2e161]
+              - cell "0" [ref=f2e162]
+              - cell "connection_timeout" [ref=f2e163]
+            - row [ref=f2e164]:
+              - cell "○ Down" [ref=f2e165]
+              - rowheader "wss://conduitl2.fly.dev" [ref=f2e168]
+              - cell "—" [ref=f2e169]
+              - cell "—" [ref=f2e170]
+              - cell "—" [ref=f2e171]
+              - cell "0" [ref=f2e172]
+              - cell "dns_error" [ref=f2e173]
+            - row [ref=f2e174]:
+              - cell "○ Down" [ref=f2e175]
+              - rowheader "wss://dev-relay.nostreon.com" [ref=f2e178]
+              - cell "—" [ref=f2e179]
+              - cell "—" [ref=f2e180]
+              - cell "—" [ref=f2e181]
+              - cell "0" [ref=f2e182]
+              - cell "handshake_failed" [ref=f2e183]
+            - row [ref=f2e184]:
+              - cell "○ Down" [ref=f2e185]
+              - rowheader "wss://dev.relay.edufeed.org" [ref=f2e188]
+              - cell "—" [ref=f2e189]
+              - cell "—" [ref=f2e190]
+              - cell "—" [ref=f2e191]
+              - cell "0" [ref=f2e192]
+              - cell "dns_error" [ref=f2e193]
+            - row [ref=f2e194]:
+              - cell "○ Down" [ref=f2e195]
+              - rowheader "wss://directories-safe-motherboard-recipients.trycloudflare.com" [ref=f2e198]
+              - cell "—" [ref=f2e199]
+              - cell "—" [ref=f2e200]
+              - cell "—" [ref=f2e201]
+              - cell "0" [ref=f2e202]
+              - cell "dns_error" [ref=f2e203]
+            - row [ref=f2e204]:
+              - cell "○ Down" [ref=f2e205]
+              - rowheader "wss://hol.is" [ref=f2e208]
+              - cell "—" [ref=f2e209]
+              - cell "—" [ref=f2e210]
+              - cell "—" [ref=f2e211]
+              - cell "0" [ref=f2e212]
+              - cell "connection_timeout" [ref=f2e213]
+            - row [ref=f2e214]:
+              - cell "○ Down" [ref=f2e215]
+              - rowheader "wss://infinity-signal-relay.digitalforlifeagency.workers.dev" [ref=f2e218]
+              - cell "—" [ref=f2e219]
+              - cell "—" [ref=f2e220]
+              - cell "—" [ref=f2e221]
+              - cell "0" [ref=f2e222]
+              - cell "handshake_failed" [ref=f2e223]
+            - row [ref=f2e224]:
+              - cell "○ Down" [ref=f2e225]
+              - rowheader "wss://insta-relay.apps3.slidestr.net" [ref=f2e228]
+              - cell "—" [ref=f2e229]
+              - cell "—" [ref=f2e230]
+              - cell "—" [ref=f2e231]
+              - cell "0" [ref=f2e232]
+              - cell "tls_error" [ref=f2e233]
+            - row [ref=f2e234]:
+              - cell "○ Down" [ref=f2e235]
+              - rowheader "wss://kasztanowa.bieda.it" [ref=f2e238]
+              - cell "—" [ref=f2e239]
+              - cell "—" [ref=f2e240]
+              - cell "—" [ref=f2e241]
+              - cell "0" [ref=f2e242]
+              - cell "handshake_failed" [ref=f2e243]
+            - row [ref=f2e244]:
+              - cell "○ Down" [ref=f2e245]
+              - rowheader "wss://kotukonostr.onrender.com" [ref=f2e248]
+              - cell "—" [ref=f2e249]
+              - cell "—" [ref=f2e250]
+              - cell "—" [ref=f2e251]
+              - cell "0" [ref=f2e252]
+              - cell "handshake_failed" [ref=f2e253]
+            - row [ref=f2e254]:
+              - cell "○ Down" [ref=f2e255]
+              - rowheader "wss://myvoiceourstory.org" [ref=f2e258]
+              - cell "—" [ref=f2e259]
+              - cell "—" [ref=f2e260]
+              - cell "—" [ref=f2e261]
+              - cell "0" [ref=f2e262]
+              - cell "protocol_error" [ref=f2e263]
+            - row [ref=f2e264]:
+              - cell "○ Down" [ref=f2e265]
+              - rowheader "wss://nostr-2.21crypto.ch" [ref=f2e268]
+              - cell "—" [ref=f2e269]
+              - cell "—" [ref=f2e270]
+              - cell "—" [ref=f2e271]
+              - cell "0" [ref=f2e272]
+              - cell "tls_error" [ref=f2e273]
+            - row [ref=f2e274]:
+              - cell "○ Down" [ref=f2e275]
+              - rowheader "wss://nostr-dev.wellorder.net" [ref=f2e278]
+              - cell "—" [ref=f2e279]
+              - cell "—" [ref=f2e280]
+              - cell "—" [ref=f2e281]
+              - cell "0" [ref=f2e282]
+              - cell "handshake_failed" [ref=f2e283]
+            - row [ref=f2e284]:
+              - cell "○ Down" [ref=f2e285]
+              - rowheader "wss://nostr-pr02.redscrypt.org" [ref=f2e288]
+              - cell "—" [ref=f2e289]
+              - cell "—" [ref=f2e290]
+              - cell "—" [ref=f2e291]
+              - cell "0" [ref=f2e292]
+              - cell "connection_refused" [ref=f2e293]
+            - row [ref=f2e294]:
+              - cell "○ Down" [ref=f2e295]
+              - rowheader "wss://nostr-pub.wellorder.net" [ref=f2e298]
+              - cell "—" [ref=f2e299]
+              - cell "—" [ref=f2e300]
+              - cell "—" [ref=f2e301]
+              - cell "0" [ref=f2e302]
+              - cell "handshake_failed" [ref=f2e303]
+            - row [ref=f2e304]:
+              - cell "○ Down" [ref=f2e305]
+              - rowheader "wss://nostr-relay.amethyst.name" [ref=f2e308]
+              - cell "—" [ref=f2e309]
+              - cell "—" [ref=f2e310]
+              - cell "—" [ref=f2e311]
+              - cell "0" [ref=f2e312]
+              - cell "handshake_failed" [ref=f2e313]
+            - row [ref=f2e314]:
+              - cell "○ Down" [ref=f2e315]
+              - rowheader "wss://nostr-relay.nextblockvending.com" [ref=f2e318]
+              - cell "—" [ref=f2e319]
+              - cell "—" [ref=f2e320]
+              - cell "—" [ref=f2e321]
+              - cell "0" [ref=f2e322]
+              - cell "connection_timeout" [ref=f2e323]
+        - generic [ref=f2e324]:
+          - generic [ref=f2e325]: Showing 1–25 of 327 relays
+          - navigation "Relay table pages" [ref=f2e326]:
+            - button "Previous page" [disabled] [ref=f2e327]: ‹
+            - button "Page 1" [ref=f2e328] [cursor=pointer]: "1"
+            - button "Page 2" [ref=f2e329] [cursor=pointer]: "2"
+            - generic [aria-hidden] [ref=f2e330]: …
+            - button "Page 14" [ref=f2e331] [cursor=pointer]: "14"
+            - button "Next page" [ref=f2e332] [cursor=pointer]: ›
+    - region "Anomalies / Peaks" [ref=f2e333]:
+      - heading "Anomalies / Peaks" [level=2] [ref=f2e334]
+      - generic [ref=f2e335]:
+        - paragraph [ref=f2e336]: "Window: 8 Nov, 23:44 → 9 Nov, 23:44 (last 24h)"
+        - generic [ref=f2e337]: No conclusive peaks in the last 24h
+  - contentinfo [ref=f2e338]:
+    - paragraph [ref=f2e339]: Unofficial project, not affiliated with Bitchat or its author. Aggregated and anonymous data.
+    - paragraph [ref=f2e340]: No third-party analytics or cookies. Only public JSON data is consumed.
