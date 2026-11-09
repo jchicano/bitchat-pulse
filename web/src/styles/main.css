@@ -204,6 +204,21 @@ a:focus-visible {
   display: inline-block;
 }
 
+.legend-cluster {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: #3a4657;
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 0.6875rem;
+  font-weight: 600;
+}
+
 .map-fallback {
   display: flex;
   align-items: center;
