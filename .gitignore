@@ -11,3 +11,7 @@ public-data/*.json
 # Local collector state and local (uncommitted) threshold overrides
 collector/data/
 config/thresholds.json
+
+# Local OpenCode plugin (ECC port, installed per-machine)
+.opencode/
+opencode.json
