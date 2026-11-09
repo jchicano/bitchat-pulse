@@ -5,6 +5,17 @@
 
 **Unofficial, privacy-first passive monitor for Bitchat relays.** Aggregates only — no message content, pubkeys, nicks, or event IDs.
 
+## Screenshots
+
+![Activity map with clustered geohash cells](docs/screenshots/map-activity.png)
+*Activity by geohash cell, clustered — click a group to zoom in.*
+
+![Relay locations with status colors](docs/screenshots/map-relays.png)
+*Relay locations, colored by status (approximate/unverified).*
+
+![Relay status table with filters and pagination](docs/screenshots/relay-table.png)
+*Relay status table with status filter, search and pagination.*
+
 ## What is this?
 bitchat-pulse passively observes Bitchat Nostr events (kinds 20000/20001) from relays, classifies relay health, detects activity peaks by geohash (truncated to ≤5), and exports public JSON consumed by a static frontend. Read-only, no publishing.
 
