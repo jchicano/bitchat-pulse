@@ -118,6 +118,37 @@ export function renderMap(
       data: {
         type: 'FeatureCollection',
         features
+      },
+      cluster: true,
+      clusterMaxZoom: 14,
+      clusterRadius: 50
+    });
+
+    map.addLayer({
+      id: 'cells-clusters',
+      type: 'circle',
+      source: 'cells',
+      filter: ['has', 'point_count'],
+      paint: {
+        'circle-radius': ['step', ['get', 'point_count'], 16, 10, 22, 50, 28],
+        'circle-color': '#1d5b74',
+        'circle-opacity': 0.85,
+        'circle-stroke-width': 1.5,
+        'circle-stroke-color': '#0a0d13'
+      }
+    });
+
+    map.addLayer({
+      id: 'cells-cluster-count',
+      type: 'symbol',
+      source: 'cells',
+      filter: ['has', 'point_count'],
+      layout: {
+        'text-field': ['get', 'point_count_abbreviated'],
+        'text-size': 12
+      },
+      paint: {
+        'text-color': '#e6ebf4'
       }
     });
 
@@ -125,6 +156,7 @@ export function renderMap(
       id: 'cells',
       type: 'circle',
       source: 'cells',
+      filter: ['!', ['has', 'point_count']],
       paint: {
         'circle-radius': ['get', 'size'],
         'circle-color': [
@@ -139,6 +171,16 @@ export function renderMap(
         'circle-stroke-width': 1,
         'circle-stroke-color': '#0a0d13'
       }
+    });
+
+    map.on('click', 'cells-clusters', (e) => {
+      if (!e.features || e.features.length === 0) return;
+      const feature = e.features[0];
+      const clusterId = feature.properties.cluster_id;
+      const source = map.getSource('cells') as maplibregl.GeoJSONSource;
+      source.getClusterExpansionZoom(clusterId).then((zoom) => {
+        map.easeTo({ center: (feature.geometry as GeoJSON.Point).coordinates as [number, number], zoom });
+      }).catch(() => { /* keep current view on error */ });
     });
 
     map.on('click', 'cells', (e) => {
@@ -184,6 +226,37 @@ export function renderMap(
         data: {
           type: 'FeatureCollection',
           features: relayFeatures
+        },
+        cluster: true,
+        clusterMaxZoom: 14,
+        clusterRadius: 50
+      });
+
+      map.addLayer({
+        id: 'relays-clusters',
+        type: 'circle',
+        source: 'relays',
+        filter: ['has', 'point_count'],
+        paint: {
+          'circle-radius': ['step', ['get', 'point_count'], 15, 10, 20, 50, 26],
+          'circle-color': '#3a4657',
+          'circle-opacity': 0.9,
+          'circle-stroke-width': 1.5,
+          'circle-stroke-color': '#e6ebf4'
+        }
+      });
+
+      map.addLayer({
+        id: 'relays-cluster-count',
+        type: 'symbol',
+        source: 'relays',
+        filter: ['has', 'point_count'],
+        layout: {
+          'text-field': ['get', 'point_count_abbreviated'],
+          'text-size': 12
+        },
+        paint: {
+          'text-color': '#e6ebf4'
         }
       });
 
@@ -191,6 +264,7 @@ export function renderMap(
         id: 'relays',
         type: 'circle',
         source: 'relays',
+        filter: ['!', ['has', 'point_count']],
         paint: {
           'circle-radius': 7,
           'circle-color': ['get', 'color'],
@@ -198,6 +272,16 @@ export function renderMap(
           'circle-stroke-width': 1.5,
           'circle-stroke-color': '#0a0d13'
         }
+      });
+
+      map.on('click', 'relays-clusters', (e) => {
+        if (!e.features || e.features.length === 0) return;
+        const feature = e.features[0];
+        const clusterId = feature.properties.cluster_id;
+        const source = map.getSource('relays') as maplibregl.GeoJSONSource;
+        source.getClusterExpansionZoom(clusterId).then((zoom) => {
+          map.easeTo({ center: (feature.geometry as GeoJSON.Point).coordinates as [number, number], zoom });
+        }).catch(() => { /* keep current view on error */ });
       });
 
       map.on('click', 'relays', (e) => {
@@ -218,22 +302,26 @@ export function renderMap(
           .addTo(map);
       });
 
-      map.on('mouseenter', 'relays', () => {
+      for (const layer of ['relays', 'relays-clusters'] as const) {
+        map.on('mouseenter', layer, () => {
+          map.getCanvas().style.cursor = 'pointer';
+        });
+
+        map.on('mouseleave', layer, () => {
+          map.getCanvas().style.cursor = '';
+        });
+      }
+    }
+
+    for (const layer of ['cells', 'cells-clusters'] as const) {
+      map.on('mouseenter', layer, () => {
         map.getCanvas().style.cursor = 'pointer';
       });
 
-      map.on('mouseleave', 'relays', () => {
+      map.on('mouseleave', layer, () => {
         map.getCanvas().style.cursor = '';
       });
     }
-
-    map.on('mouseenter', 'cells', () => {
-      map.getCanvas().style.cursor = 'pointer';
-    });
-
-    map.on('mouseleave', 'cells', () => {
-      map.getCanvas().style.cursor = '';
-    });
   });
 
   return map;
