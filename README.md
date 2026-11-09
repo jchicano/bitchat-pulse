@@ -96,7 +96,11 @@ See [docs/PRIVACY_ANALYSIS.md](docs/PRIVACY_ANALYSIS.md).
 - Decisions: [DECISIONS.md](DECISIONS.md)
 
 ## License
-[MIT](LICENSE)
+[MIT](LICENSE) — see also [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+
+## Community
+- [Contributing](CONTRIBUTING.md) · [Code of Conduct](CODE_OF_CONDUCT.md) · [Security](SECURITY.md)
+- Cite this project: [CITATION.cff](CITATION.cff)
 
 ## Suggested Topics
 `nostr`, `bitchat`, `geohash`, `relay-monitoring`, `observability`, `privacy`, `aggregates`, `maplibre`
