@@ -70,7 +70,10 @@ export function renderMap(
     return null;
   }
 
-  map.addControl(new maplibregl.AttributionControl({ compact: true }));
+  map.addControl(new maplibregl.AttributionControl({
+    compact: true,
+    customAttribution: '© OpenStreetMap contributors © OpenMapTiles'
+  }));
   map.addControl(new maplibregl.NavigationControl());
 
   map.on('error', () => {
