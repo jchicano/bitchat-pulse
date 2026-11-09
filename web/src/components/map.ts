@@ -97,6 +97,12 @@ export function renderMap(
   });
 
   map.on('load', () => {
+    // The compact attribution starts expanded and only collapses on drag;
+    // collapse it right away so the map loads clean.
+    const attribution = container.querySelector('.maplibregl-ctrl-attrib');
+    attribution?.classList.remove('maplibregl-compact-show');
+    attribution?.removeAttribute('open');
+
     const relayMap = new Map<string, Relay>();
     if (relays) {
       for (const r of relays) relayMap.set(r.relay, r);
