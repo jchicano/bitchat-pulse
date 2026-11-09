@@ -65,10 +65,6 @@ export function createRelayTable(container: HTMLElement, relays: Relay[]): Relay
 
   toolbar.append(searchLabel, search, sizeLabel, sizeSelect);
 
-  const caption = document.createElement('div');
-  caption.className = 'visually-hidden';
-  caption.setAttribute('aria-live', 'polite');
-
   const wrap = document.createElement('div');
   wrap.className = 'table-wrap';
   const table = document.createElement('table');
@@ -109,7 +105,7 @@ export function createRelayTable(container: HTMLElement, relays: Relay[]): Relay
   pagination.setAttribute('aria-label', 'Relay table pages');
   footer.append(range, pagination);
 
-  container.append(toolbar, caption, wrap, footer);
+  container.append(toolbar, wrap, footer);
 
   let debounce: ReturnType<typeof setTimeout> | undefined;
   search.addEventListener('input', () => {
@@ -201,10 +197,11 @@ export function createRelayTable(container: HTMLElement, relays: Relay[]): Relay
       statusTd.appendChild(badge);
       tr.appendChild(statusTd);
 
-      const relayTd = document.createElement('td');
-      relayTd.className = 'mono';
-      relayTd.textContent = relay.relay;
-      tr.appendChild(relayTd);
+      const relayTh = document.createElement('th');
+      relayTh.scope = 'row';
+      relayTh.className = 'mono';
+      relayTh.textContent = relay.relay;
+      tr.appendChild(relayTh);
 
       const hsTd = document.createElement('td');
       hsTd.className = 'num hide-mobile';
@@ -238,7 +235,6 @@ export function createRelayTable(container: HTMLElement, relays: Relay[]): Relay
     const to = Math.min(start + state.pageSize, rows.length);
     range.textContent = `Showing ${from}–${to} of ${rows.length} relays`;
     tableCaption.textContent = range.textContent;
-    caption.textContent = range.textContent;
     renderPagination(totalPages);
   }
 
