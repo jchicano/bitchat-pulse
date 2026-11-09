@@ -91,6 +91,7 @@ export function renderMap(
 
 
 
+
   map.on('error', () => {
     showMapFallback(container, 'Map tiles could not be loaded. Check your connection and reload.');
   });
@@ -189,10 +190,12 @@ export function renderMap(
       }
     });
 
-    map.on('click', 'cells-clusters', (e) => {
-      if (!e.features || e.features.length === 0) return;
-      zoomToCluster(map, 'cells', e.features[0]);
-    });
+    for (const layerId of ['cells-clusters', 'cells-cluster-count'] as const) {
+      map.on('click', layerId, (e) => {
+        if (!e.features || e.features.length === 0) return;
+        zoomToCluster(map, 'cells', e.features[0]);
+      });
+    }
 
     map.on('click', 'cells', (e) => {
       if (!e.features || e.features.length === 0) return;
@@ -286,10 +289,12 @@ export function renderMap(
         }
       });
 
-      map.on('click', 'relays-clusters', (e) => {
-        if (!e.features || e.features.length === 0) return;
-        zoomToCluster(map, 'relays', e.features[0]);
-      });
+      for (const layerId of ['relays-clusters', 'relays-cluster-count'] as const) {
+        map.on('click', layerId, (e) => {
+          if (!e.features || e.features.length === 0) return;
+          zoomToCluster(map, 'relays', e.features[0]);
+        });
+      }
 
       map.on('click', 'relays', (e) => {
         if (!e.features || e.features.length === 0) return;
