@@ -5,8 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>bitchat-pulse — Bitchat Relay Monitor (unofficial)</title>
   <meta name="description" content="Passive monitor of Bitchat relays: aggregated activity by geohash, relay health status, and peak detection.">
-  <link rel="preconnect" href="https://demotiles.maplibre.org">
-  <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
+  <link rel="preconnect" href="https://tiles.openfreemap.org">
 </head>
 <body>
   <header>
@@ -15,9 +14,9 @@
   </header>
   <div id="banner" class="banner" role="status" aria-live="polite"></div>
   <main>
-    <section id="semaphore" aria-labelledby="semaphore-title">
-      <h2 id="semaphore-title">Relay Status</h2>
-      <div id="semaphore-content" class="content"></div>
+    <section id="overview" aria-labelledby="overview-title">
+      <h2 id="overview-title" class="visually-hidden">Relay health overview</h2>
+      <div id="summary-content" class="summary-strip" role="group" aria-label="Filter relays by status"></div>
     </section>
     <section id="activity-map" aria-labelledby="map-title">
       <h2 id="map-title">Map</h2>
@@ -34,7 +33,19 @@
         </select>
       </div>
       <div id="map" class="map-container" role="application" aria-label="Map"></div>
-      <p class="map-attribution">Map: © OpenStreetMap contributors (tiles). Data shown is aggregated and anonymous. Relay locations are approximate/unverified.</p>
+      <ul class="map-legend" aria-label="Map legend">
+        <li><span class="status-dot st-ok" aria-hidden="true"></span>OK</li>
+        <li><span class="status-dot st-degraded" aria-hidden="true"></span>Degraded</li>
+        <li><span class="status-dot st-down" aria-hidden="true"></span>Down</li>
+        <li><span class="status-dot st-incompatible" aria-hidden="true"></span>Incompatible</li>
+        <li><span class="status-dot st-silent" aria-hidden="true"></span>Silent</li>
+        <li class="legend-activity"><span class="legend-bubble" aria-hidden="true"></span>Activity (size ∝ events)</li>
+      </ul>
+      <p class="map-attribution">Map: © OpenStreetMap contributors © OpenMapTiles (tiles: OpenFreeMap, dark style). Data shown is aggregated and anonymous. Relay locations are approximate/unverified.</p>
+    </section>
+    <section id="relays" aria-labelledby="relays-title">
+      <h2 id="relays-title">Relay Status</h2>
+      <div id="relay-table" class="content"></div>
     </section>
     <section id="anomalies" aria-labelledby="anomalies-title">
       <h2 id="anomalies-title">Anomalies / Peaks</h2>

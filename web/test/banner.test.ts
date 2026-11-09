@@ -7,7 +7,7 @@ describe('renderBanner', () => {
     const now = new Date().toISOString();
     renderBanner(el, now);
     expect(el.textContent).toContain('Last updated');
-    expect(el.textContent).toContain('hace menos de 1 min');
+    expect(el.textContent).toContain('just now');
   });
 
   it('adds stale class if older than threshold', () => {

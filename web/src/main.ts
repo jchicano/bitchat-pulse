@@ -1,49 +1,63 @@
+import 'maplibre-gl/dist/maplibre-gl.css';
 import './styles/main.css';
 import { fetchAll } from './api/fetch';
 import { renderBanner } from './components/banner';
-import { renderSemaphore } from './components/semaphore';
+import { renderSummary, type StatusFilter } from './components/summary';
+import { createRelayTable } from './components/relayTable';
 import { renderMap } from './components/map';
 import { renderAnomalies } from './components/anomalies';
-import type maplibregl from 'maplibre-gl';
 
 async function init() {
   const bannerEl = document.getElementById('banner')!;
-  const semaphoreEl = document.getElementById('semaphore-content')!;
+  const summaryEl = document.getElementById('summary-content')!;
+  const relaysEl = document.getElementById('relay-table')!;
   const mapEl = document.getElementById('map')!;
   const anomaliesEl = document.getElementById('anomalies-content')!;
   const windowSelect = document.getElementById('window-select') as HTMLSelectElement;
   const viewSelect = document.getElementById('view-select') as HTMLSelectElement | null;
-  
+
   try {
-    semaphoreEl.innerHTML = '<div class="loading">Loading...</div>';
+    relaysEl.innerHTML = '<div class="loading">Loading...</div>';
     anomaliesEl.innerHTML = '<div class="loading">Loading...</div>';
-    
+
     const data = await fetchAll();
-    
+
     renderBanner(bannerEl, data.meta.generated_at);
-    renderSemaphore(semaphoreEl, data.status.relays);
-    renderAnomalies(anomaliesEl, data.anomalies.anomalies);
-    
+
+    let statusFilter: StatusFilter = 'ALL';
+    const table = createRelayTable(relaysEl, data.status.relays);
+    const onSelect = (filter: StatusFilter): void => {
+      statusFilter = filter;
+      table.setStatusFilter(filter);
+      renderSummary(summaryEl, data.status.relays, statusFilter, onSelect);
+    };
+    renderSummary(summaryEl, data.status.relays, statusFilter, onSelect);
+
+    renderAnomalies(anomaliesEl, data.anomalies.anomalies, data.anomalies.window);
+
     try {
-      let map: maplibregl.Map | null = null;
-      
-      function renderCurrentMap() {
-        if (map) {
-          map.remove();
-        }
-        const view = viewSelect?.value || 'activity';
-        if (view === 'relays') {
-          map = renderMap(mapEl, data.activity.cells, windowSelect.value as '24h' | '7d', data.relaysGeo?.relays, data.status.relays);
-        } else {
-          map = renderMap(mapEl, data.activity.cells, windowSelect.value as '24h' | '7d', null, data.status.relays);
-        }
-      }
-      
-      renderCurrentMap();
-      
-      windowSelect.addEventListener('change', renderCurrentMap);
+      const result = renderMap(
+        mapEl,
+        data.activity.cells,
+        windowSelect.value as '24h' | '7d',
+        viewSelect?.value === 'relays' ? data.relaysGeo?.relays : null,
+        data.status.relays
+      );
+
+      const rerender = () => {
+        result?.remove();
+        renderMap(
+          mapEl,
+          data.activity.cells,
+          windowSelect.value as '24h' | '7d',
+          viewSelect?.value === 'relays' ? data.relaysGeo?.relays : null,
+          data.status.relays
+        );
+      };
+
+      windowSelect.addEventListener('change', rerender);
       if (viewSelect) {
-        viewSelect.addEventListener('change', renderCurrentMap);
+        viewSelect.addEventListener('change', rerender);
       }
     } catch (mapError) {
       console.error('Error loading map:', mapError);
@@ -51,7 +65,7 @@ async function init() {
     }
   } catch (error) {
     console.error('Error loading data:', error);
-    semaphoreEl.innerHTML = '<div class="error">Error loading data. Make sure JSON files are available.</div>';
+    relaysEl.innerHTML = '<div class="error">Error loading data. Make sure JSON files are available.</div>';
     anomaliesEl.innerHTML = '<div class="error">Error loading data.</div>';
   }
 }

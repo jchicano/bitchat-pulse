@@ -118,3 +118,10 @@ No verificado en fase 3:
 
 - **F8-1 (fuente)**: `relays-locations.json` generado desde `config/online_relays_gps.csv` con `loadRelays` (`collector/src/relays.ts:112`): **326 entradas** con coordenadas explícitas (`source: "upstream_csv"`, `verified: false`); `relay.damus.io` excluido por no tener coordenadas. Sin geolocalización por IP (P-044, P-045).
 - **F8-2 (export)**: `relays.geo.json` es el quinto archivo del contrato (`collector/src/export/payload.ts`, `EXPORT_FILES`; `schemas/relays.geo.schema.json`; `docs/DATA_CONTRACT.md`). Servido por `serve` vía lista blanca (`collector/src/server/http.ts:7`). Verificado en local: `/data/relays.geo.json` devuelve 326 relays, `npm test -w collector` 24 archivos/202 tests, web 3 archivos/6 tests, builds OK.
+
+
+## Rediseño frontend (2026-11-09)
+
+- **F9-1 (layout)**: mapa primero con tira resumen clicable (filtra la tabla); tabla de relays con filtros + buscador + paginación 25/50/100, orden por severidad; anomalías en tabla de 24 h (límite del contrato v1, `docs/DATA_CONTRACT.md`).
+- **F9-2 (tiles)**: estilo oscuro OpenFreeMap (`tiles.openfreemap.org/styles/dark`, HTTP 200 verificado 2026-11-09, sin API key); CSS de MapLibre importado en local (antes desde unpkg); CSP de `web/public/_headers` ampliada a `tiles.openfreemap.org` y sin `unsafe-inline` (antes bloqueaba los tiles en producción).
+- **F9-3 (tema)**: paleta oscura nueva, popups y controles MapLibre en oscuro, contenido de popups por DOM (sin innerHTML), leyenda bajo el mapa. Tests web: 5 archivos, 19 tests.
