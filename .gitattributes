@@ -1,0 +1,2 @@
+# Keep shell scripts executable and LF everywhere, regardless of OS.
+*.sh text eol=lf
