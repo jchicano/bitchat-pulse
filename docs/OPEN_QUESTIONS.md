@@ -33,7 +33,7 @@ Etiquetas: [Seguro] [Probable] [Suposición] = confianza de quien lo detectó (C
 ## Operación y legal
 - **Q-008** [Probable] Posible bloqueo de IP por sondeo; política: frecuencia moderada, User-Agent identificable, solo pasivo.
 - **Q-010** [Suposición] Uso del nombre "Bitchat" en el repo. Mantener aviso de proyecto no oficial; revisar licencia y marca del proyecto original.
-- **Q-012** Proveedor de tiles del mapa, política de uso y costes.
+- **Q-012** Tiles OpenFreeMap dark (`tiles.openfreemap.org/styles/dark`): verificado 2026-11-09 (HTTP 200, sin API key ni cuotas). Atribución OSM + OpenMapTiles visible en el mapa. CSP actualizada en `web/public/_headers`. Cierra Q-012 salvo cambio de proveedor.
 - **Q-013** [Suposición] Coste del VPS/Fly.io (orden de 4-6 €/mes). Verificar precios actuales.
 
 ## Decisiones del supervisor pendientes

@@ -120,4 +120,10 @@ Ninguna contradice una CONFIRMADA. Confirmada por el supervisor el 2026-11-08.
 
 - **P-045** [CONFIRMADA 2026-11-08] **Ubicaciones desde el CSV geográfico versionado, sin geolocalización por IP**: `relays-locations.json` se genera desde `config/online_relays_gps.csv` (D-009) con el propio parser del colector (`loadRelays` en `collector/src/relays.ts`). Resultado: 326 entradas con `source: "upstream_csv"` y `verified: false`; `relay.damus.io` queda fuera por no tener coordenadas. La exactitud del directorio upstream no la verifica este proyecto (`config/RELAYS.md`). Motivo: es la única fuente explícita y versionada disponible; NIP-11 no expone ubicación y la geolocalización por IP se descarta por poco fiable (P-044).
 
+### 2026-11-09 — Rediseño del frontend. Confirmada por el supervisor
+
+Ninguna contradice una CONFIRMADA. Confirmada por el supervisor el 2026-11-09.
+
+- **P-046** [CONFIRMADA 2026-11-09] **Mapa primero + tabla paginada + tiles OpenFreeMap dark**: el mapa pasa a primera sección con tira resumen clicable; la lista de relays se convierte en tabla con filtros, buscador y paginación clásica; las anomalías quedan en tabla de 24 h (el contrato v1 no da para histórico); los tiles pasan de demotiles a OpenFreeMap dark (gratis, sin clave, verificado); popups y controles en tema oscuro con contenido construido por DOM. Motivo: con 327 relays la lista no era navegable; el mapa es lo primero que debe entenderse; el CSP anterior bloqueaba los tiles en producción (`connect-src 'self'`) y el CSS de MapLibre venía de un CDN tercero.
+
 

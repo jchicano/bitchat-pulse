@@ -34,7 +34,7 @@ Workflows in `.github/workflows/`:
 
 ### 4. Security headers
 Headers configured in `web/public/_headers` for Cloudflare Pages:
-- CSP restricts sources, allows MapLibre/OSM tiles
+- CSP restricts sources, allows OpenFreeMap tiles (`tiles.openfreemap.org` in `img-src`, `font-src`, `connect-src`); no `unsafe-inline`
 - `X-Content-Type-Options: nosniff`
 - `Referrer-Policy: strict-origin-when-cross-origin`
 - `Permissions-Policy` disables camera/mic/geolocation
@@ -59,4 +59,4 @@ Configured for npm (root, collector, web) and GitHub Actions, weekly updates.
 ## Notes
 - No secrets in repository
 - Frontend is static only, no server-side code
-- Map tiles from OpenStreetMap - check usage policy for production
+- Map tiles: OpenFreeMap dark style (`tiles.openfreemap.org/styles/dark`), OSM + OpenMapTiles attribution, no API key, no quotas. See Q-012 in `docs/OPEN_QUESTIONS.md`.

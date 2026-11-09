@@ -1,14 +1,17 @@
 import maplibregl from 'maplibre-gl';
 import type { Cell, RelayGeo, Relay } from '../types';
+import { buildCellPopup, buildRelayPopup } from './popups';
+
+export const MAP_STYLE = 'https://tiles.openfreemap.org/styles/dark';
 
 function geohashToCenter(geohash: string): [number, number] | null {
   if (geohash.length < 1) return null;
-  
+
   const base32 = '0123456789bcdefghjkmnpqrstuvwxyz';
   let evenBit = true;
   let latMin = -90, latMax = 90;
   let lonMin = -180, lonMax = 180;
-  
+
   for (let i = 0; i < geohash.length; i++) {
     const c = geohash[i];
     const cd = base32.indexOf(c);
@@ -23,44 +26,62 @@ function geohashToCenter(geohash: string): [number, number] | null {
       evenBit = !evenBit;
     }
   }
-  
+
   return [(lonMin + lonMax) / 2, (latMin + latMax) / 2];
 }
 
 function getRelayColor(status?: string): string {
   switch (status) {
-    case 'OK': return '#22c55e';
-    case 'DEGRADADO': return '#f59e0b';
-    case 'DOWN': return '#ef4444';
-    case 'INCOMPATIBLE': return '#a855f7';
-    case 'SILENCIOSO': return '#6b7280';
-    default: return '#9ca3af';
+    case 'OK': return '#3ddc97';
+    case 'DEGRADADO': return '#ffb84d';
+    case 'DOWN': return '#ff6b6b';
+    case 'INCOMPATIBLE': return '#b78cff';
+    case 'SILENCIOSO': return '#7d8b9f';
+    default: return '#93a1b5';
   }
 }
 
+function showMapFallback(container: HTMLElement, message: string): void {
+  container.innerHTML = '';
+  const fallback = document.createElement('div');
+  fallback.className = 'map-fallback';
+  fallback.textContent = message;
+  container.appendChild(fallback);
+}
+
 export function renderMap(
-  container: HTMLElement, 
-  cells: Cell[], 
+  container: HTMLElement,
+  cells: Cell[],
   window: '24h' | '7d',
   relaysGeo?: RelayGeo[] | null,
   relays?: Relay[]
-): maplibregl.Map {
-  const map = new maplibregl.Map({
-    container,
-    style: 'https://demotiles.maplibre.org/style.json',
-    center: [0, 20],
-    zoom: 1
-  });
-  
+): maplibregl.Map | null {
+  let map: maplibregl.Map;
+  try {
+    map = new maplibregl.Map({
+      container,
+      style: MAP_STYLE,
+      center: [0, 20],
+      zoom: 1
+    });
+  } catch {
+    showMapFallback(container, 'Map could not be initialised in this browser.');
+    return null;
+  }
+
   map.addControl(new maplibregl.NavigationControl());
-  
+
+  map.on('error', () => {
+    showMapFallback(container, 'Map tiles could not be loaded. Check your connection and reload.');
+  });
+
   map.on('load', () => {
     const relayMap = new Map<string, Relay>();
     if (relays) {
       for (const r of relays) relayMap.set(r.relay, r);
     }
 
-    // Activity cells
+    // Activity cells, sized by volume
     const features = cells
       .filter(cell => {
         const events = window === '24h' ? cell.events_24h : cell.events_7d;
@@ -81,12 +102,12 @@ export function renderMap(
             geohash: cell.geohash,
             kind: cell.kind,
             events,
-            size: Math.min(events / 10, 50)
+            size: Math.min(6 + Math.sqrt(events) * 2, 34)
           }
         };
       })
       .filter((f): f is NonNullable<typeof f> => f !== null);
-    
+
     map.addSource('cells', {
       type: 'geojson',
       data: {
@@ -94,31 +115,37 @@ export function renderMap(
         features
       }
     });
-    
+
     map.addLayer({
       id: 'cells',
       type: 'circle',
       source: 'cells',
       paint: {
         'circle-radius': ['get', 'size'],
-        'circle-color': '#f59e0b',
-        'circle-opacity': 0.7,
-        'circle-stroke-width': 2,
-        'circle-stroke-color': '#ffffff'
+        'circle-color': [
+          'step',
+          ['get', 'events'],
+          '#155e75',
+          10, '#0e7490',
+          50, '#22d3ee',
+          200, '#a5f3fc'
+        ],
+        'circle-opacity': 0.75,
+        'circle-stroke-width': 1.5,
+        'circle-stroke-color': '#0a0d13'
       }
     });
-    
+
     map.on('click', 'cells', (e) => {
       if (!e.features || e.features.length === 0) return;
-      const feature = e.features[0];
-      const props = feature.properties;
+      const props = e.features[0].properties;
       new maplibregl.Popup()
         .setLngLat(e.lngLat)
-        .setHTML(`
-          <strong>Geohash:</strong> ${props.geohash}<br>
-          <strong>Kind:</strong> ${props.kind}<br>
-          <strong>Events (${window}):</strong> ${props.events}
-        `)
+        .setDOMContent(buildCellPopup(document, {
+          geohash: String(props.geohash),
+          kind: Number(props.kind),
+          events: Number(props.events)
+        }, window))
         .addTo(map);
     });
 
@@ -160,29 +187,29 @@ export function renderMap(
         type: 'circle',
         source: 'relays',
         paint: {
-          'circle-radius': 8,
+          'circle-radius': 7,
           'circle-color': ['get', 'color'],
-          'circle-opacity': 0.9,
-          'circle-stroke-width': 2,
-          'circle-stroke-color': '#ffffff'
+          'circle-opacity': 0.95,
+          'circle-stroke-width': 1.5,
+          'circle-stroke-color': '#0a0d13'
         }
       });
 
       map.on('click', 'relays', (e) => {
         if (!e.features || e.features.length === 0) return;
-        const feature = e.features[0];
-        const props = feature.properties;
+        const props = e.features[0].properties;
         const relayInfo = relayMap.get(props.relay);
         const loc = [props.city, props.country].filter(Boolean).join(', ');
         new maplibregl.Popup()
           .setLngLat(e.lngLat)
-          .setHTML(`
-            <strong>Relay:</strong> ${props.relay}<br>
-            <strong>Status:</strong> ${props.status}<br>
-            ${loc ? `<strong>Location:</strong> ${loc} <em>(approx/unverified)</em><br>` : '<em>Location: approx/unverified</em><br>'}
-            ${relayInfo?.handshake_ms ? `<strong>Handshake:</strong> ${relayInfo.handshake_ms}ms<br>` : ''}
-            <small>Source: ${props.source}</small>
-          `)
+          .setDOMContent(buildRelayPopup(
+            document,
+            String(props.relay),
+            String(props.status),
+            loc,
+            relayInfo?.handshake_ms ?? null,
+            String(props.source)
+          ))
           .addTo(map);
       });
 
@@ -194,15 +221,15 @@ export function renderMap(
         map.getCanvas().style.cursor = '';
       });
     }
-    
+
     map.on('mouseenter', 'cells', () => {
       map.getCanvas().style.cursor = 'pointer';
     });
-    
+
     map.on('mouseleave', 'cells', () => {
       map.getCanvas().style.cursor = '';
     });
   });
-  
+
   return map;
 }
