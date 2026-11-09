@@ -15,3 +15,6 @@ config/thresholds.json
 # Local OpenCode plugin (ECC port, installed per-machine)
 .opencode/
 opencode.json
+
+# Playwright test artifacts
+.playwright-mcp/
