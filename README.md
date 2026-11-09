@@ -1,6 +1,6 @@
 # bitchat-pulse
 
-[![CI](https://github.com/OWNER/REPO/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/REPO/actions/workflows/ci.yml)
+[![CI](https://github.com/jchicano/bitchat-pulse/actions/workflows/ci.yml/badge.svg)](https://github.com/jchicano/bitchat-pulse/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 **Unofficial, privacy-first passive monitor for Bitchat relays.** Aggregates only — no message content, pubkeys, nicks, or event IDs.
