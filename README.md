@@ -41,7 +41,7 @@ graph LR
 ## Quick Start
 
 ### Prerequisites
-- Node.js 20+ or 22+
+- Node.js 22+ (pinned in `.nvmrc`; `better-sqlite3@13` requires Node ≥ 22)
 - npm
 
 ### Install & test
