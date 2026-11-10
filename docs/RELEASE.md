@@ -24,8 +24,8 @@ Supervisor must configure these secrets/variables in GitHub (no values in repo):
 
 ### 2. GitHub Actions
 Workflows in `.github/workflows/`:
-- `ci.yml` - Runs on PR/push to main: typecheck, tests, build for collector and web (Node 20, 22)
-- `deploy-pages.yml` - Deploys web to Cloudflare Pages on push to main and PRs (previews)
+- `ci.yml` - Runs on PR/push to master: typecheck, tests, build for collector and web (Node 20, 22)
+- `deploy-pages.yml` - Deploys web to Cloudflare Pages on push to master and PRs (previews)
 
 ### 3. Frontend deployment
 1. Push to `main` → builds `web/` and deploys to production
