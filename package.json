@@ -9,7 +9,7 @@
     "collector"
   ],
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   },
   "scripts": {
     "build": "tsc -p collector/tsconfig.json",
