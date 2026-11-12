@@ -8,6 +8,9 @@ on:
 
 jobs:
   deploy:
+    # Skip (don't fail) when Cloudflare is not configured yet: no secrets,
+    # no noise. Set CLOUDFLARE_API_TOKEN to enable real deploys.
+    if: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
