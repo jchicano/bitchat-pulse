@@ -8,32 +8,47 @@ on:
 
 jobs:
   deploy:
-    # Skip (don't fail) when Cloudflare is not configured yet: no secrets,
-    # no noise. Set CLOUDFLARE_API_TOKEN to enable real deploys.
-    if: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
       deployments: write
     steps:
+      - name: Check Cloudflare configuration
+        id: check
+        # `secrets` is not available in jobs.<job_id>.if, so the gate lives
+        # in a step: without a token the run stays green with the rest
+        # skipped (no failure emails). Set CLOUDFLARE_API_TOKEN to deploy.
+        run: |
+          if [ -z "${{ secrets.CLOUDFLARE_API_TOKEN }}" ]; then
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "Cloudflare Pages not configured (no API token); skipping deploy."
+          else
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Checkout
+        if: steps.check.outputs.configured == 'true'
         uses: actions/checkout@v7
 
       - name: Setup Node.js
+        if: steps.check.outputs.configured == 'true'
         uses: actions/setup-node@v7
         with:
           node-version: '22'
           cache: 'npm'
 
       - name: Install web dependencies
+        if: steps.check.outputs.configured == 'true'
         run: cd web && npm ci --legacy-peer-deps
 
       - name: Build web
+        if: steps.check.outputs.configured == 'true'
         run: cd web && npm run build
         env:
           VITE_DATA_BASE: ${{ vars.VITE_DATA_BASE || '/data' }}
 
       - name: Deploy to Cloudflare Pages
+        if: steps.check.outputs.configured == 'true'
         uses: cloudflare/wrangler-action@v4
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
