@@ -16,7 +16,7 @@
     "status": "npm run build --silent && node dist/cli/index.js status"
   },
   "dependencies": {
-    "better-sqlite3": "^13.0.3",
+    "better-sqlite3": "^13.2.0",
     "ws": "^8.22.1"
   },
   "devDependencies": {
